@@ -121,7 +121,7 @@ class Downloader:
         self.autoinstall_dir = AUTOINSTALL_DIR
         self.installer = AutoInstaller(self.autoinstall_dir)
         self.installing = False
-        self._runtime_url_cache: dict = {}
+        self._runtime_cache: dict = {}
         self._gmtoolkit_lock = threading.Lock()
         self._thread: threading.Thread | None = None
         self._queued: set[str] = set()
@@ -155,23 +155,23 @@ class Downloader:
     # ------------------------------------------------------------------
     # Runtime URL resolution
     # ------------------------------------------------------------------
-    def _runtime_urls(self, repo_slug: str) -> dict:
-        """Runtime name -> URL from the repo's PortMaster catalog: 'utils' for
-        repo-hosted runtimes, 'official_runtimes' for PortMaster's own."""
-        if repo_slug in self._runtime_url_cache:
-            return self._runtime_url_cache[repo_slug]
-        urls = {}
+    def _runtime_catalog(self, repo_slug: str) -> dict:
+        """Runtime name -> its entry (url, md5) in the repo's PortMaster catalog:
+        'utils' for repo-hosted runtimes, 'official_runtimes' for PortMaster's own."""
+        if repo_slug in self._runtime_cache:
+            return self._runtime_cache[repo_slug]
+        entries = {}
         try:
             for url in runtime_catalog_urls(repo_slug):
                 catalog = json.loads(fetch(url))
                 for section in ("utils", "official_runtimes"):
                     for name, info in catalog.get(section, {}).items():
                         if name.endswith(".squashfs") and info.get("url"):
-                            urls.setdefault(name, info["url"])
-            self._runtime_url_cache[repo_slug] = urls
+                            entries.setdefault(name, info)
+            self._runtime_cache[repo_slug] = entries
         except Exception as e:
             print(f"[RUNTIME] Catalog lookup failed for {repo_slug}: {e}")
-        return urls
+        return entries
 
     # ------------------------------------------------------------------
     # Main loop
@@ -242,17 +242,20 @@ class Downloader:
 
         for rt_name in port.runtime:
             rt_path = LIBS_DIR / rt_name
+            entry = self._runtime_catalog(port.repo).get(rt_name, {})
 
             if rt_path.exists():
-                if known.get(rt_name, {}).get("md5"):
+                local_md5 = known.get(rt_name, {}).get("md5")
+                if not local_md5:
+                    # On disk but not in manifest - record its md5 so we skip next time
+                    print(f"[RUNTIME] {rt_name} found on disk, recording md5")
+                    local_md5 = self._record_runtime(rt_name, rt_path)
+                if not entry.get("md5") or entry["md5"] == local_md5:
                     print(f"[RUNTIME] {rt_name} present, skipping")
                     continue
-                # On disk but not in manifest - record its md5 so we skip next time
-                print(f"[RUNTIME] {rt_name} found on disk, recording md5")
-                self._record_runtime(rt_name, rt_path)
-                continue
+                print(f"[RUNTIME] {rt_name} differs from the catalog, updating")
 
-            url = self._runtime_urls(port.repo).get(rt_name) or f"{port.runtime_base_url}/{rt_name}"
+            url = entry.get("url") or f"{port.runtime_base_url}/{rt_name}"
             print(f"[RUNTIME] Downloading {rt_name} from {url}")
             label = UI_STRINGS["DOWNLOAD_RUNTIME"].format(name=rt_name)
             self.progress_q.put((0, 1, label, "download"))
@@ -271,13 +274,14 @@ class Downloader:
                 with suppress(OSError):
                     tmp_path.unlink()
 
-    def _record_runtime(self, rt_name: str, rt_path: Path) -> None:
+    def _record_runtime(self, rt_name: str, rt_path: Path) -> str:
         md5 = md5_file(rt_path)
         try:
             with manifest.edit() as data:
                 data.setdefault("runtimes", {})[rt_name] = {"md5": md5}
         except OSError as e:
             print(f"[ERROR] Manifest update failed: {e}")
+        return md5
 
     # ------------------------------------------------------------------
     # gmtoolkit binary check
