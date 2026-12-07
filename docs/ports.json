@@ -5874,12 +5874,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/zelda2enhanced/zelda2enhanced/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/zelda2enhanced/zelda2enhanced/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda2enhanced.zip",
-      "date_updated": "2026-11-23T13:04",
+      "date_updated": "2026-12-07T12:18",
       "first_seen": "2026-05-14",
-      "md5": "37cb462fda5ab7da187e7c759bdf2692",
-      "size": 2913745,
-      "lifetime_downloads": 199,
-      "last_commit": "Fix several typos in port.json files"
+      "md5": "c2dfdf813fb0290b5b816525ce13ff3f",
+      "size": 2919146,
+      "lifetime_downloads": 224,
+      "last_commit": "[ZELDA2] Add LLVM license"
     }
   }
 ]
