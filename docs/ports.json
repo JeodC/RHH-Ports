@@ -572,12 +572,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/darkdeity/darkdeity/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/darkdeity/darkdeity/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/darkdeity.zip",
-      "date_updated": "2026-11-23T13:01",
+      "date_updated": "2026-12-07T12:13",
       "first_seen": "2025-05-18",
-      "md5": "1e42aa4f54bfa2fa6e9ff70742579a32",
-      "size": 4696034,
-      "lifetime_downloads": 109,
-      "last_commit": "Fix several invalid or wrong gameinfo.xml files"
+      "md5": "7ad575ffa82060adacb8b8482e0aca11",
+      "size": 4701425,
+      "lifetime_downloads": 115,
+      "last_commit": "[DARKDEITY] Add LLVM license"
     }
   },
   {
