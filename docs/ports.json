@@ -2422,11 +2422,11 @@
       "title": "Momodora: Reverie Under the Moonlight",
       "porter": [
         "Jeod",
-        "JohnnyOnFlame"
+        "AltRA"
       ],
       "desc": "Unleash ravaging combos against a variety of formidable monsters and deftly dodge your way through a cursed land to seek audience with the Queen and dispel the evil that threatens all life.",
       "desc_md": null,
-      "inst": "Download the linux version and add game files to `momodora_rutm/data`.",
+      "inst": "Add your game data from the Windows version on Steam or GOG to `ports/momodora_rutm/assets`.",
       "inst_md": null,
       "genres": [
         "action",
@@ -2436,8 +2436,7 @@
       "rtr": false,
       "exp": false,
       "runtime": [
-        "weston_pkg_0.2.squashfs",
-        "box.squashfs"
+        "gmloadernext.squashfs"
       ],
       "store": [
         {
@@ -2457,24 +2456,22 @@
         }
       ],
       "availability": "paid",
-      "reqs": [
-        "power"
-      ],
+      "reqs": [],
       "arch": [
         "aarch64"
       ],
       "min_glibc": ""
     },
     "source": {
-      "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/momodora_rutm/momodora_rutm/screenshot.png",
-      "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/momodora_rutm/momodora_rutm/README.md",
+      "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/momodora_rutm/momodora_rutm/screenshot.png",
+      "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/momodora_rutm/momodora_rutm/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/momodora_rutm.zip",
-      "date_updated": "2026-11-03T11:59",
+      "date_updated": "2026-12-07T12:19",
       "first_seen": "2026-01-17",
-      "md5": "d7c8f5653d61134964754067cba71ba9",
-      "size": 149629,
-      "lifetime_downloads": 318,
-      "last_commit": "[MOMODORA] Fix for rocknix"
+      "md5": "0d1162c46cf55a11c038356800d9d3ca",
+      "size": 3220221,
+      "lifetime_downloads": 372,
+      "last_commit": "[MOMODORA] Run natively with locket"
     }
   },
   {
