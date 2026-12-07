@@ -5298,12 +5298,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/triga/triga/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/triga/triga/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/triga.zip",
-      "date_updated": "2026-11-25T12:07",
+      "date_updated": "2026-12-07T12:16",
       "first_seen": "2025-07-09",
-      "md5": "e3dfa592bc2ce5b37cd08586aa735ae2",
-      "size": 3621954,
-      "lifetime_downloads": 35,
-      "last_commit": "Use 4x4 block size for all ports, adjust quality only"
+      "md5": "1eda97510116672b99680f3e39711459",
+      "size": 3627337,
+      "lifetime_downloads": 37,
+      "last_commit": "[TRIGA] Add LLVM license"
     }
   },
   {
