@@ -1,0 +1,4 @@
+lib/liblocket.so is gmloader-next's locket plugin, under the GNU General Public
+License v2 (gmloader-next.LICENSE). Source for this build:
+
+    https://github.com/JeodC/gmloader-next/tree/e4f695d9452411ec594b94af08ed42340a09aeae/plugins/locket
