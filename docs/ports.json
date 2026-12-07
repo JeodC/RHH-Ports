@@ -5718,6 +5718,62 @@
   },
   {
     "version": 4,
+    "name": "windswept.zip",
+    "items": [
+      "Windswept.sh",
+      "windswept"
+    ],
+    "items_opt": [],
+    "attr": {
+      "title": "Windswept",
+      "porter": [
+        "Jeod",
+        "JohnnyOnFlame"
+      ],
+      "desc": "Marbles and Checkers need your help finding their way home after being swept away in a storm. In this 90s buddy-platformer there's a ton of stuff to do and even more to collect!",
+      "desc_md": null,
+      "inst": "Add your game data from the Windows version on Steam to `ports/windswept/assets`.",
+      "inst_md": null,
+      "genres": [
+        "action",
+        "adventure"
+      ],
+      "image": null,
+      "rtr": false,
+      "exp": false,
+      "runtime": [
+        "gmloadernext.squashfs"
+      ],
+      "store": [
+        {
+          "name": "Steam",
+          "gameurl": "https://store.steampowered.com/app/1660960/Windswept/",
+          "developerurl": ""
+        }
+      ],
+      "availability": "paid",
+      "reqs": [
+        "power"
+      ],
+      "arch": [
+        "aarch64"
+      ],
+      "min_glibc": ""
+    },
+    "source": {
+      "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/windswept/windswept/screenshot.png",
+      "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/windswept/windswept/README.md",
+      "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/windswept.zip",
+      "date_updated": "2026-12-07T12:20",
+      "first_seen": "2026-12-07",
+      "md5": "ebcbe393f5b7afb8e2a1315cc41a0726",
+      "size": 5626918,
+      "lifetime_downloads": 0,
+      "last_commit": "[WINDSWEPT] Add port"
+    }
+  },
+  {
+    "version": 4,
     "name": "wolf3d.zip",
     "items": [
       "Wolfenstein 3D.sh",
