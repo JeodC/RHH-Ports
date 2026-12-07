@@ -10,11 +10,11 @@
     "title": "Momodora: Reverie Under the Moonlight",
     "porter": [
       "Jeod",
-      "JohnnyOnFlame"
+      "AltRA"
     ],
     "desc": "Unleash ravaging combos against a variety of formidable monsters and deftly dodge your way through a cursed land to seek audience with the Queen and dispel the evil that threatens all life.",
     "desc_md": null,
-    "inst": "Download the linux version and add game files to `momodora_rutm/data`.",
+    "inst": "Add your game data from the Windows version on Steam or GOG to `ports/momodora_rutm/assets`.",
     "inst_md": null,
     "genres": [
       "action",
@@ -24,8 +24,7 @@
     "rtr": false,
     "exp": false,
     "runtime": [
-      "weston_pkg_0.2.squashfs",
-      "box.squashfs"
+      "gmloadernext.squashfs"
     ],
     "store": [
       {
@@ -45,9 +44,7 @@
       }
     ],
     "availability": "paid",
-    "reqs": [
-      "power"
-    ],
+    "reqs": [],
     "arch": [
       "aarch64"
     ],

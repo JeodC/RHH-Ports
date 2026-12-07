@@ -1,0 +1,12 @@
+Locket
+Copyright (c) 2026 Jeod. All rights reserved.
+
+You may use this program, and redistribute it unmodified and free of charge. You may not
+sell, modify, reverse engineer, decompile or disassemble it, except as far as applicable
+law allows despite this restriction.
+
+THIS PROGRAM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO
+EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM
+ITS USE.
+
+Locket includes Zydis (MIT), see zydis.LICENSE.
