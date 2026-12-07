@@ -14,3 +14,6 @@ __pycache__/
 
 # touchHLE files
 /buildtools/touchhle/out/
+
+# locket (closed source)
+/buildtools/locket/

@@ -649,6 +649,20 @@ details[open] summary {
 	box-shadow: var(--shadow-inset);
 }
 
+/* Experimental badge */
+.port-exp {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--white);
+	background: #c2410c;
+	padding: 0.2rem 0.6rem;
+	border-radius: 12px;
+	white-space: nowrap;
+	align-self: center;
+	margin-bottom: 0.5rem;
+	box-shadow: var(--shadow-inset);
+}
+
 /* Card Footer */
 .port-footer {
 	margin-top: auto; /* Push buttons to the bottom */

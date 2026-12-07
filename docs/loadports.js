@@ -6,6 +6,7 @@ async function loadPorts() {
     const availabilityDropdown = document.getElementById('availability-filter');
     const requirementsDropdown = document.getElementById('requirements-filter');
     const runtimeDropdown = document.getElementById('runtime-filter');
+    const statusDropdown = document.getElementById('status-filter');
     const sortDropdown = document.getElementById('sort-select');
     const recentStrip = document.getElementById('recent-strip');
     const newStrip = document.getElementById('new-strip');
@@ -359,6 +360,7 @@ async function loadPorts() {
                     <img src="${screenshot}" alt="${title} screenshot" loading="lazy">
                     <div class="port-info">
                         <h2 class="port-title">${title}</h2>
+                        ${port.attr?.exp ? '<div class="port-exp">Experimental</div>' : ''}
                         <p class="port-desc">${port.attr.desc || ''}</p>
                         <div class="port-footer">
                             <p class="download-count">
@@ -414,6 +416,7 @@ async function loadPorts() {
             const availability = availabilityDropdown.value;
             const reqLabel = requirementsDropdown.value;
             const runtime = runtimeDropdown.value;
+            const status = statusDropdown.value;
             const query = searchBar.value.trim().toLowerCase();
 
             const filtered = ports.filter(p => {
@@ -428,6 +431,7 @@ async function loadPorts() {
                 }
 
                 if (runtime !== 'all' && !(p.attr?.runtime || []).includes(runtime)) return false;
+                if (status !== 'all' && !!p.attr?.exp !== (status === 'experimental')) return false;
 
                 if (query && !(p.attr.title || '').toLowerCase().includes(query)) return false;
                 return true;
@@ -476,7 +480,7 @@ async function loadPorts() {
         };
 
         // Listeners
-        [searchBar, genreDropdown, availabilityDropdown, requirementsDropdown, runtimeDropdown, sortDropdown]
+        [searchBar, genreDropdown, availabilityDropdown, requirementsDropdown, runtimeDropdown, statusDropdown, sortDropdown]
             .forEach(el => el.addEventListener('input', updateDisplay));
 
         // Await ITAD discounts before the first render so the default

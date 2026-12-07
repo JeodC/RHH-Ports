@@ -9,8 +9,7 @@
   "attr": {
     "title": "Windswept",
     "porter": [
-      "Jeod",
-      "JohnnyOnFlame"
+      "Jeod"
     ],
     "desc": "Marbles and Checkers need your help finding their way home after being swept away in a storm. In this 90s buddy-platformer there's a ton of stuff to do and even more to collect!",
     "desc_md": null,
@@ -22,7 +21,7 @@
     ],
     "image": null,
     "rtr": false,
-    "exp": false,
+    "exp": true,
     "runtime": [
       "gmloadernext.squashfs"
     ],
