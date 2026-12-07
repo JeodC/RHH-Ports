@@ -1,6 +1,12 @@
 {
   "posts": [
     {
+      "slug": "2026-12-07-locket",
+      "title": "Locket: YYC GameMaker games on handhelds",
+      "date": "2026-12-07",
+      "excerpt": "Momodora: Reverie Under the Moonlight and Windswept are the first YYC-compiled GameMaker games on RHH-Ports. Locket translates their PC code to ARM on your device, from your own copy, and both ports are experimental for now."
+    },
+    {
       "slug": "2026-11-20-port-clones",
       "title": "HarbourMasters port clones",
       "date": "2026-11-20",

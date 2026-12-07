@@ -96,6 +96,10 @@
 	color: var(--text);
 	border-color: rgba(255, 255, 255, 0.2);
 }
+:root[data-night] .filters-container option {
+	background: var(--card-bg);
+	color: var(--text);
+}
 
 #holiday-fx {
 	position: fixed;
