@@ -3404,12 +3404,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh/soh/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh/soh/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/soh.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-07T16:29",
       "first_seen": "2025-11-11",
-      "md5": "7ff4f803ca0e9d5400ccf19b6d02fe28",
-      "size": 60641507,
-      "lifetime_downloads": 794,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "792bce4889eaa2f01f07ab1e3243c331",
+      "size": 60649730,
+      "lifetime_downloads": 860,
+      "last_commit": "[SOH] Update to 9.3.2"
     }
   },
   {
