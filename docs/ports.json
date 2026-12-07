@@ -2434,7 +2434,7 @@
       ],
       "image": null,
       "rtr": false,
-      "exp": false,
+      "exp": true,
       "runtime": [
         "gmloadernext.squashfs"
       ],
@@ -2466,12 +2466,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/momodora_rutm/momodora_rutm/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/momodora_rutm/momodora_rutm/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/momodora_rutm.zip",
-      "date_updated": "2026-12-07T12:19",
+      "date_updated": "2026-12-07T12:38",
       "first_seen": "2026-01-17",
-      "md5": "0d1162c46cf55a11c038356800d9d3ca",
-      "size": 3220221,
+      "md5": "219cc1a852fcd137c4393e66609b9490",
+      "size": 3220224,
       "lifetime_downloads": 372,
-      "last_commit": "[MOMODORA] Run natively with locket"
+      "last_commit": "Add experimental port label and fix port.jsons"
     }
   },
   {
@@ -5727,8 +5727,7 @@
     "attr": {
       "title": "Windswept",
       "porter": [
-        "Jeod",
-        "JohnnyOnFlame"
+        "Jeod"
       ],
       "desc": "Marbles and Checkers need your help finding their way home after being swept away in a storm. In this 90s buddy-platformer there's a ton of stuff to do and even more to collect!",
       "desc_md": null,
@@ -5740,7 +5739,7 @@
       ],
       "image": null,
       "rtr": false,
-      "exp": false,
+      "exp": true,
       "runtime": [
         "gmloadernext.squashfs"
       ],
@@ -5764,12 +5763,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/windswept/windswept/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/windswept/windswept/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/windswept.zip",
-      "date_updated": "2026-12-07T12:20",
+      "date_updated": "2026-12-07T12:38",
       "first_seen": "2026-12-07",
-      "md5": "ebcbe393f5b7afb8e2a1315cc41a0726",
-      "size": 5626918,
+      "md5": "81e7fd6adc58501aeb5e615a5284ac55",
+      "size": 5626907,
       "lifetime_downloads": 0,
-      "last_commit": "[WINDSWEPT] Add port"
+      "last_commit": "Add experimental port label and fix port.jsons"
     }
   },
   {
