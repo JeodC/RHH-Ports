@@ -208,7 +208,14 @@ Full source code for this version is available from the upstream project:
 The LGPL 2.1 license text is in FFmpeg.LGPLv2.1 alongside this file.
 EOF
 
-# gmloader-next's own LICENSE (GPLv2) is shipped per-port in <port>/licenses/.
+# gmloader-next itself (GPLv2): the loader and the plugins in lib/.
+cp gmloader-next/LICENSE.md licenses/gmloader-next.LICENSE
+cat > licenses/gmloader-next.README <<EOF
+gmloadernext.aarch64 and the plugins in lib/ are gmloader-next, under the GNU
+General Public License v2 (gmloader-next.LICENSE). Source for this build:
+
+    https://github.com/JeodC/gmloader-next/tree/$(git -C gmloader-next rev-parse HEAD)
+EOF
 
 # Third-party libraries vendored into / linked against gmloader-next.
 cp gmloader-next/3rdparty/libzip/LICENSE          licenses/libzip.LICENSE
@@ -218,9 +225,10 @@ cp gmloader-next/3rdparty/json/LICENSE.MIT        licenses/json.MIT
 cp gmloader-next/3rdparty/FMOD_SDL/LICENSE        licenses/FMOD_SDL.LICENSE
 cp gmloader-next/3rdparty/SDL_kitchensink/LICENSE licenses/SDL_kitchensink.LICENSE
 
-# LLVM's libc++ and compiler-rt in lib/arm64-v8a/.
+# LLVM's libc++ and compiler-rt, and bionic's libm, in lib/arm64-v8a/.
 cp gmloader-next/lib/libc++.LICENSE               licenses/libc++.LICENSE
 cp gmloader-next/lib/compiler-rt.LICENSE          licenses/compiler-rt.LICENSE
+cp gmloader-next/lib/libm.LICENSE                 licenses/libm.LICENSE
 
 echo "Bundled licenses:"
 ls -1 licenses/
