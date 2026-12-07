@@ -1,0 +1,17 @@
+{
+  "game": "Windswept",
+  "shader_patches": [
+    { "shader":  "shWave_Distortion_Ice",
+      "stage":   "glsl_es_fragment",
+      "find":    "vec2 Wave = vec2(uniform_waveX,uniform_waveY);",
+      "replace": "#define Wave vec2(uniform_waveX,uniform_waveY)" },
+    { "shader":  "shOutline",
+      "stage":   "glsl_es_fragment",
+      "find":    "vec2 offsetX;\r\n\t\toffsetX.x = pixelW * i;",
+      "replace": "vec2 offsetX = vec2(pixelW * i, 0.0);" },
+    { "shader":  "shOutline",
+      "stage":   "glsl_es_fragment",
+      "find":    "vec2 offsetY;\r\n\t\toffsetY.y = pixelH * i;",
+      "replace": "vec2 offsetY = vec2(0.0, pixelH * i);" }
+  ]
+}

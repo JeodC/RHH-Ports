@@ -1,0 +1,45 @@
+{
+  "version": 4,
+  "name": "windswept.zip",
+  "items": [
+    "Windswept.sh",
+    "windswept"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Windswept",
+    "porter": [
+      "Jeod",
+      "JohnnyOnFlame"
+    ],
+    "desc": "Marbles and Checkers need your help finding their way home after being swept away in a storm. In this 90s buddy-platformer there's a ton of stuff to do and even more to collect!",
+    "desc_md": null,
+    "inst": "Add your game data from the Windows version on Steam to `ports/windswept/assets`.",
+    "inst_md": null,
+    "genres": [
+      "action",
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [
+      "gmloadernext.squashfs"
+    ],
+    "store": [
+      {
+        "name": "Steam",
+        "gameurl": "https://store.steampowered.com/app/1660960/Windswept/",
+        "developerurl": ""
+      }
+    ],
+    "availability": "paid",
+    "reqs": [
+      "power"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}
