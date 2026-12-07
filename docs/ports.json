@@ -5763,12 +5763,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/windswept/windswept/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/windswept/windswept/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/windswept.zip",
-      "date_updated": "2026-12-07T12:38",
+      "date_updated": "2026-12-07T13:17",
       "first_seen": "2026-12-07",
-      "md5": "81e7fd6adc58501aeb5e615a5284ac55",
-      "size": 5626907,
+      "md5": "516c7f6bfe75b32d164e282a7b98cec2",
+      "size": 5623163,
       "lifetime_downloads": 0,
-      "last_commit": "Add experimental port label and fix port.jsons"
+      "last_commit": "[WINDSWEPT] Add liblocket's source notice and remove the bionic license"
     }
   },
   {
