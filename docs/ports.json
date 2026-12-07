@@ -1577,12 +1577,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/gyakutenlive/gyakutenlive/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/gyakutenlive/gyakutenlive/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/gyakutenlive.zip",
-      "date_updated": "2026-07-16T21:22",
+      "date_updated": "2026-12-07T12:14",
       "first_seen": "2025-07-09",
-      "md5": "6f7680e41328a86af2721396b77ff285",
-      "size": 3216623,
-      "lifetime_downloads": 19,
-      "last_commit": "[GMS] Add a gmtoolkit binary check for patchscripts and logging"
+      "md5": "1b7767bfe9d949b426a90f90811b5d03",
+      "size": 3222020,
+      "lifetime_downloads": 50,
+      "last_commit": "[GYAKUTENLIVE] Add LLVM license"
     }
   },
   {
