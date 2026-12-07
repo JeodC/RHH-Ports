@@ -218,6 +218,10 @@ cp gmloader-next/3rdparty/json/LICENSE.MIT        licenses/json.MIT
 cp gmloader-next/3rdparty/FMOD_SDL/LICENSE        licenses/FMOD_SDL.LICENSE
 cp gmloader-next/3rdparty/SDL_kitchensink/LICENSE licenses/SDL_kitchensink.LICENSE
 
+# LLVM's libc++ and compiler-rt in lib/arm64-v8a/.
+cp gmloader-next/lib/libc++.LICENSE               licenses/libc++.LICENSE
+cp gmloader-next/lib/compiler-rt.LICENSE          licenses/compiler-rt.LICENSE
+
 echo "Bundled licenses:"
 ls -1 licenses/
 
