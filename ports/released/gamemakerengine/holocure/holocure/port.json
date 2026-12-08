@@ -1,0 +1,44 @@
+{
+  "version": 4,
+  "name": "holocure.zip",
+  "items": [
+    "HoloCure.sh",
+    "holocure"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "HoloCure",
+    "porter": [
+      "Jeod"
+    ],
+    "desc": "Play as your favorite Vtubers from Hololive! Fight, explore, and clear your way through armies of fans and save them from their mind-control in this unofficial free fan-game.",
+    "desc_md": null,
+    "inst": "Add your game data from the Windows version on Steam to `ports/holocure/assets`.",
+    "inst_md": null,
+    "genres": [
+      "action",
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": true,
+    "runtime": [
+      "gmloadernext.squashfs"
+    ],
+    "store": [
+      {
+        "name": "Steam",
+        "gameurl": "https://store.steampowered.com/app/2420510/",
+        "developerurl": ""
+      }
+    ],
+    "availability": "free",
+    "reqs": [
+      "ultra"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}
