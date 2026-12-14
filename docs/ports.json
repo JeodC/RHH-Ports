@@ -405,12 +405,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/clannadss/clannadss/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/clannadss/clannadss/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/clannadss.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2026-12-14T20:50",
       "first_seen": "2026-05-16",
-      "md5": "37e4d21e484a72b765f06cd531cde369",
-      "size": 626143,
+      "md5": "46c1b2c19e5c8fcddd1dbeceff568816",
+      "size": 626142,
       "lifetime_downloads": 40,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -1102,12 +1102,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/doomengines/doomengines/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/doomengines/doomengines/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/doomengines.zip",
-      "date_updated": "2026-12-14T20:23",
+      "date_updated": "2026-12-14T20:50",
       "first_seen": "2025-05-17",
-      "md5": "1ea71c16ceb09f55454de4a145e3db19",
-      "size": 91793465,
+      "md5": "da603507b4c3830ca73e40dde7f56e56",
+      "size": 91793470,
       "lifetime_downloads": 280,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -1478,12 +1478,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/grappledog/grappledog/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/grappledog/grappledog/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/grappledog.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2026-12-14T20:50",
       "first_seen": "2026-05-20",
-      "md5": "11e8f2a1de26363443558e2433eabeee",
-      "size": 5280936,
+      "md5": "c86ceafad2f36c846bc19e1f3f5aa872",
+      "size": 5280934,
       "lifetime_downloads": 245,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -2085,12 +2085,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/oracles-randomizer-ng/oracles-randomizer-ng/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/oracles-randomizer-ng/oracles-randomizer-ng/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/oracles-randomizer-ng.zip",
-      "date_updated": "2026-12-14T20:23",
+      "date_updated": "2026-12-14T20:50",
       "first_seen": "2026-01-04",
-      "md5": "61c81a29cdb2dfa6945b11b548ae90f6",
-      "size": 6179843,
+      "md5": "7fa1e17ee6cf2315ceee794a50a30f3a",
+      "size": 6179825,
       "lifetime_downloads": 144,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -3369,12 +3369,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/pokewilds/pokewilds/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/pokewilds/pokewilds/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pokewilds.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2026-12-14T20:50",
       "first_seen": "2025-05-17",
-      "md5": "801695c93c2a6f1c993ed3541a314571",
-      "size": 2197761,
+      "md5": "49ed07a10c547a0844df7b1d7415d80c",
+      "size": 2197754,
       "lifetime_downloads": 156,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -3630,12 +3630,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.1/sonic.1/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.1/sonic.1/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonic.1.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-14T20:51",
       "first_seen": "2025-11-10",
-      "md5": "096ad94a10154283cdb7da6b29caa662",
-      "size": 3221510,
+      "md5": "3f16f0a8e40e0a273d9b33f21f84e827",
+      "size": 3221481,
       "lifetime_downloads": 248,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -3681,12 +3681,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.2/sonic.2/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.2/sonic.2/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonic.2.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-14T20:51",
       "first_seen": "2025-11-10",
-      "md5": "5a79b5d201bf40a19d772249e69c7749",
-      "size": 3304431,
+      "md5": "8a225f186c12cd50f297873fe5193138",
+      "size": 3304419,
       "lifetime_downloads": 206,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -3786,12 +3786,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.cd/sonic.cd/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.cd/sonic.cd/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonic.cd.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-14T20:51",
       "first_seen": "2025-11-10",
-      "md5": "c44020d26e038c1150af615abc056300",
-      "size": 2976447,
+      "md5": "73f84589daf7dea4d25bff0f3a038f79",
+      "size": 2976425,
       "lifetime_downloads": 230,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -4037,12 +4037,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/spaghettikart/spaghettikart/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/spaghettikart/spaghettikart/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/spaghettikart.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2026-12-14T20:50",
       "first_seen": "2026-01-25",
-      "md5": "3526595bfae2697a5c1e6543bd5852e4",
-      "size": 12875571,
+      "md5": "4a7909846af87ad6e150a19a838d1d35",
+      "size": 12875569,
       "lifetime_downloads": 581,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -4200,12 +4200,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/starship/starship/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/starship/starship/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/starship.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2026-12-14T20:50",
       "first_seen": "2025-11-11",
-      "md5": "2c4491844e02042338cf42ff762c1b09",
-      "size": 6912311,
+      "md5": "9efd444122b6cbb799ba32a9fe1dca73",
+      "size": 6912310,
       "lifetime_downloads": 697,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -4293,12 +4293,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/smb1r/smb1r/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/smb1r/smb1r/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/smb1r.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-14T20:51",
       "first_seen": "2025-09-15",
-      "md5": "0570eacc248037555db3d7e32fc9dc8d",
-      "size": 67780124,
+      "md5": "e7a6be6329623f9cb662da218244b1ab",
+      "size": 67780136,
       "lifetime_downloads": 797,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -5507,12 +5507,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/undertale/undertale/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/undertale/undertale/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/undertale.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2026-12-14T20:50",
       "first_seen": "2025-05-18",
-      "md5": "96d6ee2d32841e69a0b51044734d1b3a",
-      "size": 9528672,
+      "md5": "1fb79b8e48988aa52e2aac08cc889056",
+      "size": 9528664,
       "lifetime_downloads": 331,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
@@ -5889,12 +5889,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/wolf3d/wolf3d/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/wolf3d/wolf3d/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/wolf3d.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-14T20:51",
       "first_seen": "2025-11-11",
-      "md5": "fece1231af4a901f986305037b11c0cd",
-      "size": 6874095,
+      "md5": "d8127d9a9af2fb1d9ee74f7916419a46",
+      "size": 6874102,
       "lifetime_downloads": 196,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
     }
   },
   {
