@@ -41,12 +41,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/am2r/am2r/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/am2r/am2r/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/am2r.zip",
-      "date_updated": "2026-12-07T13:11",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2025-05-18",
-      "md5": "570eadb11386c3b0fe2e151a9718b7a1",
-      "size": 34989216,
-      "lifetime_downloads": 585,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "88deac23fd17a7cc024cadb13b757002",
+      "size": 34989183,
+      "lifetime_downloads": 608,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -88,12 +88,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/air/air/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/air/air/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/air.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-17",
-      "md5": "a1c3016cb4c426bf2e9d12069a6c061c",
-      "size": 742494,
-      "lifetime_downloads": 86,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "ac9bf14dd20f1e2e7777522d14773333",
+      "size": 742488,
+      "lifetime_downloads": 97,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -201,12 +201,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/aurascope/aurascope/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/aurascope/aurascope/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/aurascope.zip",
-      "date_updated": "2026-12-07T13:11",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2025-05-18",
-      "md5": "05b2605521d67f203cb0b305a22e9ce4",
-      "size": 3079959,
-      "lifetime_downloads": 74,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "5e35f2240c91e81ec6be8e511413bbd2",
+      "size": 3079929,
+      "lifetime_downloads": 79,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -247,12 +247,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/benboquest/benboquest/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/benboquest/benboquest/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/benboquest.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2025-05-18",
-      "md5": "d409973fd9ba7c7725322dafd0411ac2",
-      "size": 34617925,
-      "lifetime_downloads": 67,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "4643c72f6b5aac360a0c45a46349c308",
+      "size": 34617915,
+      "lifetime_downloads": 74,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -300,12 +300,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/benbowars/benbowars/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/benbowars/benbowars/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/benbowars.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2026-07-03",
-      "md5": "6992cd958514c2c5212637e54d8cc6e7",
-      "size": 5308227,
-      "lifetime_downloads": 30,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "76cc8ebf8b4c8fecdaf4da321c432f73",
+      "size": 5308105,
+      "lifetime_downloads": 34,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -353,12 +353,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/clannad/clannad/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/clannad/clannad/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/clannad.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-17",
-      "md5": "9da222b380f7ce4a55a60c660f88237e",
-      "size": 585906,
-      "lifetime_downloads": 69,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "5ef2c3f3c7c6699f56fec4bc09548c1d",
+      "size": 585904,
+      "lifetime_downloads": 76,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -405,12 +405,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/clannadss/clannadss/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/clannadss/clannadss/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/clannadss.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-05-16",
-      "md5": "af7619a289d9ce76c77bc31dde94efdf",
+      "md5": "37e4d21e484a72b765f06cd531cde369",
       "size": 626143,
-      "lifetime_downloads": 32,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "lifetime_downloads": 40,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -457,12 +457,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/tomoyo_after/tomoyo_after/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/tomoyo_after/tomoyo_after/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/tomoyo_after.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-17",
-      "md5": "4f2cedb460802a669f585ff75127a141",
-      "size": 578180,
-      "lifetime_downloads": 32,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "e12bc63c159d948ff9c7c53cc0944682",
+      "size": 578178,
+      "lifetime_downloads": 37,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -572,12 +572,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/darkdeity/darkdeity/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/darkdeity/darkdeity/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/darkdeity.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2025-05-18",
-      "md5": "4a684a84caad71d8044cf752a8ac3f28",
-      "size": 4690253,
-      "lifetime_downloads": 115,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "e95e6ba49b0bf21353585d04c28fb42d",
+      "size": 4690215,
+      "lifetime_downloads": 117,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -702,12 +702,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/deltarune/deltarune/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/deltarune/deltarune/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/deltarune.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2025-05-18",
-      "md5": "4934f8e382d0703e4e93ff8ef429c63f",
-      "size": 4310476,
-      "lifetime_downloads": 555,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "9cfe1cab8f2937683d501a54d8de2e19",
+      "size": 4310387,
+      "lifetime_downloads": 572,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -981,12 +981,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/digitaltamersreborn/digitaltamersreborn/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/digitaltamersreborn/digitaltamersreborn/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/digitaltamersreborn.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-18",
-      "md5": "3fcb8c9506ee8087560b441a53f53f61",
-      "size": 220708616,
-      "lifetime_downloads": 137,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "9c987ca4d964ff5f475e7a5b795c113e",
+      "size": 220708579,
+      "lifetime_downloads": 143,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1039,12 +1039,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/dokimon/dokimon/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/dokimon/dokimon/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/dokimon.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-11-11",
-      "md5": "7dd15cf6d5e8d0bb68f25d943b12e619",
-      "size": 56252045,
-      "lifetime_downloads": 124,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "7ea478005bcabccc75307ea451efa086",
+      "size": 56252009,
+      "lifetime_downloads": 131,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1102,12 +1102,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/doomengines/doomengines/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/doomengines/doomengines/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/doomengines.zip",
-      "date_updated": "2026-11-23T13:01",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2025-05-17",
-      "md5": "bb972909c505fb6f8a4b45d2130417dd",
-      "size": 91794712,
-      "lifetime_downloads": 249,
-      "last_commit": "Fix several invalid or wrong gameinfo.xml files"
+      "md5": "1ea71c16ceb09f55454de4a145e3db19",
+      "size": 91793465,
+      "lifetime_downloads": 280,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1148,12 +1148,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/droidtoolbox/droidtoolbox/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/droidtoolbox/droidtoolbox/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/droidtoolbox.zip",
-      "date_updated": "2026-02-24T00:37",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2026-01-17",
-      "md5": "5ee1a1ce5e9fa6605805865a57ccf76d",
-      "size": 11315344,
-      "lifetime_downloads": 0,
-      "last_commit": "Normalize all port.json files for version 4"
+      "md5": "84a9c463799d82ed1a897d6b8699a118",
+      "size": 11315286,
+      "lifetime_downloads": 45,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1207,12 +1207,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/elementallis/elementallis/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/elementallis/elementallis/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/elementallis.zip",
-      "date_updated": "2026-11-04T00:53",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2026-04-28",
-      "md5": "3c8cc919955743a17eb68f227e5ab51f",
-      "size": 1288845,
-      "lifetime_downloads": 68,
-      "last_commit": "Purge unreleased ports"
+      "md5": "5c2693fd9b02cb84a680f7b6ee5e1a3d",
+      "size": 1288742,
+      "lifetime_downloads": 85,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1256,12 +1256,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/f-zeropocket/f-zeropocket/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/f-zeropocket/f-zeropocket/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/f-zeropocket.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-11-11",
-      "md5": "dca530bca26882fbff62049efa9b5695",
-      "size": 39239197,
-      "lifetime_downloads": 129,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "e07de74f0fea4c1ca7514f27fdeedaad",
+      "size": 39239186,
+      "lifetime_downloads": 141,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1309,12 +1309,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/yeotrilogy/fadingafternoon/fadingafternoon/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/yeotrilogy/fadingafternoon/fadingafternoon/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/fadingafternoon.zip",
-      "date_updated": "2026-12-07T13:13",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-07-02",
-      "md5": "1602d3edbf728feaf4ed40c8ea035054",
-      "size": 4272368,
-      "lifetime_downloads": 208,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "4a5fd01d85c33c99a8f4c6ff41207aeb",
+      "size": 4272367,
+      "lifetime_downloads": 215,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1366,12 +1366,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/fieldsofmistria/fieldsofmistria/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/fieldsofmistria/fieldsofmistria/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/fieldsofmistria.zip",
-      "date_updated": "2026-11-04T00:53",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2026-07-19",
-      "md5": "96246d4d2593b5fd28fa6f37f0459c13",
-      "size": 691540,
-      "lifetime_downloads": 125,
-      "last_commit": "Purge unreleased ports"
+      "md5": "52d81c97b1c4e9931ffbf93401711e6e",
+      "size": 691528,
+      "lifetime_downloads": 173,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1420,12 +1420,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/fishbowl/fishbowl/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/fishbowl/fishbowl/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/fishbowl.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-05-29",
-      "md5": "a4aa90c29d0bfe72c20691fc3b290c1b",
-      "size": 5816713,
-      "lifetime_downloads": 59,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "5e085c16b9a940fa20db4bb577602553",
+      "size": 5816707,
+      "lifetime_downloads": 66,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1478,12 +1478,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/grappledog/grappledog/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/grappledog/grappledog/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/grappledog.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-05-20",
-      "md5": "25b144a99cc6dcce898b1fb4aa246eaf",
-      "size": 5281002,
-      "lifetime_downloads": 235,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "11e8f2a1de26363443558e2433eabeee",
+      "size": 5280936,
+      "lifetime_downloads": 245,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1531,12 +1531,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/gunsoffury/gunsoffury/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/gunsoffury/gunsoffury/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/gunsoffury.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-18",
-      "md5": "3a98afaa045e451fb6514233bd4c74bd",
-      "size": 5514235,
-      "lifetime_downloads": 270,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "e374c5e7c01ed93458bf0afcc6cc3117",
+      "size": 5514198,
+      "lifetime_downloads": 285,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1577,12 +1577,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/gyakutenlive/gyakutenlive/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/gyakutenlive/gyakutenlive/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/gyakutenlive.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-07-09",
-      "md5": "8174ffcc847153ee49e3f1d7b69b3cc4",
-      "size": 3210836,
-      "lifetime_downloads": 50,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "210d85115f58bac277411e1ceb6a1c4d",
+      "size": 3210829,
+      "lifetime_downloads": 55,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1628,12 +1628,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/hallowseve/hallowseve/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/hallowseve/hallowseve/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/hallowseve.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "58b95b8bf3c9d366a2e89acea3adbc59",
-      "size": 621020,
-      "lifetime_downloads": 50,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "4cd73f3e5b06373ddc11a0ccf917f7ee",
+      "size": 621013,
+      "lifetime_downloads": 62,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1687,12 +1687,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/haque/haque/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/haque/haque/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/haque.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-18",
-      "md5": "549095410425bd346b65abd2ce54aa24",
-      "size": 3091016,
-      "lifetime_downloads": 62,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "0bcd2755be20256a33b53e2484c2c0ba",
+      "size": 3090983,
+      "lifetime_downloads": 68,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1756,12 +1756,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/hollow_knight_silksong/hollow_knight_silksong/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/hollow_knight_silksong/hollow_knight_silksong/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/hollow_knight_silksong.zip",
-      "date_updated": "2026-11-04T00:53",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2026-01-17",
-      "md5": "a2055c5b4f85baa571a3cc98f63e202e",
-      "size": 508854,
-      "lifetime_downloads": 604,
-      "last_commit": "Purge unreleased ports"
+      "md5": "17e28302a06c211398c9fd5791c609ab",
+      "size": 508687,
+      "lifetime_downloads": 778,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1878,12 +1878,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/impostorfactory/impostorfactory/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/impostorfactory/impostorfactory/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/impostorfactory.zip",
-      "date_updated": "2026-11-23T13:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-05-13",
-      "md5": "d657c9061526c872d70510a525a1452c",
-      "size": 393403,
-      "lifetime_downloads": 79,
-      "last_commit": "Fix several invalid or wrong gameinfo.xml files"
+      "md5": "480c3f951e5d8e033a8024f46229fa84",
+      "size": 393314,
+      "lifetime_downloads": 88,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1937,12 +1937,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/iosas/iosas/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/iosas/iosas/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/iosas.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-11-11",
-      "md5": "de5bb315afa6090069b196d3e1d4aaf7",
-      "size": 5716026,
-      "lifetime_downloads": 185,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "725246163ebe3228b0270bfb1767fc7c",
+      "size": 5715977,
+      "lifetime_downloads": 190,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -1994,12 +1994,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/to_the_moon_beachsode/to_the_moon_beachsode/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/to_the_moon_beachsode/to_the_moon_beachsode/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/to_the_moon_beachsode.zip",
-      "date_updated": "2026-11-03T12:36",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2026-05-13",
-      "md5": "e40812924663da601c2be650e34711d1",
-      "size": 217688,
-      "lifetime_downloads": 35,
-      "last_commit": "[ROGMAKER] Swap pm_platform_helper location in script to prevent library conflict"
+      "md5": "0b0fbaf3d02f56a3bc965f1488c79367",
+      "size": 217599,
+      "lifetime_downloads": 46,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2041,12 +2041,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/kanon/kanon/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/kanon/kanon/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/kanon.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-17",
-      "md5": "1d07958f96556017fcc5cc98b9c93649",
-      "size": 334026,
-      "lifetime_downloads": 35,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "41c70bc2b634508982f880cbd9365541",
+      "size": 334018,
+      "lifetime_downloads": 42,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2085,12 +2085,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/oracles-randomizer-ng/oracles-randomizer-ng/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/oracles-randomizer-ng/oracles-randomizer-ng/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/oracles-randomizer-ng.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2026-01-04",
-      "md5": "5b3eb3751e035fb40cd24eeaf5a7fe14",
-      "size": 6180395,
-      "lifetime_downloads": 129,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "61c81a29cdb2dfa6945b11b548ae90f6",
+      "size": 6179843,
+      "lifetime_downloads": 144,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2129,12 +2129,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/lighthouse/lighthouse/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/lighthouse/lighthouse/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/lighthouse.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-07-31",
-      "md5": "5ce654f90b05d299dd180a9efa78c0f6",
-      "size": 8348521,
-      "lifetime_downloads": 846,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "05b343f0f944ca4af5b5e92a6f7a6750",
+      "size": 8348511,
+      "lifetime_downloads": 914,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2176,12 +2176,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/littlebusters/littlebusters/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/littlebusters/littlebusters/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/littlebusters.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-17",
-      "md5": "f4daf24f6f6a3a096668b79170f1ac2f",
-      "size": 711858,
-      "lifetime_downloads": 32,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "3c2f246320b9064d45929aff76af1b32",
+      "size": 711850,
+      "lifetime_downloads": 37,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2252,12 +2252,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/lunarlux/lunarlux/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/lunarlux/lunarlux/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/lunarlux.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-18",
-      "md5": "53430adf75b658e5f2e256d3623997ad",
-      "size": 5524902,
-      "lifetime_downloads": 82,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "e5eccbfd0e1dd7d5bb30428337e426b6",
+      "size": 5524864,
+      "lifetime_downloads": 86,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2304,12 +2304,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/fna/marvelcosmicinvasion/marvelcosmicinvasion/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/fna/marvelcosmicinvasion/marvelcosmicinvasion/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/marvelcosmicinvasion.zip",
-      "date_updated": "2026-10-28T18:12",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2026-07-06",
-      "md5": "482869c941eb4fc480cb48aa2fa52de5",
-      "size": 5080705,
-      "lifetime_downloads": 1195,
-      "last_commit": "[MCI] Fix missing heroes and audio on ALSA-only CFWs, rework LAN, add optional extra AOT"
+      "md5": "f66c115da67e39e32d1b3bec27b64c9d",
+      "size": 5080671,
+      "lifetime_downloads": 1494,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2359,12 +2359,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/madhouse/madhouse/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/madhouse/madhouse/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/madhouse.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-28",
-      "md5": "8f665edb4104e81900f180c29ed454b9",
-      "size": 5142365,
-      "lifetime_downloads": 81,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "00eb22983f6295d8b307541cde3616a2",
+      "size": 5142331,
+      "lifetime_downloads": 87,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2635,12 +2635,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/nubbysnumberfactory/nubbysnumberfactory/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/nubbysnumberfactory/nubbysnumberfactory/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/nubbysnumberfactory.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-18",
-      "md5": "b1d2025eac67e6c3f2530ef9490864d0",
-      "size": 31482419,
-      "lifetime_downloads": 95,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "7fb8183694cc1840e8dda89d328c5357",
+      "size": 31482408,
+      "lifetime_downloads": 103,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2691,12 +2691,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/oceansheart/oceansheart/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/oceansheart/oceansheart/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/oceansheart.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "090874725768ed950341c2941063f876",
-      "size": 1301557,
-      "lifetime_downloads": 156,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "4503925732a1ad3bbb71f166364fe287",
+      "size": 1301549,
+      "lifetime_downloads": 182,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2745,12 +2745,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/ooo/ooo/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/ooo/ooo/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/ooo.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-01-01",
-      "md5": "b49ca8616f94cdad362578e5409a2640",
-      "size": 5067909,
-      "lifetime_downloads": 104,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "19b00ac2c3543b2ebda6efbb0b127373",
+      "size": 5067904,
+      "lifetime_downloads": 114,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2791,12 +2791,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/osanasrevenge/osanasrevenge/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/osanasrevenge/osanasrevenge/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/osanasrevenge.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "5cc669a06ad5cd22953d509bd6ca565f",
-      "size": 373099,
-      "lifetime_downloads": 43,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "cc673548e98c72c274af5739cb18048d",
+      "size": 373091,
+      "lifetime_downloads": 54,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2889,12 +2889,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/pksinew/pksinew/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/pksinew/pksinew/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pksinew.zip",
-      "date_updated": "2026-05-13T16:58",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2026-02-20",
-      "md5": "aa6e998580ebd06d2e93afe9a18e0b18",
-      "size": 64818991,
-      "lifetime_downloads": 18,
-      "last_commit": "[PKSINEW] v1.3.9"
+      "md5": "95181e1c2d2d31b5983267edc9cd92c6",
+      "size": 64818983,
+      "lifetime_downloads": 127,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2933,12 +2933,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/paperboat/paperboat/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/paperboat/paperboat/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/paperboat.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-09-17",
-      "md5": "1962d90c1bf85a8a5616e2fabb3870ca",
-      "size": 11876830,
-      "lifetime_downloads": 1003,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "9db104c5aa0a248dfc984daa0e467269",
+      "size": 11876820,
+      "lifetime_downloads": 1113,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -2977,12 +2977,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/pharos/pharos/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/pharos/pharos/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pharos.zip",
-      "date_updated": "2026-12-02T20:21",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2026-01-29",
-      "md5": "598bf588f885d4e7159bd078926c12f2",
+      "md5": "82a84e08ce473a83fd212daec339de48",
       "size": 23846267,
-      "lifetime_downloads": 5407,
-      "last_commit": "[Pharos] Update to v1.3.1"
+      "lifetime_downloads": 5724,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3034,12 +3034,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/pizzatower/pizzatower/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/pizzatower/pizzatower/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pizzatower.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-18",
-      "md5": "0b782418d728662d8b17b4b1d9a680df",
-      "size": 7361962,
-      "lifetime_downloads": 264,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "b6a47f1afdd1aec694fc6960a5bc0a0d",
+      "size": 7361976,
+      "lifetime_downloads": 280,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3080,12 +3080,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/planetarian/planetarian/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rlvm/planetarian/planetarian/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/planetarian.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-17",
-      "md5": "a05b6769489aaa391b2d4b034b0bde96",
-      "size": 510081,
-      "lifetime_downloads": 26,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "012067466829a05ebc6e6e5800a9d67f",
+      "size": 510073,
+      "lifetime_downloads": 31,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3126,12 +3126,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/pocketcrystalleague/pocketcrystalleague/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/pocketcrystalleague/pocketcrystalleague/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pocketcrystalleague.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-18",
-      "md5": "39895e4a8013a85f436ecfea8ecb1673",
-      "size": 17560818,
-      "lifetime_downloads": 157,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "7e9138b7b3087e98f283265f0f4ecfd7",
+      "size": 17560800,
+      "lifetime_downloads": 173,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3173,12 +3173,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/pkmn_fireash/pkmn_fireash/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/pkmn_fireash/pkmn_fireash/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pkmn_fireash.zip",
-      "date_updated": "2026-11-03T12:36",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-02-07",
-      "md5": "f55b831ebdd9616dc2d638cedd6d70c6",
-      "size": 171020,
-      "lifetime_downloads": 220,
-      "last_commit": "[ROGMAKER] Swap pm_platform_helper location in script to prevent library conflict"
+      "md5": "23e3be1d246c715a2a52965fd5562124",
+      "size": 170944,
+      "lifetime_downloads": 265,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3223,12 +3223,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/pkmn_reborn/pkmn_reborn/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/pkmn_reborn/pkmn_reborn/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pkmn_reborn.zip",
-      "date_updated": "2026-11-03T12:36",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-05-13",
-      "md5": "ec982d07ef0223f214fe2ffe97619b29",
-      "size": 90455,
-      "lifetime_downloads": 93,
-      "last_commit": "[ROGMAKER] Swap pm_platform_helper location in script to prevent library conflict"
+      "md5": "50c4864617aa6da96f799362d2c7cb4a",
+      "size": 90347,
+      "lifetime_downloads": 128,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3273,12 +3273,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/pkmn_rejuvenation/pkmn_rejuvenation/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/pkmn_rejuvenation/pkmn_rejuvenation/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pkmn_rejuvenation.zip",
-      "date_updated": "2026-11-03T12:36",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-05-13",
-      "md5": "1bee107ed3982c6bf5f9edf1596c1490",
-      "size": 7434456,
-      "lifetime_downloads": 70,
-      "last_commit": "[ROGMAKER] Swap pm_platform_helper location in script to prevent library conflict"
+      "md5": "4fe78c18466364ba010c71b41167b9b9",
+      "size": 7434325,
+      "lifetime_downloads": 93,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3320,12 +3320,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/pkmn_tectonic/pkmn_tectonic/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/rpgmaker/pkmn_tectonic/pkmn_tectonic/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pkmn_tectonic.zip",
-      "date_updated": "2026-11-03T12:36",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-02-07",
-      "md5": "b74594855c3563be2dce3238326e4e47",
-      "size": 321293,
-      "lifetime_downloads": 182,
-      "last_commit": "[ROGMAKER] Swap pm_platform_helper location in script to prevent library conflict"
+      "md5": "caf059d03434ba56e78bc401e57285ba",
+      "size": 321158,
+      "lifetime_downloads": 203,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3369,12 +3369,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/pokewilds/pokewilds/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/pokewilds/pokewilds/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pokewilds.zip",
-      "date_updated": "2026-11-04T11:35",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-17",
-      "md5": "d18fc03b0877959f96779109d8284697",
-      "size": 2197770,
-      "lifetime_downloads": 122,
-      "last_commit": "[POKEWILDS] Fix a zink memory bug by forcing freedreno"
+      "md5": "801695c93c2a6f1c993ed3541a314571",
+      "size": 2197761,
+      "lifetime_downloads": 156,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3413,12 +3413,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/sm64-ghostship/sm64-ghostship/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/sm64-ghostship/sm64-ghostship/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sm64-ghostship.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-01-18",
-      "md5": "82402dbcb4f0863d177d11b99cd5b7e1",
-      "size": 7336132,
-      "lifetime_downloads": 701,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "e6e1d6d3c815b8d35e970a02529cf1fd",
+      "size": 7336134,
+      "lifetime_downloads": 755,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3505,12 +3505,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh2/soh2/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh2/soh2/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/soh2.zip",
-      "date_updated": "2026-11-23T13:01",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-11-11",
-      "md5": "c8923011d06c256c6c7ba43e52652d22",
-      "size": 15523004,
-      "lifetime_downloads": 594,
-      "last_commit": "Fix several invalid or wrong gameinfo.xml files"
+      "md5": "639a415daf6e19481fb17ceca4f84cfb",
+      "size": 15523003,
+      "lifetime_downloads": 643,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3579,12 +3579,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/shrineslegacy/shrineslegacy/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/shrineslegacy/shrineslegacy/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/shrineslegacy.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-10-07",
-      "md5": "869476a6b4eebe333916a148ae5ae484",
+      "md5": "13936c3861426d7cf7842550fe707aea",
       "size": 5625667,
-      "lifetime_downloads": 123,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "lifetime_downloads": 128,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3630,12 +3630,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.1/sonic.1/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.1/sonic.1/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonic.1.zip",
-      "date_updated": "2026-11-23T13:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-11-10",
-      "md5": "e88c61be49a3c96e66acfa29f564a8b1",
-      "size": 3222250,
-      "lifetime_downloads": 209,
-      "last_commit": "Fix several invalid or wrong gameinfo.xml files"
+      "md5": "096ad94a10154283cdb7da6b29caa662",
+      "size": 3221510,
+      "lifetime_downloads": 248,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3681,12 +3681,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.2/sonic.2/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.2/sonic.2/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonic.2.zip",
-      "date_updated": "2026-11-23T13:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-11-10",
-      "md5": "ff3e574150908975195264072ae254ca",
-      "size": 3305266,
-      "lifetime_downloads": 174,
-      "last_commit": "Fix several invalid or wrong gameinfo.xml files"
+      "md5": "5a79b5d201bf40a19d772249e69c7749",
+      "size": 3304431,
+      "lifetime_downloads": 206,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3725,12 +3725,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic3air/sonic3air/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic3air/sonic3air/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonic3air.zip",
-      "date_updated": "2026-04-23T18:24",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "cd8e66e812b6546e6753a1559de98061",
-      "size": 139476911,
-      "lifetime_downloads": 0,
-      "last_commit": "[SONIC3AIR] Update to 29cf83c"
+      "md5": "2207cd91353d10710b748d89dbb0c75e",
+      "size": 139476909,
+      "lifetime_downloads": 203,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3786,12 +3786,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.cd/sonic.cd/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.cd/sonic.cd/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonic.cd.zip",
-      "date_updated": "2026-11-23T13:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-11-10",
-      "md5": "7c71a4163128ec7139ca4af7b7b17525",
-      "size": 2977197,
-      "lifetime_downloads": 201,
-      "last_commit": "Fix several invalid or wrong gameinfo.xml files"
+      "md5": "c44020d26e038c1150af615abc056300",
+      "size": 2976447,
+      "lifetime_downloads": 230,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3847,12 +3847,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.mania/sonic.mania/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.mania/sonic.mania/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonic.mania.zip",
-      "date_updated": "2026-11-23T13:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-11-10",
-      "md5": "1ed486df8465a3c920fc973694e6187c",
-      "size": 2965602,
-      "lifetime_downloads": 315,
-      "last_commit": "Fix several invalid or wrong gameinfo.xml files"
+      "md5": "da60c71a85400c1d03dc73a28f12363b",
+      "size": 2965576,
+      "lifetime_downloads": 365,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3894,12 +3894,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/sonictimetwisted/sonictimetwisted/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/sonictimetwisted/sonictimetwisted/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonictimetwisted.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-18",
-      "md5": "123280f16fbbf44d088f1535014c7741",
-      "size": 97168246,
-      "lifetime_downloads": 105,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "38280202502636102c4c1aedd67b7195",
+      "size": 97168234,
+      "lifetime_downloads": 112,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -3944,12 +3944,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/sonictt16b/sonictt16b/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/sonictt16b/sonictt16b/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonictt16b.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-18",
-      "md5": "71bf453759dbe3bed909454071e3a467",
-      "size": 14951269,
-      "lifetime_downloads": 201,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "f1aa4b854f8c1c05c28a5e874a41d0f2",
+      "size": 14951236,
+      "lifetime_downloads": 226,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4037,12 +4037,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/spaghettikart/spaghettikart/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/spaghettikart/spaghettikart/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/spaghettikart.zip",
-      "date_updated": "2026-11-23T13:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-01-25",
-      "md5": "5a8e37663dc6abaf2f5397cea29602d6",
-      "size": 12875643,
-      "lifetime_downloads": 534,
-      "last_commit": "Fix several invalid or wrong gameinfo.xml files"
+      "md5": "3526595bfae2697a5c1e6543bd5852e4",
+      "size": 12875571,
+      "lifetime_downloads": 581,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4155,12 +4155,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/valleycore/valleycore/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/valleycore/valleycore/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/valleycore.zip",
-      "date_updated": "2026-09-24T11:48",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-11-29",
-      "md5": "1c9fbd8eda913430acfbe271e9465570",
-      "size": 2097472,
-      "lifetime_downloads": 297,
-      "last_commit": "[VALLEYCORE] Accept patched aarch64 binary in game data check"
+      "md5": "ebf78e5182176279ee08f232c1fe9d63",
+      "size": 2097408,
+      "lifetime_downloads": 503,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4200,12 +4200,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/starship/starship/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/starship/starship/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/starship.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-11-11",
-      "md5": "786278685c461cda8b00217a2411c926",
-      "size": 6912548,
-      "lifetime_downloads": 647,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "2c4491844e02042338cf42ff762c1b09",
+      "size": 6912311,
+      "lifetime_downloads": 697,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4247,12 +4247,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/steamlink/steamlink/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/steamlink/steamlink/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/steamlink.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2026-01-04",
-      "md5": "3b71bdc7b3c024cbd78d2df7f09aab55",
-      "size": 21555872,
-      "lifetime_downloads": 373,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "3d91c04ea85b685cf871f23ed8ff911a",
+      "size": 21555783,
+      "lifetime_downloads": 412,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4293,12 +4293,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/smb1r/smb1r/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/smb1r/smb1r/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/smb1r.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-09-15",
-      "md5": "3f6efe17778a4bd5a291233fc893dc1a",
-      "size": 67780144,
-      "lifetime_downloads": 735,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "0570eacc248037555db3d7e32fc9dc8d",
+      "size": 67780124,
+      "lifetime_downloads": 797,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4337,12 +4337,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/mariokartzx/mariokartzx/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/mariokartzx/mariokartzx/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/mariokartzx.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-02-08",
-      "md5": "24741009dcbcc0ca420374d6c2987a61",
-      "size": 2924129,
-      "lifetime_downloads": 271,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "3445bd820becbecb92e0bce201069545",
+      "size": 2924127,
+      "lifetime_downloads": 278,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4384,12 +4384,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/smxpr/smxpr/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/smxpr/smxpr/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/smxpr.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2026-02-07",
-      "md5": "4873385b05e9c1b38939c4c645844d58",
-      "size": 22242307,
-      "lifetime_downloads": 251,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "f475784349c2608dda88687de96844ed",
+      "size": 22242300,
+      "lifetime_downloads": 267,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4430,12 +4430,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/superstartrek/superstartrek/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/superstartrek/superstartrek/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/superstartrek.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-07-01",
-      "md5": "1dde60462240581a8773b6bb982fa636",
-      "size": 18135995,
-      "lifetime_downloads": 94,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "a0c1051c3f81df8450a0b0f79f135212",
+      "size": 18135987,
+      "lifetime_downloads": 98,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4547,12 +4547,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/thegirlfromarkanya/thegirlfromarkanya/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/thegirlfromarkanya/thegirlfromarkanya/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/thegirlfromarkanya.zip",
-      "date_updated": "2026-11-23T12:16",
+      "date_updated": "2026-12-14T20:23",
       "first_seen": "2026-01-17",
-      "md5": "d356953a80f597bbadc61ea7acfb820a",
-      "size": 1098361,
-      "lifetime_downloads": 31,
-      "last_commit": "Consistency: all screenshots sized and png, fix gameinfo.xml files pointing to stale paths"
+      "md5": "a4f7e36e3135ac25136170c0f514c79b",
+      "size": 1098213,
+      "lifetime_downloads": 38,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4688,12 +4688,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zeldaxd-mercurischess/zeldaxd-mercurischess/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zeldaxd-mercurischess/zeldaxd-mercurischess/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zeldaxd-mercurischess.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "bb53836e902b7ea36f7d2e763a1df145",
-      "size": 384414,
-      "lifetime_downloads": 72,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "54cd0c7bf680135a94f40e4f8030f30f",
+      "size": 384406,
+      "lifetime_downloads": 88,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4733,12 +4733,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zelda-mercurischest/zelda-mercurischest/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zelda-mercurischest/zelda-mercurischest/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-mercurischest.zip",
-      "date_updated": "2026-11-23T13:04",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "f964413ecbbdc0625566f4976eb06c94",
-      "size": 2775015,
-      "lifetime_downloads": 41,
-      "last_commit": "Fix several typos in port.json files"
+      "md5": "57995f41f411acaee9bc6cd5a0f7afe4",
+      "size": 2774998,
+      "lifetime_downloads": 48,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4778,12 +4778,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zelda-mysteryofsolarusdx/zelda-mysteryofsolarusdx/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zelda-mysteryofsolarusdx/zelda-mysteryofsolarusdx/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-mysteryofsolarusdx.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "4288da2ad918d3b848e73df15ed4ca67",
-      "size": 390138,
-      "lifetime_downloads": 86,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "64e5d328de5b01e5ed8fff9bd947f41b",
+      "size": 390130,
+      "lifetime_downloads": 102,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4823,12 +4823,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zelda-mysteryofsolarusxd/zelda-mysteryofsolarusxd/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zelda-mysteryofsolarusxd/zelda-mysteryofsolarusxd/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-mysteryofsolarusxd.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "905f98612c76c4d4ac77f5bd2d364a77",
-      "size": 357919,
-      "lifetime_downloads": 54,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "71df5f64a7312e6436b34e05647a425b",
+      "size": 357911,
+      "lifetime_downloads": 61,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4868,12 +4868,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zelda-roth-se/zelda-roth-se/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zelda-roth-se/zelda-roth-se/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-roth-se.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "5b944586d6fcb5eac1775a2c9a8fc608",
-      "size": 380979,
-      "lifetime_downloads": 69,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "2aec1281e0dc22bf093387bd2637bb88",
+      "size": 380971,
+      "lifetime_downloads": 80,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4913,12 +4913,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zelda-bookofmudora/zelda-bookofmudora/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zelda-bookofmudora/zelda-bookofmudora/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-bookofmudora.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "d1ce89eb28d8b7222dce5bb44db81c25",
-      "size": 499056,
-      "lifetime_downloads": 65,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "c4f9ee2eefae70c1f72aa4b3fc812407",
+      "size": 499048,
+      "lifetime_downloads": 76,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -4958,12 +4958,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zeldo-labors/zeldo-labors/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zeldo-labors/zeldo-labors/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zeldo-labors.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2026-01-01",
-      "md5": "7bb0b86ec1276f1910c5bf31a9a66e88",
-      "size": 666465,
-      "lifetime_downloads": 45,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "a4f6bd5fa2fb9de49503bd11a1e3e552",
+      "size": 666457,
+      "lifetime_downloads": 51,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5006,12 +5006,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-dusklight/zelda-dusklight/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-dusklight/zelda-dusklight/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-dusklight.zip",
-      "date_updated": "2026-09-30T11:01",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2026-05-12",
-      "md5": "b7bc4df2494ffbec1baefc089e1ca679",
-      "size": 39937833,
-      "lifetime_downloads": 740,
-      "last_commit": "[DUSKLIGHT] Update to v2.0.3"
+      "md5": "0c32450fa76eff0edde9b0de91efb917",
+      "size": 39937777,
+      "lifetime_downloads": 986,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5051,12 +5051,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zeldoschallenge/zeldoschallenge/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zeldoschallenge/zeldoschallenge/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zeldoschallenge.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "692aa469acc0f019a3760bb28e197c00",
-      "size": 411979,
-      "lifetime_downloads": 45,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "de21f892452ab16a5cf4574f610da9d5",
+      "size": 411972,
+      "lifetime_downloads": 52,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5096,12 +5096,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zeldoschallenge2/zeldoschallenge2/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/zeldoschallenge2/zeldoschallenge2/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zeldoschallenge2.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "66f48988a6e4c9f26ef42756fb111925",
-      "size": 610788,
-      "lifetime_downloads": 56,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "f2863447c067f99a1ff836aa75980d8a",
+      "size": 610781,
+      "lifetime_downloads": 64,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5141,12 +5141,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-lttp/zelda-lttp/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-lttp/zelda-lttp/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-lttp.zip",
-      "date_updated": "2026-07-13T10:09",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2026-07-10",
-      "md5": "8197ec800c1b7bf56bcd1161510c5539",
-      "size": 1863329,
-      "lifetime_downloads": 27,
-      "last_commit": "Comment out LinkGraphics setting."
+      "md5": "abed06bc4d4e84f80fb5553044cbf41a",
+      "size": 1863237,
+      "lifetime_downloads": 410,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5195,12 +5195,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/zeldadoi/zeldadoi/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/zeldadoi/zeldadoi/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zeldadoi.zip",
-      "date_updated": "2026-12-07T13:13",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-12-16",
-      "md5": "b5d5d25db88e1dd02756f2f03fbfdc32",
-      "size": 35175860,
-      "lifetime_downloads": 150,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "860dc2716943d81b434209928a73733e",
+      "size": 35175851,
+      "lifetime_downloads": 157,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5240,12 +5240,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-ladxhd/zelda-ladxhd/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-ladxhd/zelda-ladxhd/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-ladxhd.zip",
-      "date_updated": "2026-11-23T13:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2026-07-09",
-      "md5": "58e4a376fd1cb559817edb893bb12c54",
-      "size": 1761710,
-      "lifetime_downloads": 753,
-      "last_commit": "Fix several invalid or wrong gameinfo.xml files"
+      "md5": "7dfac1175800b30666e32a8795f40220",
+      "size": 1761405,
+      "lifetime_downloads": 853,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5395,12 +5395,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/tunics!/tunics!/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/tunics!/tunics!/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/tunics.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2026-07-10",
-      "md5": "bbbb5c9bbad051d226f9d4809aa30ea0",
-      "size": 2422624,
+      "md5": "2112de5fadf7c1a4619e1e4efd189505",
+      "size": 2422618,
       "lifetime_downloads": 103,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5447,12 +5447,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/ufo50/ufo50/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/ufo50/ufo50/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/ufo50.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-18",
-      "md5": "865fdd1517ad95556611f25ddbb8435d",
-      "size": 5604044,
-      "lifetime_downloads": 1168,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "af950842e628e7474962fdc1ac9a3a43",
+      "size": 5604009,
+      "lifetime_downloads": 1221,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5507,12 +5507,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/undertale/undertale/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/undertale/undertale/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/undertale.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-18",
-      "md5": "b6636e4671186f3f548c17a6a3aaa89d",
-      "size": 9528714,
-      "lifetime_downloads": 313,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "96d6ee2d32841e69a0b51044734d1b3a",
+      "size": 9528672,
+      "lifetime_downloads": 331,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5569,12 +5569,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/undertaleredyellow/undertaleredyellow/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/undertaleredyellow/undertaleredyellow/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/undertaleredyellow.zip",
-      "date_updated": "2026-12-07T13:13",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-05-19",
-      "md5": "7b9be0973803db0a8a3f34fd6db3478d",
-      "size": 10117871,
-      "lifetime_downloads": 177,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "e1811e7ccaefcee323bc28293fc5e5cd",
+      "size": 10117833,
+      "lifetime_downloads": 187,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5631,12 +5631,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/utyellow/utyellow/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/utyellow/utyellow/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/utyellow.zip",
-      "date_updated": "2026-12-07T13:13",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-11-11",
-      "md5": "6f85f3c0ed9c5186f8ebaac3673abf5c",
-      "size": 3933703,
-      "lifetime_downloads": 274,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "d514aa44abce61b4edcf98650b4b5301",
+      "size": 3933674,
+      "lifetime_downloads": 291,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5698,12 +5698,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/valhalla/valhalla/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/valhalla/valhalla/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/valhalla.zip",
-      "date_updated": "2026-12-07T13:13",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-08-25",
-      "md5": "8fd31a06296796f14004927876ef8e93",
-      "size": 2420372,
-      "lifetime_downloads": 135,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "0529fcd039896edb4b4ecf0ac83afa73",
+      "size": 2420366,
+      "lifetime_downloads": 140,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5763,12 +5763,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/vhr/vhr/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/vhr/vhr/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/vhr.zip",
-      "date_updated": "2026-12-07T13:13",
+      "date_updated": "2026-12-14T20:24",
       "first_seen": "2025-11-11",
-      "md5": "8caa6004afc79c00c1c2a3ee0fc5ad54",
-      "size": 5648952,
-      "lifetime_downloads": 614,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "caa5263052753c01448451e32edffe4c",
+      "size": 5648916,
+      "lifetime_downloads": 626,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5889,12 +5889,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/wolf3d/wolf3d/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/wolf3d/wolf3d/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/wolf3d.zip",
-      "date_updated": "2026-11-23T13:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-11-11",
-      "md5": "28784ad8748a314c9eea63ccf9b02fcd",
-      "size": 6875352,
-      "lifetime_downloads": 173,
-      "last_commit": "Fix several invalid or wrong gameinfo.xml files"
+      "md5": "fece1231af4a901f986305037b11c0cd",
+      "size": 6874095,
+      "lifetime_downloads": 196,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
@@ -5933,12 +5933,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/yarntown/yarntown/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/solarus/yarntown/yarntown/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/yarntown.zip",
-      "date_updated": "2026-11-23T15:02",
+      "date_updated": "2026-12-14T20:25",
       "first_seen": "2025-05-18",
-      "md5": "39c07beee1b221c887d8ddb19e23d762",
-      "size": 584854,
-      "lifetime_downloads": 74,
-      "last_commit": "Fix several launchscripts for Crossmix compatibility and put MDD on 64bit"
+      "md5": "148ff87789bcb0e41c47523bb5090362",
+      "size": 584847,
+      "lifetime_downloads": 88,
+      "last_commit": "De-slopify comments and be consistent across the entire repository"
     }
   },
   {
