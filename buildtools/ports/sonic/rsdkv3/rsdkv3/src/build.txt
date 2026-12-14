@@ -1,31 +1,6 @@
 set -e
 
-# Retry git clone on transient HTTP 500s.
-git_clone_retry() {
-    local url target attempt
-    for arg in "$@"; do
-        case "$arg" in
-            http*|git@*|ssh://*|git://*) url="$arg" ;;
-            -*) ;;
-            *) [[ -n "$url" ]] && target="$arg" ;;
-        esac
-    done
-    if [[ -z "$target" && -n "$url" ]]; then
-        target="${url##*/}"
-        target="${target%.git}"
-    fi
-    for attempt in 1 2 3 4 5; do
-        if git clone "$@"; then
-            return 0
-        fi
-        [[ -n "$target" && -d "$target" ]] && rm -rf "$target"
-        local delay=$((attempt * 5))
-        echo "git clone failed (attempt $attempt); retrying in ${delay}s..." >&2
-        sleep "$delay"
-    done
-    echo "git clone failed after 5 attempts" >&2
-    return 1
-}
+source /root/buildtools/lib_common.sh
 
 # Build SDL2 2.32 for link-time only. Device provides libSDL2 at runtime.
 git_clone_retry https://github.com/libsdl-org/SDL.git
@@ -66,46 +41,13 @@ cp -L /usr/lib/aarch64-linux-gnu/libtheoradec.so.1 ./build/libs/libtheoradec.so.
 cp -L /usr/lib/aarch64-linux-gnu/libvorbis.so.0 ./build/libs/libvorbis.so.0
 cp -L /usr/lib/aarch64-linux-gnu/libvorbisfile.so.3 ./build/libs/libvorbisfile.so.3
 
-# Verify library coverage. The binary's output path varies by generator; find it.
+# Verify every NEEDED entry is either staged or device-provided. The binary's
+# output path varies by generator; find it.
 bin=$(find build -maxdepth 3 -name RSDKv3 -type f | head -n1)
 if [[ -z "$bin" ]]; then
     echo "ERROR: built RSDKv3 binary not found under build/"; exit 1
 fi
 echo "Binary: $bin"
-needed=$(readelf -d "$bin" | awk -F'[][]' '/NEEDED/ {print $2}')
-echo "Binary NEEDED:"; echo "$needed"
-echo "Staged:"; ls build/libs/
-
-direct_staged_libs="libogg.so.0 libtheoradec.so.1 libvorbis.so.0 libvorbisfile.so.3"
-# Not in the binary's DT_NEEDED, so these skip the NEED check.
-transitive_staged_libs="libtheora.so.0"
-staged_libs="$direct_staged_libs $transitive_staged_libs"
-# ld-linux-aarch64.so.1 is the dynamic loader; always present.
-system_libs="libSDL2-2.0.so.0 libGLESv2.so.2 \
-             libc.so.6 libm.so.6 libpthread.so.0 libdl.so.2 librt.so.1 \
-             libstdc++.so.6 libgcc_s.so.1 \
-             ld-linux-aarch64.so.1"
-
-for lib in $direct_staged_libs; do
-    if ! echo "$needed" | grep -qx "$lib"; then
-        echo "ERROR: staged $lib but binary does not NEED it"; exit 1
-    fi
-    if [ ! -f "build/libs/$lib" ]; then
-        echo "ERROR: $lib missing from build/libs/"; exit 1
-    fi
-done
-for lib in $transitive_staged_libs; do
-    if [ ! -f "build/libs/$lib" ]; then
-        echo "ERROR: transitive $lib missing from build/libs/"; exit 1
-    fi
-done
-
-# Every NEEDED entry must be either staged or in the system allowlist.
-while read -r lib; do
-    [[ -z "$lib" ]] && continue
-    if ! echo " $staged_libs $system_libs " | grep -q " $lib "; then
-        echo "ERROR: binary NEEDs $lib but it is neither staged nor on the system allowlist"; exit 1
-    fi
-done <<< "$needed"
+check_needed "$bin" build/libs libtheora.so.0
 
 cd ..

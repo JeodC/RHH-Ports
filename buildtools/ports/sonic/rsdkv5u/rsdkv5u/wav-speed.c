@@ -1,16 +1,16 @@
 /* SPDX-License-Identifier: MIT
  * Copyright (c) 2026 RHH-Ports contributors
  *
- * wav-speed: tempo-change a PCM16 WAV without pitch shift.
+ * wav-speed: resample a PCM16 WAV to play back faster or slower.
  * Usage: wav-speed <ratio> <in.wav> <out.wav>
  *
  * ratio = 1.2 plays back 1.2x faster.
  *
- * Approach: linear-interpolate the sample buffer to emit ceil(src_frames/ratio)
+ * Approach: linear-interpolate the sample buffer to emit src_frames/ratio
  * frames at the ORIGINAL sample rate. The output is the same format as the
  * input (channels, bit depth, sample rate preserved) with fewer/more frames.
- * Pitch is preserved because sample rate is unchanged; only duration shrinks
- * by the ratio.
+ * Tempo and pitch both change by the ratio: 1.2 raises the pitch about three
+ * semitones.
  *
  * This is a naive resample (no anti-aliasing), which is fine for music that
  * will be re-encoded to Vorbis by oggenc afterward.

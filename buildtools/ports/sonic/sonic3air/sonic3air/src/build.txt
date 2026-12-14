@@ -1,31 +1,6 @@
 set -e
 
-# Retry git clone on transient HTTP 500s.
-git_clone_retry() {
-    local url target attempt
-    for arg in "$@"; do
-        case "$arg" in
-            http*|git@*|ssh://*|git://*) url="$arg" ;;
-            -*) ;;
-            *) [[ -n "$url" ]] && target="$arg" ;;
-        esac
-    done
-    if [[ -z "$target" && -n "$url" ]]; then
-        target="${url##*/}"
-        target="${target%.git}"
-    fi
-    for attempt in 1 2 3 4 5; do
-        if git clone "$@"; then
-            return 0
-        fi
-        [[ -n "$target" && -d "$target" ]] && rm -rf "$target"
-        local delay=$((attempt * 5))
-        echo "git clone failed (attempt $attempt); retrying in ${delay}s..." >&2
-        sleep "$delay"
-    done
-    echo "git clone failed after 5 attempts" >&2
-    return 1
-}
+source /root/buildtools/lib_common.sh
 
 # Build SDL2 2.32 for link-time only. Device provides libSDL2 at runtime.
 git_clone_retry https://github.com/libsdl-org/SDL.git
@@ -112,21 +87,9 @@ mv data.new data
 echo "Packaged data/ contents:"; ls -l data/
 cd ../..
 
-# sonic3air ships no libs. Warn if upstream adds a NEEDED entry the device
-# doesn't provide.
+# sonic3air ships no libs, so every NEEDED entry must be device-provided.
 mkdir -p Oxygen/sonic3air/build/_cmake/build/libs
-needed=$(readelf -d Oxygen/sonic3air/sonic3air_linux | awk -F'[][]' '/NEEDED/ {print $2}')
-echo "Binary NEEDED:"; echo "$needed"
-# ld-linux-aarch64.so.1 is the dynamic loader; always present.
-system_libs="libSDL2-2.0.so.0 libGLESv2.so.2 libcurl.so.4 \
-             libc.so.6 libm.so.6 libpthread.so.0 libdl.so.2 librt.so.1 \
-             libstdc++.so.6 libgcc_s.so.1 \
-             ld-linux-aarch64.so.1"
-while read -r lib; do
-  [[ -z "$lib" ]] && continue
-  if ! echo " $system_libs " | grep -q " $lib "; then
-    echo "::warning::Binary NEEDs $lib but it is not on the system allowlist; consider shipping it"
-  fi
-done <<< "$needed"
+DEVICE_LIBS+=" libcurl.so.4"
+check_needed Oxygen/sonic3air/sonic3air_linux Oxygen/sonic3air/build/_cmake/build/libs
 
 cd ..

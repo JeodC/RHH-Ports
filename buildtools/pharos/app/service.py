@@ -185,7 +185,6 @@ def _daemon_alive(pid_file: Path, timeout: float = 5.0) -> bool:
 def _cleanup_runtime_files() -> None:
     for f in (
         Path(INSTALL_DIR) / "resources" / "daemon.pid",
-        Path(INSTALL_DIR) / "resources" / "daemon.state.json",
         Path(INSTALL_DIR) / "logs" / "daemon.log",
         Path(INSTALL_DIR) / "logs" / "daemon.log.1",
     ):

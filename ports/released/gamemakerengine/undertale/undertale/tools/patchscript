@@ -26,7 +26,7 @@ export DATAFILE="undertale.port"
 export TMPDIR="$GAMEDIR/tmp"
 
 prepare_system() {
-    # Test for commands: python, zip
+    # Test for python3
     PYTHON=$(command -v python3)
     if [ -z "$PYTHON" ]; then
         emit_fail_msg "Missing Python!"

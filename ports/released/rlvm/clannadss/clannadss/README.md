@@ -29,7 +29,7 @@ clannadss/gamedata
 
 ## Notes
 
-Side Stories is an auto-text game, unlike other visual key novels. It is also experimental and may have issues.
+Side Stories is an auto-text game, unlike Key's other visual novels. It is also experimental and may have issues.
 
 
 ## Runtimes

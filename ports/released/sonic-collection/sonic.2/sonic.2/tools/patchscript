@@ -328,8 +328,8 @@ map_music_name() {
         # goes to Global/Continue.ogg for SfxName[Continue] at end-of-act.
         *_Continue)         echo Continue.ogg ;;
         # *_1up/*_ChaosEmerald/*_Event handled as SFX above.
-        # Origins still lacks the _F speed-shoes variants (mobile-only remixes);
-        # engine falls back to the un-sped track silently.
+        # Origins lacks the _F speed-shoes variants (mobile-only remixes), so
+        # extract_music generates them with gen_fast_track.
         *)                  echo "" ;;
     esac
 }
@@ -410,8 +410,8 @@ WingFortress.ogg|Invincibility.ogg)
 }
 
 # gen_fast_track <in.wav> <out.ogg>
-# wav-speed shortens the PCM 1.2x at the original sample rate. Pitch stays and
-# the tempo goes up, matching mobile's _F tracks.
+# Stands in for mobile's _F tracks. wav-speed shortens the PCM 1.2x at the
+# original sample rate, so the pitch rises with the tempo.
 gen_fast_track() {
     in="$1"; out="$2"
     [ -f "$in" ] || return 1
@@ -592,7 +592,7 @@ extract_hite() {
     fi
     rm -f "$GAMEDIR/HITE_sfx.hcakey"
 
-    # HITE cues we use from Origins Museum UI -> RSDKv4 S1 SoundFX paths:
+    # HITE cues we use from Origins Museum UI -> RSDKv4 S2 SoundFX paths:
     #   SFX_07_SEGA  -> Stage/Sega.wav    (title chant)
     #   SFX_02_ok    -> Global/Select.ogg (menu accept; RSDK-2---Select is wrong)
     for pair in "SFX_07_SEGA:Stage/Sega.wav" "SFX_02_ok:Global/Select.ogg"; do

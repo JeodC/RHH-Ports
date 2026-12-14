@@ -10,7 +10,7 @@ ASSETS_DIR="$GAMEDIR/tools"
 rm -rf $LOGFILE
 # Save the patcher pipe (original stdout) on fd 3 before redirecting stdout
 # through tee. This lets emit_fail_msg send dialog overrides straight to the
-# patcher GUI without them appearing in patchlog.txt.
+# patcher GUI without them appearing in otrlog.txt.
 exec 3>&1
 exec > >(tee -a "$LOGFILE") 2>&1
 

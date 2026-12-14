@@ -464,7 +464,7 @@ _retrying = False  # the last check had network errors, and SIGALRM will retry
 # The boot check can run before the network is up
 NETWORK_RETRY_S = 60
 
-# signal.sigsuspend is missing in python:3.11-slim-bullseye, the image the daemon is frozen in
+# Python's signal module has no sigsuspend, and not every platform has sigwaitinfo or sigtimedwait
 _HAVE_SIGWAITINFO = hasattr(signal, "sigwaitinfo")
 _HAVE_SIGTIMEDWAIT = hasattr(signal, "sigtimedwait")
 

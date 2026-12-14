@@ -1,6 +1,6 @@
 # Shared dependency-build helpers for HarbourMasters ports.
 #
-# Sourced by each port's src/build.txt at /root/buildtools/harbourmasters/lib_build.sh
+# Sourced by each port's src/build.txt at /root/buildtools/ports/harbourmasters/lib_build.sh
 # (the RHH-Ports repo root is bind-mounted at /root inside the build container).
 #
 # Provides:
@@ -21,7 +21,8 @@
 #   DEPS_DIR=/root/build-port/deps
 #   PROJECT_BUILD_DIR=$PROJECT_DIR/build
 #
-# Local-iteration knobs (see buildtools/Build-HMPort.ps1), no-ops in CI:
+# Local-iteration knobs, no-ops in CI. build_port.sh doesn't forward them, so
+# pass them with docker exec -e when running a recipe by hand:
 #   RHH_LOCAL=1           $PROJECT_DIR is a bind-mounted working copy: never
 #                         clone, never move HEAD, build exactly what's there
 #   RHH_SKIP_SUBMODULES=1 don't touch submodules of that working copy
@@ -60,20 +61,7 @@ _dep_mark_built() {
     : > "$1"
 }
 
-# GitHub occasionally returns transient HTTP 500s during git clone.
-git_clone_retry() {
-    local attempt
-    for attempt in 1 2 3 4 5; do
-        if git clone "$@"; then
-            return 0
-        fi
-        local delay=$((attempt * 5))
-        echo "git clone failed (attempt $attempt); retrying in ${delay}s..." >&2
-        sleep "$delay"
-    done
-    echo "git clone failed after 5 attempts" >&2
-    return 1
-}
+source /root/buildtools/lib_common.sh
 
 # submodule_update_retry <git-submodule-update-flags...>
 # Submodule init hits the same transient HTTP 500s as clone.

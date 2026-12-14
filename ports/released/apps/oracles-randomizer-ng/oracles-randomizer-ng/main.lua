@@ -15,7 +15,7 @@ local bg
 local menus = { mainMenu = {} }
 local selectedMenu = "mainMenu"
 local menuPositionYPercentage = 0.6   -- 60% vertical
-local menuPositionXPercentage = 1.15   -- 98% horizontal
+local menuPositionXPercentage = 1.15   -- 1.0 centers the left column
 local maxVisibleItems = 5  -- Number of items to display at once
 local startIndex = 0       -- Index of the first item in the visible range
 local selectedOption = 1
@@ -510,38 +510,6 @@ function drawRadioButtons()
     local helpTextX = buttonsCenterX - helpTextWidth / 2 + (windowWidth * 0.03)
     love.graphics.print(helpText, helpTextX, radioY + fontSize)
     love.graphics.setFont(menuFont)
-end
-
------------------------------------------------------------------------------------
--- HANDLE SELECTION ---------------------------------------------------------------
------------------------------------------------------------------------------------
-function handleSelection()
-    local selectedItem = menus[selectedMenu][selectedOption]
-    local label = type(selectedItem) == "table" and selectedItem.label or selectedItem
-
-    -- Toggle boolean options
-    if label == "Hard" or label == "Dungeons" or label == "Keysanity" or label == "Crossitems" or label == "Portals" then
-        selectedItem.value = not selectedItem.value
-        playUISound("toggle")
-
-    -- Cycle Music options
-    elseif label == "Music" then
-        selectedMusicIndex = (selectedMusicIndex % #musicOptions) + 1
-        selectedItem.value = musicOptions[selectedMusicIndex]
-        playUISound("toggle")
-
-    -- Generate options.ini and fade out
-    elseif label == "Generate" then
-        generateOptions()
-
-    -- Exit without saving
-    elseif label == "Exit" then
-        fadeOutBackgroundMusic()
-        fadeParams.fadeTimer = 0
-        fadeParams.fadeType = "out"
-        fadeParams.fadeFinished = false
-        playUISound("enter")
-    end
 end
 
 -----------------------------------------------------------------------------------

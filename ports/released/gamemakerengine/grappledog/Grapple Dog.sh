@@ -95,7 +95,7 @@ RL_ASOUNDRC_APPLIED=0
 
 case "$cfw_lower" in
     *darkos*)
-        # dArkOS: install dmix asoundrc so ES and Rogue Legacy can share ALSA simultaneously.
+        # dArkOS: install dmix asoundrc so ES and Grapple Dog can share ALSA simultaneously.
         [ -f "$HOME/.asoundrc" ] && $ESUDO cp "$HOME/.asoundrc" "$HOME/.asoundrc.rl_bak"
         $ESUDO cp "$GAMEDIR/asoundrc" "$HOME/.asoundrc"
         RL_ASOUNDRC_APPLIED=1

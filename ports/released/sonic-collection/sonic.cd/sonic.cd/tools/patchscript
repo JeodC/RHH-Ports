@@ -234,8 +234,8 @@ map_sfx_name() {
         SFX_SCD_P09_Bumper)          echo Stage/Bumper.wav ;;
         # Unmapped: F09/17/21/22/26/27/45/54/55/60/61/63/66-70/75-78
         # (unnamed/unused slots in SCD_sfx.acb)
-        # Missing from Origins entirely: AmyCaptured, Giggle, OuttaHere
-        # (Plus-only cues, likely in Music10_DLC which users may not have).
+        # OuttaHere, Giggle and AmyCaptured (P03/P06/P07 above) have no audio
+        # data in stock Origins. Ultrafix's SCD_sfx.acb fills them in.
         *) echo "" ;;
     esac
 }

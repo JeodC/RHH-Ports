@@ -4,7 +4,7 @@
 This port comes with the shareware and demo for Wolfenstein 3D and Spear of Destiny. LZWolf and ECWolf can run the following games:
 
 - [Wolfenstein 3D / Spear of Destiny](https://www.gog.com/en/game/wolfenstein_3d)
-- [Spear of Destiny Mission Packs]()
+- Spear of Destiny Mission Packs (`SD2`, `SD3`)
 - [Super Noah's Ark 3D](https://wisdomtree.itch.io/s3dna)
 
 To use them, place your game data (`.WL6`, `.SOD`, `.SD2`, `.SD3`, `.N3D`, etc) in `ports/wolf3d/data`.

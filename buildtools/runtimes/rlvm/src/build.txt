@@ -3,32 +3,7 @@ set -e
 # SuperEngine (rlvm successor), from JeodC's fork. -DRLVM_USE_GLES2=ON links
 # libGLESv2.so.2, so it needs no libGL or gl4es on the device.
 
-# Retry git clone on transient HTTP 500s.
-git_clone_retry() {
-    local url target attempt
-    for arg in "$@"; do
-        case "$arg" in
-            http*|git@*|ssh://*|git://*) url="$arg" ;;
-            -*) ;;
-            *) [[ -n "$url" ]] && target="$arg" ;;
-        esac
-    done
-    if [[ -z "$target" && -n "$url" ]]; then
-        target="${url##*/}"
-        target="${target%.git}"
-    fi
-    for attempt in 1 2 3 4 5; do
-        if git clone "$@"; then
-            return 0
-        fi
-        [[ -n "$target" && -d "$target" ]] && rm -rf "$target"
-        local delay=$((attempt * 5))
-        echo "git clone failed (attempt $attempt); retrying in ${delay}s..." >&2
-        sleep "$delay"
-    done
-    echo "git clone failed after 5 attempts" >&2
-    return 1
-}
+source /root/buildtools/lib_common.sh
 
 #### SuperEngine ####
 # Switch to master once the SDL2, GLEW and Boost.Locale PRs land upstream.

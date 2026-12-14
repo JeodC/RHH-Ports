@@ -233,8 +233,7 @@ map_sfx_name() {
         RSDK-1---LedgeBreak)       echo Stage/LedgeBreak.wav ;;
         RSDK-1---Waterfall)        echo Stage/Waterfall.wav ;;
         RSDK-1---Waterfall2)       echo Stage/Waterfall2.wav ;;
-        # Unmapped: S011-S018 (S3K shields, belong to Sonic 3&K not S1),
-        # SFX_A2/A5/AB/B8/D0 (unnamed / unused in RSDKv4 S1)
+        # Unmapped: SFX_A2/A5/AB/B8/D0 (unnamed / unused in RSDKv4 S1)
         *) echo "" ;;
     esac
 }
@@ -331,8 +330,8 @@ Starlight.ogg|ScrapBrain.ogg|Invincibility.ogg)
 }
 
 # gen_fast_track <in.wav> <out.ogg>
-# wav-speed shortens the PCM 1.2x at the original sample rate. Pitch stays and
-# the tempo goes up, matching mobile's _F tracks.
+# Stands in for mobile's _F tracks. wav-speed shortens the PCM 1.2x at the
+# original sample rate, so the pitch rises with the tempo.
 gen_fast_track() {
     in="$1"; out="$2"
     [ -f "$in" ] || return 1

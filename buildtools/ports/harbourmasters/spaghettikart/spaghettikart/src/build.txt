@@ -33,3 +33,4 @@ project_configure_and_build GenerateO2R \
     -DCMAKE_EXE_LINKER_FLAGS="-ldl -pthread -Wl,--no-relax"
 
 stage_libs Spaghettify
+fetch_gamecontrollerdb

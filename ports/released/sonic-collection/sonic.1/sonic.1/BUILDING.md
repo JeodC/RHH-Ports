@@ -29,7 +29,7 @@ This adds the Anniversary-mode roster: `SONIC AND TAILS`,
      -DCMAKE_BUILD_TYPE=Release \
      -DRETRO_REVISION=3 \
      -DRETRO_USE_HW_RENDER=OFF \
-     -DRETRO_DISABLE_PLUS=ON \
+     -DRETRO_DISABLE_PLUS=OFF \
      -DCMAKE_EXE_LINKER_FLAGS="-pthread"
    cmake --build build --config Release -j$(nproc)
    ```

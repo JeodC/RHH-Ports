@@ -131,7 +131,7 @@ if [ -n "$FILE" ]; then
     IFS=$TMP
 fi
 
-# Normalize $ENGINE and $INI
+# Bare filenames of $ENGINE and $IWAD
 ENGINE_BASE="$(basename "$ENGINE")"
 IWAD_BASE=$(basename "$IWAD")
 

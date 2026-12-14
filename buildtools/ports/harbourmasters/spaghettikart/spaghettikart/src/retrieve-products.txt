@@ -10,10 +10,7 @@ copy_binary Spaghettify
 # Upstream cmake may or may not produce .pdb depending on toolchain config.
 copy_binary_opt Spaghettify.pdb
 copy_o2r spaghetti.o2r
-
-# SpaghettiKart's build doesn't produce gamecontrollerdb.txt; fetch upstream.
-curl -sfL -o "$DESTDIR/gamecontrollerdb.txt" \
-    "https://raw.githubusercontent.com/mdqinc/SDL_GameControllerDB/master/gamecontrollerdb.txt"
+copy_extra gamecontrollerdb.txt
 
 replace_libs
 package_torch_assets yamls/ meta/ include/
