@@ -3993,12 +3993,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/unleashedrecomp/unleashedrecomp/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/unleashedrecomp/unleashedrecomp/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/unleashedrecomp.zip",
-      "date_updated": "2026-11-23T13:04",
+      "date_updated": "2026-12-14T22:05",
       "first_seen": "2026-01-02",
-      "md5": "6d4082efcc259ddac8174246ac20ba5e",
-      "size": 1167548,
-      "lifetime_downloads": 346,
-      "last_commit": "Fix several typos in port.json files"
+      "md5": "5a8aaef71e1952a6d36a05a8d1a850c2",
+      "size": 1167927,
+      "lifetime_downloads": 376,
+      "last_commit": "[UNLEASHEDRECOMP] Update build instructions"
     }
   },
   {
