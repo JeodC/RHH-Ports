@@ -11,7 +11,7 @@ Add your game data from your Steam or Itch.io installation to `ports/iosas/asset
 |R1|Reset room|
 
 ## Config
-The patch enables `saves/config.ini`. The god-mandala effect (which bogs down the CPU in certain rooms) now throttles its own redraw rate automatically, so there is no frameskip to tune. The one remaining option is `IdolSFX`: set `IdolSFX=0` to turn the effect off entirely for no stuttering at all. The patcher picks a sensible default based on your device's CPU.
+The patch enables `saves/config.ini`. The god-mandala effect (which bogs down the CPU in certain rooms) throttles its redraw rate automatically, so there is no frameskip to tune. The only option is `IdolSFX`: set `IdolSFX=0` to turn the effect off entirely for no stuttering at all. The patcher picks a sensible default based on your device's CPU.
 
 ## Importing / Exporting Save Data
 Steam saves are located at `\AppData\Local\IslesOfSeaAndSky` on Windows. Copy `save_v1_000.dat` or similar to `ports/iosas/saves` to use it. To export save data to your Steam or Itch.io install, do the reverse.

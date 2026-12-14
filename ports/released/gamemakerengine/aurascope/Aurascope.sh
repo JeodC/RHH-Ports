@@ -19,7 +19,7 @@ get_controls
 # Variables
 GAMEDIR="/$directory/ports/aurascope"
 
-# CD and set log
+# CD and set logging
 cd $GAMEDIR
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
@@ -46,7 +46,7 @@ export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 if [ ! -f patchlog.txt ] || [ -f $GAMEDIR/assets/data.win ]; then
     if [ -f "$controlfolder/utils/patcher.txt" ]; then
         export PATCHER_FILE="$GAMEDIR/tools/patchscript"
-        export PATCHER_GAME="$(basename "${0%.*}")" # This gets the current script filename without the extension
+        export PATCHER_GAME="$(basename "${0%.*}")"
         export PATCHER_TIME="2 to 5 minutes"
         export controlfolder
         export ESUDO
@@ -59,7 +59,7 @@ if [ ! -f patchlog.txt ] || [ -f $GAMEDIR/assets/data.win ]; then
     fi
 fi
 
-# Assign configs and load the game
+# Assign gptokeyb and load the game
 $GPTOKEYB "gmloadernext.aarch64" xbox360 &
 pm_platform_helper "$GMLOADER/gmloadernext.aarch64" > /dev/null
 "$GMLOADER/gmloadernext.aarch64" -c "gmloader.json"

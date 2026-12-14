@@ -16,11 +16,11 @@ source $controlfolder/control.txt
 [ -f "${controlfolder}/mod_${CFW_NAME}.txt" ] && source "${controlfolder}/mod_${CFW_NAME}.txt"
 get_controls
 
-# Set variables — customize these four lines per port
+# Set variables--customize these four lines per port
 GAMEDIR="/$directory/ports/portfolder"
 GAME_BIN="GameName"            # the harbourmaster .elf or binary in $GAMEDIR
 GAME_CFG="game.cfg.json"       # cvar file the engine reads
-O2R_BASE="rom"                 # base ROM hash name — oot, mm, sf64, sm64, mk64, etc.
+O2R_BASE="rom"                 # base ROM hash name: oot, mm, sf64, sm64, mk64, etc.
 O2R_PORT="game.o2r"            # port-specific assets file shipped alongside the binary
 
 # Exports
@@ -35,8 +35,8 @@ cd $GAMEDIR
 $ESUDO chmod +x "$GAMEDIR/$GAME_BIN"
 $ESUDO chmod +x "$GAMEDIR/tools/otrgen"
 
-# Reset imgui windows so the menu doesn't open into a weird state.
-# Skips the Main Game and Main - Deck windows (those need to stay full-size).
+# Reset imgui windows, or the menu can open in a weird state.
+# Main Game and Main - Deck stay full-size.
 imgui_reset() {
     local input_file="imgui.ini"
     local temp_file="imgui_temp.ini"
@@ -59,9 +59,8 @@ imgui_reset() {
     mv "$temp_file" "$input_file"
 }
 
-# Close the menu if open + force controller navigation on.
-# Newer SoH-derived ports (Starship, Spaghettify, Ghostship, 2S2H) use
-# "gControlNav" with a g-prefix. Original SoH uses bare "ControlNav".
+# Close the menu if open and force controller navigation on.
+# Original SoH uses "ControlNav" without the g.
 if [ -f "$GAME_CFG" ]; then
     sed -i 's/"Menu": *1/"Menu": 0/' "$GAME_CFG"
     sed -i 's/"gOpenMenu": *1/"gOpenMenu": 0/' "$GAME_CFG"
@@ -72,8 +71,7 @@ if [ -f "$GAME_CFG" ]; then
     fi
 fi
 
-# Force o2r regeneration if the binary or port-asset file is newer than the
-# generated o2r — this keeps users on the right version after a port update.
+# Force o2r regeneration if the binary or port-asset file is newer than the generated o2r
 if [ -f "$GAMEDIR/${O2R_BASE}.o2r" ]; then
     if { [ -f "$GAMEDIR/$GAME_BIN" ] && [ "$GAMEDIR/$GAME_BIN" -nt "$GAMEDIR/${O2R_BASE}.o2r" ]; } \
        || { [ -f "$GAMEDIR/$O2R_PORT" ] && [ "$GAMEDIR/$O2R_PORT" -nt "$GAMEDIR/${O2R_BASE}.o2r" ]; }; then
@@ -84,7 +82,7 @@ if [ -f "$GAMEDIR/${O2R_BASE}.o2r" ]; then
     fi
 fi
 
-# Generate o2r from the user's ROM if missing — uses PortMaster's patcher GUI
+# Generate o2r from the user's ROM if missing
 if [ ! -f "$GAMEDIR/${O2R_BASE}.o2r" ]; then
     if ls "$GAMEDIR/baseroms/"*.*64 1> /dev/null 2>&1; then
         if [ -f "$controlfolder/utils/patcher.txt" ]; then

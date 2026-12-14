@@ -1,4 +1,4 @@
-# Installation
+## Installation
 
 Copy the entire contents of your Steam install directory into the `to_the_moon_beachsode` folder. On Windows that's typically:
 
@@ -14,7 +14,7 @@ The Windows binaries (`Game.exe`, `Player-*.exe`, `RGSS104E.dll`, `steam_api*.dl
 - `Fonts/`
 - `preload/` (ships with the Steam install)
 
-# Controls
+## Controls
 
 | Button | Action |
 |--------|--------|
@@ -24,7 +24,7 @@ The Windows binaries (`Game.exe`, `Player-*.exe`, `RGSS104E.dll`, `steam_api*.dl
 | B / Select | Cancel |
 | Select + Start | Quit |
 
-# Saves
+## Saves
 
 Saves persist under `to_the_moon_beachsode/config/freebirdgames/beachepisode/Saves/` on the SD card.
 
@@ -32,7 +32,7 @@ Saves persist under `to_the_moon_beachsode/config/freebirdgames/beachepisode/Sav
 
 This port requires the following runtimes in `PortMaster/libs`:
 
-- **MKXP-Z** — [mkxp-z.squashfs](https://github.com/JeodC/RHH-Ports/raw/main/runtimes/mkxp-z.squashfs)
+- **MKXP-Z** -- [mkxp-z.squashfs](https://github.com/JeodC/RHH-Ports/raw/main/runtimes/mkxp-z.squashfs)
 
 [Pharos](https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pharos.zip) will fetch these automatically when installing the port. Otherwise download them manually from the [runtimes folder](https://github.com/JeodC/RHH-Ports/tree/main/runtimes) and drop them in `PortMaster/libs`.
 

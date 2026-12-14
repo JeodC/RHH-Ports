@@ -41,7 +41,6 @@ swapabxy() {
         return
     fi
 
-    # Perform the swap
     export SDL_GAMECONTROLLERCONFIG="$(echo "$SDL_GAMECONTROLLERCONFIG" | "$GAMEDIR/swapabxy.py")"
     echo "[swapabxy]: SDL_GAMECONTROLLERCONFIG after swap: $SDL_GAMECONTROLLERCONFIG"
 }

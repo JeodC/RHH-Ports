@@ -1,23 +1,5 @@
 """
 Pharos Service - install/uninstall the background update-checker daemon.
-
-Each supported bucket gets its own autostart hook (systemd unit / userland
-service script) plus an ES game-end script that SIGHUPs the daemon so users
-see fresh notifications when ES regains the foreground.
-
-MuOS is detected but unsupported: it has no ES game-end hook dir, and
-patching launch.sh is fragile across MuOS updates. MuOS users run Pharos's
-UI directly.
-
-The daemon is a separate PyInstaller --onefile binary embedded in the Pharos
-binary via --add-binary; at runtime it lives in BASE_PATH (sys._MEIPASS).
-install() copies it out to INSTALL_DIR as a persistent executable - so the
-port zip ships only the Pharos binary, no loose scripts.
-
-refresh_if_stale() runs once on Pharos startup: if the bundled daemon hash
-differs from the extracted on-disk copy (i.e. a Pharos self-update brought
-new daemon code), it swaps the file and restarts the service - so the daemon
-follows Pharos updates automatically.
 """
 
 from __future__ import annotations
@@ -37,16 +19,13 @@ from strings import UI_STRINGS
 DAEMON_NAME = "pharos-daemon"
 
 
-# Bundled binary (read-only, inside _MEIPASS) and on-disk location after install.
 DAEMON_BUNDLED_PATH = Path(BASE_PATH) / DAEMON_NAME
 DAEMON_EXTRACTED_PATH = Path(INSTALL_DIR) / DAEMON_NAME
 
-# Per-CFW autostart artifact paths.
 SYSTEMD_UNIT_PATH = Path("/storage/.config/system.d/pharos-daemon.service")
 SYSTEMD_MODULE_UNIT_PATH = Path("/storage/.config/system.d/pharos-module.service")
 USERLAND_SERVICE_PATH = Path("/userdata/system/services/pharos-daemon")
 
-# ES event-script paths (ROCKNIX + Batocera-family).
 SYSTEMD_ES_SCRIPT = Path("/storage/.config/emulationstation/scripts/game-end/pharos-check")
 USERLAND_ES_SCRIPT = Path("/userdata/system/configs/emulationstation/scripts/game-end/pharos-check")
 
@@ -57,11 +36,8 @@ DAEMON_PID_FILE = Path(INSTALL_DIR) / "resources" / "daemon.pid"
 # Templates
 # ----------------------------------------------------------------------
 def _systemd_unit(daemon_path: Path) -> str:
-    # TMPDIR points PyInstaller's --onefile extraction at disk, not /tmp: /tmp
-    # is tmpfs (RAM) on these CFWs, so the ~15 MB extraction would stay pinned
-    # in memory. ExecStartPre recreates the dir (cleanup/uninstall wipes it).
-    # After= the ES units since ES serves the :1234 endpoint notify posts to.
-    # essway on current ROCKNIX, emustation on older; naming a dead unit is a no-op.
+    # PyInstaller extracts to TMPDIR, and /tmp is RAM on these CFWs. ExecStartPre remakes it after cleanup.
+    # ES serves the notify endpoint: essway on current ROCKNIX, emustation on older. A missing unit is ignored.
     tmpdir = daemon_path.parent / "tmp"
     return f"""[Unit]
 Description=Pharos update checker daemon
@@ -82,10 +58,9 @@ WantedBy=default.target
 
 
 def _systemd_module_unit(daemon_path: Path) -> str:
-    """The ES Tools entry, as its own unit."""
-    # Split from the daemon since the ordering is reversed: ROCKNIX's autostart
-    # rsyncs --delete over /storage/.config/modules each boot, ES reads the
-    # gamelist once, and this has to land between them. oneshot so Before= waits.
+    """The unit that adds the ES Tools entry"""
+    # ROCKNIX's autostart rsyncs --delete over /storage/.config/modules at boot and ES reads the
+    # gamelist once, so this runs between them. oneshot, so Before= waits for it.
     tmpdir = daemon_path.parent / "tmp"
     return f"""[Unit]
 Description=Pharos ES Tools entry
@@ -106,16 +81,11 @@ WantedBy=default.target
 
 
 def _userland_service(daemon_path: Path) -> str:
-    # Extraction to disk, not tmpfs - see _systemd_unit for the TMPDIR rationale.
+    # TMPDIR as in _systemd_unit
     tmpdir = daemon_path.parent / "tmp"
     return f"""#!/bin/sh
 # Pharos update checker daemon - Batocera-style user service.
 # Batocera's S99userservices runs this with start/stop arg.
-#
-# Includes a supervisor loop so a daemon crash respawns automatically (the
-# systemd bucket gets this for free via Restart=on-failure; the userland
-# bucket has to do it itself). The supervisor traps SIGTERM and forwards
-# it to the daemon child so 'service stop' kills both cleanly.
 PIDFILE=/var/run/pharos-daemon.pid
 export TMPDIR="{tmpdir}"
 mkdir -p "{tmpdir}" 2>/dev/null
@@ -125,9 +95,7 @@ case "$1" in
         if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
             exit 0
         fi
-        # Backgrounded subshell = supervisor. trap kills the daemon child
-        # before exiting so 'stop' doesn't orphan it. 5s sleep between
-        # respawns keeps a crash loop from burning CPU.
+        # Respawns the daemon. The trap keeps stop from orphaning it, and the sleep paces a crash loop.
         (
             trap 'kill $child 2>/dev/null; exit 0' TERM INT
             while true; do
@@ -201,10 +169,7 @@ def _hash_file(path: Path) -> str:
 
 
 def _daemon_alive(pid_file: Path, timeout: float = 5.0) -> bool:
-    """Poll the pidfile for up to `timeout`s and verify the recorded pid is
-    alive - used after a restart to confirm the new daemon came up. Tolerates
-    the window where the old daemon's SIGTERM cleanup has removed the pidfile
-    before the new one writes its own."""
+    """Waits up to timeout for the pidfile to name a live process"""
     deadline = time.time() + timeout
     while time.time() < deadline:
         try:
@@ -212,13 +177,12 @@ def _daemon_alive(pid_file: Path, timeout: float = 5.0) -> bool:
             os.kill(pid, 0)  # liveness probe
             return True
         except (OSError, ValueError, FileNotFoundError):
+            # The old daemon removes it before the new one writes it
             time.sleep(0.2)
     return False
 
 
 def _cleanup_runtime_files() -> None:
-    """Remove pid / state / log files left by the daemon, so an uninstall
-    after a wedged or already-dead daemon leaves no trace."""
     for f in (
         Path(INSTALL_DIR) / "resources" / "daemon.pid",
         Path(INSTALL_DIR) / "resources" / "daemon.state.json",
@@ -242,14 +206,9 @@ def _log(msg: str) -> None:
 class Service:
     def __init__(self) -> None:
         self.cfw = detect_cfw(_log)
-        # Persistent path - survives Pharos exit, _MEIPASS cleanup, and reboots.
         self.daemon_path = DAEMON_EXTRACTED_PATH
 
     def _extract_daemon(self) -> bool:
-        """Copy the bundled daemon out of _MEIPASS to a persistent location.
-        Idempotent on hash, not just existence - a truncated, corrupted, or
-        stale-version extraction is detected and replaced. Returns True on
-        success (fresh copy, replacement, or hash-matching no-op)."""
         if not DAEMON_BUNDLED_PATH.exists():
             print(f"[Service] ERROR: bundled daemon missing at {DAEMON_BUNDLED_PATH}")
             return False
@@ -271,7 +230,6 @@ class Service:
 
     @property
     def installed(self) -> bool:
-        """Detect by the presence of the per-CFW autostart artifact."""
         if self.cfw == "systemd":
             return SYSTEMD_UNIT_PATH.exists()
         if self.cfw == "userland":
@@ -287,16 +245,12 @@ class Service:
         return False, UI_STRINGS["SERVICE_UNSUPPORTED"].format(cfw=self._cfw_display_name())
 
     def _cfw_display_name(self) -> str:
-        """Friendly CFW name for user-facing strings: $CFW_NAME preserves
-        casing ('AmberELEC', 'muOS'); falls back to the lowercase dispatch
-        key when env is unset (daemon path, Pharos outside PortMaster)."""
         return os.environ.get("CFW_NAME") or self.cfw
 
     # ------------------------------------------------------------------
     # Auto-refresh on Pharos update
     # ------------------------------------------------------------------
     def _restart_service(self) -> None:
-        """Bucket-specific service restart, centralized for refresh_if_stale."""
         if self.cfw == "systemd":
             _safe_run(["systemctl", "restart", "pharos-daemon.service"])
         elif self.cfw == "userland":
@@ -304,25 +258,19 @@ class Service:
             _safe_run([str(USERLAND_SERVICE_PATH), "start"])
 
     def _refresh_launch_config(self) -> None:
-        """Re-emit the per-CFW autostart artifact so template changes reach
-        existing installs, not just the swapped binary."""
+        """Rewrites the autostart files, for template changes"""
         (self.daemon_path.parent / "tmp").mkdir(parents=True, exist_ok=True)
         if self.cfw == "systemd":
             _write_executable(SYSTEMD_UNIT_PATH, _systemd_unit(self.daemon_path))
             _write_executable(SYSTEMD_MODULE_UNIT_PATH, _systemd_module_unit(self.daemon_path))
             _safe_run(["systemctl", "daemon-reload"])
-            # Pre-1.2.1 installs have no module unit; enable it on refresh so
-            # updaters get the Tools fix without a manual reinstall.
+            # Pre-1.2.1 installs have no module unit
             _safe_run(["systemctl", "enable", "pharos-module.service"])
         elif self.cfw == "userland":
             _write_executable(USERLAND_SERVICE_PATH, _userland_service(self.daemon_path))
 
     def refresh_if_stale(self) -> bool:
-        """If the bundled daemon differs from the extracted on-disk copy,
-        swap it in and restart the service, verifying the new daemon starts
-        and rolling back to the previous binary if it doesn't. Returns True if
-        a refresh happened (including a successful rollback). Called once on
-        Pharos startup so a Pharos self-update brings the daemon with it."""
+        """Swaps in the bundled daemon when it differs, and rolls back if it won't start"""
         if not self.installed:
             return False
         if not DAEMON_BUNDLED_PATH.exists() or not DAEMON_EXTRACTED_PATH.exists():
@@ -330,7 +278,6 @@ class Service:
         if _hash_file(DAEMON_BUNDLED_PATH) == _hash_file(DAEMON_EXTRACTED_PATH):
             return False
 
-        # .new = staged candidate; .bak = old binary held for rollback.
         new_path = DAEMON_EXTRACTED_PATH.with_suffix(".new")
         bak_path = DAEMON_EXTRACTED_PATH.with_suffix(".bak")
         try:
@@ -341,14 +288,12 @@ class Service:
             new_path.unlink(missing_ok=True)
             return False
 
-        # Swap: move old aside, move new into place. A failed second rename
-        # still leaves .bak as a recovery anchor.
         try:
             os.replace(DAEMON_EXTRACTED_PATH, bak_path)
             os.replace(new_path, DAEMON_EXTRACTED_PATH)
         except OSError as e:
             print(f"[Service] refresh: swap failed: {e}; attempting to restore")
-            # If the first replace succeeded, restore .bak; else original stands.
+            # Only the first replace went through
             if bak_path.exists() and not DAEMON_EXTRACTED_PATH.exists():
                 try:
                     os.replace(bak_path, DAEMON_EXTRACTED_PATH)
@@ -359,11 +304,9 @@ class Service:
             return False
 
         print(f"[Service] refresh: extracted -> {DAEMON_EXTRACTED_PATH} (old saved at {bak_path})")
-        # Update the launch config too, so the restart adopts template changes.
         self._refresh_launch_config()
         self._restart_service()
 
-        # Verify the new daemon starts; roll back if not.
         if _daemon_alive(DAEMON_PID_FILE, timeout=5.0):
             bak_path.unlink(missing_ok=True)
             print("[Service] refresh: new daemon verified alive; backup discarded")
@@ -414,8 +357,7 @@ class Service:
 
     # ---- systemd bucket (LibreELEC family) --------------------------
     def _install_systemd(self) -> tuple[bool, str]:
-        # Kill any stale daemon + state files whose pidfile would block the new
-        # one from starting (e.g. a manual Pharos update left the old daemon up).
+        # A stale pidfile would stop the new daemon from starting
         rc, msg = _safe_run(["systemctl", "stop", "pharos-daemon.service"])
         print(f"[Service] pre-install stop (rc={rc}) {msg}")
         _cleanup_runtime_files()
@@ -431,7 +373,6 @@ class Service:
         print(f"[Service] systemctl enable (rc={rc}) {msg}")
         rc, msg = _safe_run(["systemctl", "enable", "pharos-module.service"])
         print(f"[Service] systemctl enable module (rc={rc}) {msg}")
-        # Run it now so the Tools entry appears without waiting for a reboot.
         rc, msg = _safe_run(["systemctl", "start", "pharos-module.service"])
         print(f"[Service] systemctl start module (rc={rc}) {msg}")
         rc, msg = _safe_run(["systemctl", "start", "pharos-daemon.service"])
@@ -465,7 +406,6 @@ class Service:
 
     # ---- userland bucket (Batocera-family user-service) -------------
     def _install_userland(self) -> tuple[bool, str]:
-        # Stop any stale daemon + clear pid/state files first.
         if USERLAND_SERVICE_PATH.exists():
             _safe_run([str(USERLAND_SERVICE_PATH), "stop"])
         _kill_pid_file(Path("/var/run/pharos-daemon.pid"))
@@ -474,7 +414,6 @@ class Service:
 
         _write_executable(USERLAND_SERVICE_PATH, _userland_service(self.daemon_path))
         _safe_run(["batocera-settings-set", "system.services.pharos-daemon", "enabled"])
-        # Start it now too, so the user doesn't have to reboot.
         _safe_run([str(USERLAND_SERVICE_PATH), "start"])
         _write_executable(USERLAND_ES_SCRIPT, _es_event_script())
         return True, UI_STRINGS["SERVICE_INSTALLED_USERLAND"]

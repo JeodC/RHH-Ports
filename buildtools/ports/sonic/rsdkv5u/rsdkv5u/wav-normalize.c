@@ -6,7 +6,7 @@
  *
  * Origins SFX are stereo 48kHz and mastered ~8dB below mobile levels.
  * RSDKv4 S1 was built for mobile's mono 44.1kHz and the mixer's sample
- * advance assumes mono frames — stereo SFX cause a segfault downstream.
+ * advance assumes mono frames, so stereo SFX segfault downstream.
  * This tool:
  *   1. Downmixes stereo -> mono (average both channels)
  *   2. Resamples to 44100 Hz (linear interpolation)

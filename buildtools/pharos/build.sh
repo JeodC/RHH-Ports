@@ -52,8 +52,7 @@ $PYTHON_BIN -m pip install --upgrade -r "$SCRIPT_DIR/requirements.txt"
 rm -rf "$DIST_DIR" "$BUILD_DIR"
 cd "$SCRIPT_DIR"
 
-# Build the daemon as its own --onefile binary first. No SDL2, since it is
-# headless. The --name is what the systemd unit and init.d hook reference.
+# Headless, so no SDL2. --name matches DAEMON_NAME in service.py.
 pyinstaller \
     --onefile \
     --clean \
@@ -64,10 +63,7 @@ pyinstaller \
     --specpath "$BUILD_DIR/daemon" \
     "$SOURCE_DIR/daemon.py"
 
-# Build Pharos, embedding the daemon binary as a bundled resource. The
-# Service module copies it out to INSTALL_DIR on user opt-in. SDL2 itself
-# is provided by the target CFW at /usr/lib (set by the launchscript via
-# PYSDL2_DLL_PATH) - we don't bundle it.
+# Pharos carries the daemon as a resource. libSDL2 is the CFW's (the launcher sets PYSDL2_DLL_PATH).
 pyinstaller \
     --onefile \
     --clean \
@@ -83,8 +79,7 @@ pyinstaller \
     --specpath "$BUILD_DIR/pharos" \
     "$SOURCE_DIR/main.py"
 
-# The standalone daemon binary in dist/ has now been embedded in Pharos -
-# remove it so only the single Pharos binary is published as the artifact.
+# Only Pharos is published
 rm -f "$DIST_DIR/pharos-daemon"
 
 echo

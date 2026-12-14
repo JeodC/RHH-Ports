@@ -13,7 +13,7 @@ The build runs inside an aarch64 Debian chroot (or WSL2 equivalent). Build autom
 
 ## Enabling Plus characters (Amy, selectable Knuckles)
 
-Origins SCD ships with Amy and Knuckles as Plus-DLC characters. Even with the correct Origins data extracted, the engine itself needs to be compiled with Plus enabled to spawn them in-game.
+Origins SCD ships with Amy and Knuckles as Plus-DLC characters. Even with the correct Origins data extracted, the engine needs to be compiled with Plus enabled to spawn them in-game.
 
 1. Clone the upstream decomp:
    ```
@@ -32,4 +32,4 @@ Origins SCD ships with Amy and Knuckles as Plus-DLC characters. Even with the co
 3. Copy `build/soniccd` into `ports/sonic.cd/` as `RSDKv3` (the port
    launcher expects that name), replacing the shipped binary.
 
-Note: vanilla Origins' `SCD_sfx.acb` ships without audio data for Amy's voice clips (`OuttaHere`, `Giggle`, `AmyCaptured`). Using the Sonic Origins Ultrafix mod's replacement `SCD_sfx.acb` fills these in — see the main README for details.
+Note: vanilla Origins' `SCD_sfx.acb` ships without audio data for Amy's voice clips (`OuttaHere`, `Giggle`, `AmyCaptured`). Using the Sonic Origins Ultrafix mod's replacement `SCD_sfx.acb` fills these in. See the main README for details.

@@ -11,7 +11,7 @@ I take on select freelance and contract work. I prefer scoped, asynchronous proj
 ## What I do
 
 - **Cross-platform porting.** Getting games and software running natively on Linux, Steam Deck, ARM, and Android, including the wrapper, translation, and runtime work that involves (GameMaker, Godot, Wine/box64, GLES).
-- **QA and platform testing.** Structured, reproducible bug reports across builds, regression testing, and catching the crashes and performance problems that only surface on real low-end hardware — before they reach players or storefront review.
+- **QA and platform testing.** Structured, reproducible bug reports across builds, regression testing, and catching the crashes and performance problems that only surface on real low-end hardware, before they reach players or storefront review.
 - **Build and release engineering.** CI, cross-compilation, runtime bundling, and installers.
 - **Getting stalled things moving.** Legacy or decompiled codebases that won't build on modern toolchains, or are stuck partway. I work out what's broken and get it running again, and I write down what I did.
 

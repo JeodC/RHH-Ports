@@ -2,7 +2,7 @@
 
 This port accepts data from either **Sonic Origins** (recommended) or the
 **mobile Sonic CD** Android APK. Drop the appropriate files into
-`ports/sonic.cd/` and launch — the port patcher handles the rest on first run.
+`ports/sonic.cd/` and launch. The port patcher handles the rest on first run.
 
 ### Origins data (recommended)
 
@@ -21,10 +21,10 @@ On first launch the patcher will extract the RSDK container, transcode the Origi
 
 ### Filling the Amy audio gaps (Ultrafix)
 
-Vanilla Origins declares cue names for three Plus-mode Amy SFX (`OuttaHere`, `Giggle`, `AmyCaptured`) but ships no audio data for them — Amy's voice clips are silent in stock Origins. The [Sonic Origins Ultrafix](https://www.sonichacking.org/entries/contest2024/981) mod's replacement `SCD_sfx.acb` fills these in.
+Vanilla Origins declares cue names for three Plus-mode Amy SFX (`OuttaHere`, `Giggle`, `AmyCaptured`) but ships no audio data for them. Amy's voice clips are silent in stock Origins. The [Sonic Origins Ultrafix](https://www.sonichacking.org/entries/contest2024/981) mod's replacement `SCD_sfx.acb` fills these in.
 
 To use it: install Ultrafix on PC, then instead of copying `SCD_sfx.acb` from the Origins install path, copy it from `<Ultrafix install>/raw/sound/SCD_sfx.acb` into
-`ports/sonic.cd/`. Our patcher handles it the same way — just with the three extra cues now producing audio.
+`ports/sonic.cd/`. Our patcher handles it the same way.
 
 Ultrafix also provides alternate music packs (Hardware-style Genesis emulation, or remastered) at:
 - `<Ultrafix>/ModConfig/SCDOST/Mobile/raw/sound/SCD_music.awb`
@@ -34,7 +34,7 @@ Drop-in compatible. Pick whichever you prefer for your `SCD_music.awb` input.
 
 ### Mobile Data.rsdk (legacy)
 
-Drop a mobile-format `Data.rsdk` (from the Android APK) into `ports/sonic.cd/` and launch. The engine loads it directly — no patching runs.
+Drop a mobile-format `Data.rsdk` (from the Android APK) into `ports/sonic.cd/` and launch. The engine loads it directly; no patching runs.
 
 Guidance for extracting `Data.rsdk` from a legal source is [here](https://github.com/RSDKModding/RSDKv3-Decompilation).
 

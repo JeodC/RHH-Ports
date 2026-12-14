@@ -19,7 +19,7 @@ get_controls
 # Variables
 GAMEDIR="/$directory/ports/lunarlux"
 
-# CD and set permissions
+# CD and set logging
 cd $GAMEDIR
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
@@ -42,11 +42,11 @@ export GMLOADER_LIB_PATH="$GMLOADER/lib"
 export LD_LIBRARY_PATH="$GMLOADER/lib:/usr/lib:$GAMEDIR/lib:$GAMEDIR/libs:$LD_LIBRARY_PATH"
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 
-# Check if patchlog.txt to skip patching
+# Check if we need to patch the game
 if [ ! -f patchlog.txt ]; then
     if [ -f "$controlfolder/utils/patcher.txt" ]; then
         export PATCHER_FILE="$GAMEDIR/tools/patchscript"
-        export PATCHER_GAME="$(basename "${0%.*}")" # This gets the current script filename without the extension
+        export PATCHER_GAME="$(basename "${0%.*}")"
         export PATCHER_TIME="10 to 15 minutes"
         export controlfolder
         export ESUDO

@@ -39,11 +39,9 @@ FONT_RISE = 0.1  # of the font size, text is drawn this much higher
 LETTER_WIDTH = 1229 / 2048  # of the font size
 MAX_FONT_SIZE = 20  # fits a row and the button bar
 
-# Reserved height for the store-icon row above the button area; 0 if no store data.
 STORE_ROW_HEIGHT = 36
 
-# port.json store name -> icon filename in resources/stores/
-# (populated by buildtools/pharos/download_store_icons.py).
+# Keyed by port.json's store names
 STORE_ICON_FILES = {
     "Steam": "steam.png",
     "GOG": "gog.png",
@@ -71,16 +69,12 @@ class UserInterface:
         return cls._instance
 
     def __init__(self):
-        # idempotent init
         if getattr(self, "_initialized", False):
             return
 
-        # Track what this instance initialized so cleanup only tears down its own.
-        # main.py already inited SDL_INIT_VIDEO, so we never touch it.
         self._inited_ttf = False
         self._inited_img_flags = 0
 
-        # --- SDL_image init: ensure PNG/JPG available ---
         desired_img_flags = img.IMG_INIT_PNG | img.IMG_INIT_JPG
         current_img = img.IMG_Init(0)
         if (current_img & desired_img_flags) != desired_img_flags:
@@ -89,7 +83,6 @@ class UserInterface:
                 raise RuntimeError("Failed to init SDL_image for PNG/JPG")
             self._inited_img_flags = got & desired_img_flags
 
-        # --- SDL_ttf init ---
         try:
             if ttf.TTF_WasInit() == 0:
                 if ttf.TTF_Init() != 0:
@@ -104,7 +97,6 @@ class UserInterface:
                 # Non-fatal: continue fontless, text drawing is skipped.
                 self._inited_ttf = False
 
-        # --- Create window, renderer, and render target texture ---
         self.window = self._create_window()
         self.renderer = self._create_renderer()
 
@@ -117,7 +109,6 @@ class UserInterface:
         self.desc_shift = 5 * (self.font_size - FONT_SIZE)
         sdl2.SDL_SetHint(sdl2.SDL_HINT_RENDER_SCALE_QUALITY, b"1" if scale < 1 else b"0")
 
-        # Render-target texture used as the main drawing surface.
         self.screen_texture = sdl2.SDL_CreateTexture(
             self.renderer,
             sdl2.SDL_PIXELFORMAT_RGBA8888,
@@ -232,8 +223,7 @@ class UserInterface:
         self._target_canvas()
 
     # ------------------------------------------------------------------
-    # Cleanup Does NOT call SDL_Quit().
-    # Top-level code should call SDL_Quit() once for the process.
+    # Cleanup (main.py calls SDL_Quit)
     # ------------------------------------------------------------------
     def cleanup(self):
         for tex in list(self.texture_cache.values()):
@@ -276,7 +266,6 @@ class UserInterface:
         except Exception:
             pass
 
-        # Quit TTF/IMG only if we inited them; other owners manage their own lifetime.
         try:
             if self._inited_img_flags:
                 img.IMG_Quit()
@@ -481,7 +470,6 @@ class UserInterface:
     def _load_texture(self, path: str):
         texture = self.texture_cache.get(path)
         if texture is not None:
-            # move to end (most recently used)
             self.texture_cache.move_to_end(path)
             return texture
         surface = img.IMG_Load(path.encode())
@@ -511,8 +499,7 @@ class UserInterface:
         sdl2.SDL_QueryTexture(texture, None, None, ctypes.byref(w), ctypes.byref(h))
         tex_w, tex_h = w.value, h.value
 
-        # Anchor on the same center as the description text; clamp max_w
-        # symmetrically so the image stays on-screen on both sides.
+        # Same center as the description in PortsView
         desc_center_x = self.screen_width * 3 // 4 - 20
         right_margin = 10
         left_margin = 10
@@ -583,15 +570,9 @@ class UserInterface:
         return self._load_texture(os.path.join(STORE_ICONS_DIR, filename)) if filename else None
 
     def draw_port_stores(self, stores, discount_lookup, center_x: int, max_width: int, bottom_y: int):
-        """Render the store-icon row for a port.
-
-        discount_lookup: callable(store_name) -> discount percent (0/None if none).
-        bottom_y: y of the bottom edge of the reserved area.
-        """
         if not stores:
             return
 
-        # Build a list of (texture, discount_text, total_width) per entry.
         gap_after_icon = 4  # px between icon and discount text (if shown)
         gap_between_items = 12  # px between entries
         entries = []
@@ -612,7 +593,6 @@ class UserInterface:
             return
 
         total_w = sum(e[2] for e in entries) + gap_between_items * (len(entries) - 1)
-        # Clip / right-align if overflow
         if total_w > max_width:
             total_w = max_width
         x = center_x - total_w // 2

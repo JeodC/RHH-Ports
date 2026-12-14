@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT
  * Copyright (c) 2026 RHH-Ports contributors
  *
- * rsdkv5u-extract — extract files from a Sonic Origins (RSDKv5U) datapack.
+ * rsdkv5u-extract: extract files from a Sonic Origins (RSDKv5U) datapack.
  *
  * Reads the outer RSDKv4-format container header, looks each file up in a
  * supplied filelist by MD5 hash, decrypts payloads with RSDKv5U's XOR/
@@ -213,7 +213,7 @@ typedef struct {
     int encrypted;
 } entry_t;
 
-/* Hash the way the pack stores it: raw MD5 bytes, each 4-byte word reversed. */
+/* The pack's hash: raw MD5 bytes, each 4-byte word reversed. */
 static void compute_entry_hash(const char *filename, uint8_t out[16]) {
     /* RSDKv5U hashes lowercased filenames (StringLowerCase). */
     char buf[0x400];
@@ -224,8 +224,6 @@ static void compute_entry_hash(const char *filename, uint8_t out[16]) {
 
     uint8_t md5[16];
     md5_bytes(buf, len, md5);
-    /* Pack header stores hash bytes with the same swap as the key — each
-     * 4-byte word reversed. */
     swap_hash_words(out, md5);
 }
 

@@ -1,22 +1,13 @@
-# Trixie (Debian 13) gives us clang-19 + gcc-14 + libstdc++-14 in main with
-# full C++20/23 support — Dusklight uses <format> which only lives in
-# libstdc++ 13+, so bookworm's stock toolchain wouldn't build it. Glibc
-# floor is 2.41; port.json's min_glibc reflects that.
+# Trixie, since Dusklight uses <format> and that needs libstdc++ 13+. Glibc
+# floor is 2.41, matching port.json's min_glibc.
 FROM debian:trixie
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Toolchain + Aurora's link-time deps + the full X11/Wayland/audio/input
-# stack SDL3 expects on Linux. SDL3 (vendored by Aurora) auto-detects each
-# subsystem and fails configure when any is missing rather than skipping.
-# This list mirrors upstream Dusklight's CI install step so we surface the same
-# set of capabilities.
-#
-# llvm-19 supplies llvm-ar-19 / llvm-ranlib-19 — required when
-# CMAKE_INTERPROCEDURAL_OPTIMIZATION=ON (build.txt) because regular `ar`
-# can't index LLVM bitcode .o files produced by ThinLTO. Without it,
-# CMake leaves CMAKE_CXX_COMPILER_AR=NOTFOUND and the abseil static-lib
-# link step fails with `CMAKE_CXX_COMPILER_AR-NOTFOUND: not found`.
+# Mirrors upstream Dusklight's CI install step. Aurora's vendored SDL3 fails
+# configure on any missing subsystem.
+# llvm-19 is for llvm-ar-19, since plain ar can't index the ThinLTO bitcode from
+# build.txt's IPO. Without it abseil fails on `CMAKE_CXX_COMPILER_AR-NOTFOUND`.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates wget curl git zip unzip pkg-config \
         build-essential cmake ninja-build make \
@@ -34,15 +25,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && update-alternatives --install /usr/bin/lld lld /usr/bin/lld-19 100 \
     && rm -rf /var/lib/apt/lists/*
 
-# Aurora's `nod` (GameCube/Wii ISO reader) is written in Rust. On linux-aarch64
-# there's no prebuilt nod release, so Aurora's auto-resolver picks vendor mode
-# and Corrosion compiles nod from source — needs rustc + cargo. Trixie's apt
-# rustc is recent (1.75+) but rustup gives us the latest stable for free and
-# matches what Aurora's nod is tested against.
-#
-# Install to /opt (NOT $HOME/.cargo) because docker-setup.sh bind-mounts the
-# host project root onto /root at run-time, which would mask /root/.cargo/.
-# /opt is untouched by the bind mount so Corrosion can find rustc/cargo.
+# Aurora builds nod (Rust) from source, since linux-aarch64 has no prebuilt
+# release. rustup's stable matches what nod is tested against.
+# /opt, not $HOME/.cargo: docker-setup.sh bind-mounts the repo over /root.
 ENV CARGO_HOME=/opt/cargo \
     RUSTUP_HOME=/opt/rustup
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \

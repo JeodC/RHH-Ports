@@ -1,6 +1,6 @@
 set -e
 
-# Retry git clone on transient HTTP 500s
+# Retry git clone on transient HTTP 500s.
 git_clone_retry() {
     local url target attempt
     for arg in "$@"; do
@@ -30,10 +30,8 @@ git_clone_retry() {
 #### GMLoader-next host ####
 git_clone_retry --recursive https://github.com/JeodC/gmloader-next.git
 
-# Scope pkg-config to aarch64 multiarch so sdl2.pc / libzip.pc resolve.
-# Use regular pkg-config + PKG_CONFIG=pkg-config below so we don't depend
-# on aarch64-linux-gnu-pkg-config existing (it's a separate Debian package
-# not in our Bullseye base).
+# Plain pkg-config scoped to arm64, since aarch64-linux-gnu-pkg-config isn't in
+# the bullseye base.
 export PKG_CONFIG_LIBDIR="/usr/lib/aarch64-linux-gnu/pkgconfig:/usr/share/pkgconfig"
 
 (
@@ -107,9 +105,6 @@ rm -rf lib
 mkdir -p lib
 
 resolve_lib_path() {
-    # FFmpeg now lives at /usr/lib/aarch64-linux-gnu (installed there by
-    # the configure step above) — same path Debian's apt would have used,
-    # so no special-case lookup needed.
     local lib="$1"
     for d in \
         /usr/lib/aarch64-linux-gnu \
@@ -153,18 +148,13 @@ done <<< "$needed"
 mkdir -p lib/arm64-v8a
 cp -L gmloader-next/lib/arm64-v8a/*.so lib/arm64-v8a/
 
-# Stage the optional video plugin. FFmpeg is static-linked into the .so, so
-# there's nothing else to stage on its behalf — the plugin file is fully
-# self-contained per gmloader-next's plugin convention.
+# FFmpeg is static-linked into the video plugin.
 cp -L "$VIDEO_PLUGIN" lib/
 cp -L "$DUALSCREEN_PLUGIN" lib/
 
-# Older GameMaker runners (e.g. AM2R 1.6b2's libyoyo.so) DT_NEEDED a
-# libstdc++.so — the Android Bionic C++ stub. They don't actually use any
-# C++ STL; the only symbols they reference are __cxa_atexit / __cxa_finalize,
-# both of which gmloader-next resolves via its libc thunks. So an empty .so
-# with the right SONAME is enough to satisfy the loader's prerequisite
-# check without shipping a real Android system library.
+# Older runners (AM2R 1.6b2's libyoyo.so) DT_NEEDED Bionic's libstdc++.so but
+# only use __cxa_atexit and __cxa_finalize, which gmloader-next's libc thunks
+# provide. An empty .so with that SONAME passes the loader's check.
 cat > /tmp/libstdcxx_stub.c <<'STUB'
 void _gmloader_stub_libstdcxx(void) {}
 STUB

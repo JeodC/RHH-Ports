@@ -3,10 +3,7 @@ source /root/buildtools/ports/harbourmasters/lib_build.sh
 
 project_clone https://github.com/2ship2harkinian/2ship2harkinian.git
 
-# See SoH build.txt for the rationale on building SDL2 from source but not
-# shipping libSDL2 to devices.
 build_sdl2
-
 build_libzip
 build_json
 build_bzip2
@@ -14,8 +11,7 @@ build_tinyxml2
 build_opus
 build_opusfile
 
-# 2s2h enables stricter warnings than SoH — relax a few to keep the build
-# green against upstream churn.
+# 2s2h's warnings are stricter than SoH's, and upstream churn trips them.
 export CFLAGS="-O3 -Wall -Wextra -Wno-return-type -Wno-unused-parameter -Wno-unused-function -Wno-unused-variable -Wno-macro-redefined -Wno-unknown-warning-option"
 export CXXFLAGS="$CFLAGS"
 

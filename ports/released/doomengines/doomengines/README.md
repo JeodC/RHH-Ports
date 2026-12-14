@@ -10,7 +10,7 @@ Three engines are included, selected with the Left and Right Shoulder buttons in
 
 **GZDoom** `4.14.2` and `4.11.3` -- the mod-compatible option. The newer version is used by default; to pin the older one, add `ENGINE=gzdoom_4.11.3/gzdoom` to your `.doom` file. Some mods only work on one or the other.
 
-**UZDoom** `5.0.1` -- a fork of GZDoom that is actively developed. Behaves like GZDoom for mod purposes and is worth trying when a mod misbehaves on GZDoom, though anything depending on very recent GZDoom behaviour may differ.
+**UZDoom** `5.0.1` -- a fork of GZDoom that is actively developed. Behaves like GZDoom for mod purposes and is worth trying when a mod misbehaves on GZDoom, though anything depending on very recent GZDoom behavior may differ.
 
 ## Play
 To use addon mods, place `.pk3` files in `ports/doomengines/mods` (or whatever folder you want really) and list the `.pk3` files to load in `doomfiles/*.doom` for the relevant game. The launcher will search `doomfiles` and list its subfolders as well as any `.doom` files. Selecting a folder within the launcher will move into that subfolder, and pressing B will move backwards in the hierarchy.

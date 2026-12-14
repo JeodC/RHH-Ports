@@ -1,14 +1,8 @@
 set -e
 
-# GitHub occasionally returns HTTP 500s during git clone. Retry with backoff
-# so transient failures don't abort the whole build. Use this instead of
-# `git clone` directly for any remote clone. Derives the target dir from
-# the URL basename (same as `git clone` itself) to clean up partial clones
-# between attempts.
+# Retry git clone on transient HTTP 500s.
 git_clone_retry() {
     local url target attempt
-    # Find the URL arg — it's the last non-flag positional. If an explicit
-    # target dir was passed after the URL, use that instead.
     for arg in "$@"; do
         case "$arg" in
             http*|git@*|ssh://*|git://*) url="$arg" ;;
@@ -24,8 +18,6 @@ git_clone_retry() {
         if git clone "$@"; then
             return 0
         fi
-        # Clean up any partially-cloned dir so the next attempt can re-use
-        # the target name.
         [[ -n "$target" && -d "$target" ]] && rm -rf "$target"
         local delay=$((attempt * 5))
         echo "git clone failed (attempt $attempt); retrying in ${delay}s..." >&2
@@ -35,12 +27,7 @@ git_clone_retry() {
     return 1
 }
 
-# We build SDL2 2.32 from source so the libs we ship later (none in Mania's
-# case, but keeping the pattern) can link against a fast modern SDL2 at build
-# time. We do NOT ship libSDL2-2.0.so.0 — devices provide their own, often
-# with device-specific patches (GL backend selection, touchscreen quirks).
-# Shipping ours would override the patched system copy via LD_LIBRARY_PATH
-# and could regress things that currently work.
+# Build SDL2 2.32 for link-time only. Device provides libSDL2 at runtime.
 git_clone_retry https://github.com/libsdl-org/SDL.git
 cd SDL
 git checkout release-2.32.0
@@ -67,13 +54,8 @@ cmake -S . -B build \
 
 cmake --build build --config release -j$(nproc)
 
-# Stage shipped libraries. Filenames MUST match the binary's DT_NEEDED entries
-# exactly (verify with `readelf -d <binary> | grep NEEDED`). We use `cp -L` to
-# follow symlinks so the destination is a real file with the right name —
-# otherwise `cp` may preserve a symlink that points to a file not in the zip,
-# producing a broken link, and the dynamic loader silently falls through to
-# the system library. Don't use wildcards here: multiple matching files
-# (SONAME symlink + versioned real file) cause duplicates or deleted targets.
+# Stage shipped libs. Names must match DT_NEEDED; cp -L dereferences the
+# SONAME symlink to a real file.
 mkdir -p build/libs
 cp -L /usr/lib/aarch64-linux-gnu/libogg.so.0 ./build/libs/libogg.so.0
 cp -L /usr/lib/aarch64-linux-gnu/libtheoradec.so.1 ./build/libs/libtheoradec.so.1
@@ -84,8 +66,7 @@ echo "Binary NEEDED:"; echo "$needed"
 echo "Staged:"; ls build/libs/
 
 staged_libs="libogg.so.0 libtheoradec.so.1"
-# ld-linux-aarch64.so.1 is the dynamic loader itself — part of glibc, always
-# present on aarch64 systems, referenced via DT_NEEDED on some toolchains.
+# ld-linux-aarch64.so.1 is the dynamic loader; always present.
 system_libs="libSDL2-2.0.so.0 libGLESv2.so.2 \
              libc.so.6 libm.so.6 libpthread.so.0 libdl.so.2 librt.so.1 \
              libstdc++.so.6 libgcc_s.so.1 \

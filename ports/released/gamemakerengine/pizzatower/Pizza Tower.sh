@@ -45,7 +45,7 @@ export GMLOADER_LIB_PATH="$GMLOADER/lib"
 # Permissions
 $ESUDO chmod +x "$GAMEDIR/tools/patchscript"
 
-# Check if we need to patch
+# Check if we need to patch the game
 if [ ! -f patchlog.txt ] || [ -f "$GAMEDIR/assets/data.win" ]; then
     if [ -f "$controlfolder/utils/patcher.txt" ]; then            
         export PATCHER_FILE="$GAMEDIR/tools/patchscript"
@@ -62,7 +62,7 @@ if [ ! -f patchlog.txt ] || [ -f "$GAMEDIR/assets/data.win" ]; then
     fi
 fi
 
-# Run
+# Assign gptokeyb and load the game
 $GPTOKEYB "gmloadernext.aarch64" -c "pizza.gptk" &
 pm_platform_helper "$GMLOADER/gmloadernext.aarch64" > /dev/null
 $TASKSET "$GMLOADER/gmloadernext.aarch64" -c gmloader.json

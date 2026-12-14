@@ -2,9 +2,8 @@ FROM rhh-base
 
 RUN printf 'Acquire::ForceIPv4 "true";\nAcquire::Retries "5";\n' > /etc/apt/apt.conf.d/99force-ipv4
 
-# Clang-18 toolchain via the upstream LLVM apt script — focal's clang lags
-# upstream point releases, and pinning all HarbourMasters ports to clang-18 keeps the
-# toolchain consistent across SoH / 2s2h / Starship / SpaghettiKart / etc.
+# Clang-18 from LLVM's apt script, since focal's clang is too old. Every
+# HarbourMasters port builds with it.
 RUN apt update && apt install -y --no-install-recommends \
         gnupg software-properties-common
 RUN for attempt in 1 2 3 4 5; do \
@@ -20,15 +19,9 @@ RUN for attempt in 1 2 3 4 5; do \
 RUN apt install -y --no-install-recommends \
         libstdc++-10-dev autoconf automake libtool
 
-# Common dev libs across all HarbourMasters ports.
-#   - libsdl2-dev / libsdl2-net-dev are intentionally absent — every port
-#     builds modern SDL2 (and SDL2_net where needed) from source so the
-#     binary links against newer headers; at runtime the device's system
-#     SDL2 satisfies the SONAME.
-#   - libopus-dev / libopusfile-dev are absent for the same reason — built
-#     from source via build_opus / build_opusfile so the binary picks up
-#     /usr/local copies.
-#   - libssl-dev is required by opusfile's ./configure (HTTPS URL fetching).
+# libsdl2-dev, libsdl2-net-dev, libopus-dev and libopusfile-dev are left out
+# on purpose: lib_build.sh builds them from source into /usr/local.
+# libssl-dev is for opusfile's ./configure (HTTPS URL fetching).
 RUN apt install -y --no-install-recommends \
         libpng-dev libzip-dev \
         libogg-dev libvorbis-dev \

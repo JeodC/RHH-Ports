@@ -7,7 +7,7 @@ Place your original Windows AM2R 1.1 zip in `ports/am2r/assets`. Any filename wo
 Keep the zip in `assets`, since updates are built from it.
 
 ## Dual screen
-On devices with two screens, gameplay is on one and the map on the other. `Options > Display > Dual Screen` turns this on or off, and is greyed out without a second screen. The card can move between devices.
+On devices with two screens, gameplay is on one and the map on the other. `Options > Display > Dual Screen` turns this on or off, and is grayed out without a second screen. The card can move between devices.
 
 ## Updates
 New AM2ARM versions come with updates to this port.

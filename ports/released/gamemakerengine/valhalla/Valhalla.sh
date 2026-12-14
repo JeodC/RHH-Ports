@@ -23,7 +23,7 @@ BIG_DELAY=8
 SMALL_SCALE=6000
 SMALL_DELAY=16
 
-# CD and set permissions
+# CD and set logging
 cd $GAMEDIR
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
@@ -45,7 +45,7 @@ export GMLOADER_LIB_PATH="$GMLOADER/lib"
 # Exports
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 
-# Check if patchlog.txt to skip patching
+# Check if we need to patch the game
 if [ ! -f "$GAMEDIR/patchlog.txt" ] || [ -f "$GAMEDIR/assets/data.win" ]; then
     if [ -f "$controlfolder/utils/patcher.txt" ]; then
         export PATCHER_FILE="$GAMEDIR/tools/patchscript"

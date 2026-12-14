@@ -68,7 +68,7 @@ thermal_restore() {
 }
 # ---- END FUNCTIONS ---
 
-# Check if we need to patch
+# Check if we need to patch the game
 if [ ! -f patchlog.txt ] || [ -f "$GAMEDIR/assets/data.win" ]; then
     if [ -f "$controlfolder/utils/patcher.txt" ]; then
         export PATCHER_FILE="$GAMEDIR/tools/patchscript"
@@ -85,8 +85,7 @@ if [ ! -f patchlog.txt ] || [ -f "$GAMEDIR/assets/data.win" ]; then
     fi
 fi
 
-# 2GB devices can trip thermal during spikes; cap CPU max freq 
-# so the SoC stays under its passive cooling envelope.
+# 2GB devices can trip thermal during spikes
 ORIG_MAX_FREQS=""
 if [ "${DEVICE_RAM:-0}" -le 2 ]; then thermal_setup; fi
 
@@ -114,7 +113,7 @@ case "$cfw_lower" in
         ;;
 esac
 
-# Run
+# Assign gptokeyb and load the game
 $GPTOKEYB "gmloadernext.aarch64" -c "grappledog.gptk" &
 pm_platform_helper "$GMLOADER/gmloadernext.aarch64" > /dev/null
 $TASKSET "$GMLOADER/gmloadernext.aarch64" -c gmloader.json

@@ -1,14 +1,6 @@
 #!/usr/bin/env python3
 """
 Self-update mechanism. Adapted from rommapp/muos-app's RomM/update.py.
-
-Flow: check() compares the bundled __version__ against __version__.py fetched
-from PHAROS_REPO@main and reads the download URL + md5 from docs/ports.json.
-download() streams the new zip to DATA_DIR/.pending_update.zip and verifies its
-md5 against ports.json before accepting it. The Pharos App.sh wrapper applies it
-(pre-launch if a prior run left one, or post-exit), extracting via 7zzs, copying
-pharos/ to GAMEDIR, and re-exec'ing the new binary.
-See ports/released/apps/pharos/Pharos App.sh::apply_pending_update.
 """
 
 import re
@@ -30,7 +22,7 @@ PHAROS_VERSION_RAW = f"https://raw.githubusercontent.com/{PHAROS_REPO}/main/buil
 PHAROS_PORTS_JSON_RAW = f"https://raw.githubusercontent.com/{PHAROS_REPO}/main/docs/ports.json"
 PHAROS_PORT_NAME = "pharos.zip"
 
-PENDING_ZIP = Path(DATA_DIR) / ".pending_update.zip"
+PENDING_ZIP = Path(DATA_DIR) / ".pending_update.zip"  # apply_pending_update in Pharos App.sh
 VERSION_RE = re.compile(r"version\s*=\s*['\"]([^'\"]+)['\"]")
 
 
@@ -59,8 +51,7 @@ class Update:
     # Detection
     # ------------------------------------------------------------------
     def check(self) -> bool:
-        """Populate latest_version + download_url. Returns True if a newer
-        version is available."""
+        """Returns True if a newer version is available"""
         try:
             self.latest_version = _parse_version(fetch(PHAROS_VERSION_RAW, timeout=5).decode("utf-8", errors="replace"))
             if not self.latest_version:
@@ -106,7 +97,6 @@ class Update:
     # Download
     # ------------------------------------------------------------------
     def download(self) -> bool:
-        """Stream the new zip into PENDING_ZIP with progress UI. Returns success."""
         if not self.download_url:
             print("[Update] No download URL; cannot download.")
             return False
@@ -116,17 +106,13 @@ class Update:
 
         try:
             stream(self.download_url, PENDING_ZIP, self._show_progress, timeout=30)
-            # GitHub's release CDN can serve a stale zip for a few minutes after a
-            # new build publishes, so a version-only check would install the old
-            # binary and re-prompt every launch. Reject the mismatch instead.
+            # The release CDN can serve the old zip for a few minutes after a build
             got = md5_file(PENDING_ZIP)
             if self.expected_md5 and got != self.expected_md5:
                 raise ValueError(
                     f"md5 mismatch: expected {self.expected_md5}, got {got}; release still propagating - not applying."
                 )
         except (OSError, ValueError, HTTPException) as e:
-            # OSError covers disk-full / permission mid-write failures that would
-            # otherwise propagate up and crash the input handler.
             print(f"[Update] Download failed: {e}")
             # The launcher applies whatever is left here
             PENDING_ZIP.unlink(missing_ok=True)

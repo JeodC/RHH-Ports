@@ -21,7 +21,7 @@ This port will use the bottom screen of a dual-screen handheld such as the AYN T
 
 ## Configuration
 
-The port re-tunes the display and performance settings in `zelda3.ini` to your device on every launch, so it's fully portable — copy it to any handheld and it adapts (screen aspect/resolution, Mode-7 map, audio buffer, renderer). Your edits to gameplay features, controls, and MSU are left alone. Settings live in `ports/zelda-lttp/zelda3.ini`, with a few of the most used settings toggleable with a bottom screen at runtime. Highlights:
+The port re-tunes the display and performance settings in `zelda3.ini` to your device on every launch (screen aspect/resolution, Mode-7 map, audio buffer, renderer). Your edits to gameplay features, controls, and MSU are left alone. Settings live in `ports/zelda-lttp/zelda3.ini`, with a few of the most used settings toggleable with a bottom screen at runtime. Highlights:
 
 - **Widescreen**: set `ExtendedAspectRatio` to `16:9`, `16:10`, or `18:9` (default `4:3`).
 - **World map quality**: `EnhancedMode7` (lower it to `0` on weak devices if the map scroll stutters).
@@ -37,9 +37,9 @@ Alternative sprites are available at https://github.com/snesrev/sprites-gfx. Dow
 
 ## Achievements
 
-When using a second screen, the bottom screen's settings menu will display an achievements list. This is an offline copy of the RetroAchievements core set, which is useful for tracking file progress.
+When using a second screen, the bottom screen's settings menu will display an achievements list. This is an offline copy of the RetroAchievements core set for tracking file progress.
 
-## Credits
+## Thanks
 - Original port (hosted on PortMaster) by tekkenfede. Automated handling of first run and config by Jeod.
 - Game reimplementation: the [snesrev/zelda3](https://github.com/snesrev/zelda3) project.
 - Dual-screen add-on by [samyost1](https://github.com/samyost1/zelda3-android) and ported to linux arm by Jeod.

@@ -16,7 +16,7 @@ If the device is offline at launch, the update check is skipped silently and the
 If your device has no internet connection, you can pre-stage the patcher files on a PC and the port will use them instead of downloading.
 
 1. Find the latest upstream release tag at <https://gitlab.com/bighead.0/ladxhd_updated/-/releases>.
-2. Download **both** patch archives from that tag and place them in `zelda-ladxhd/data/`. Upstream splits them between the data files every platform shares and the arm64 OpenGL build's own files:
+2. Download **both** patch archives from that tag and place them in `zelda-ladxhd/data/`. Upstream splits them into data files every platform shares and files for the arm64 OpenGL build:
    ```
    https://gitlab.com/bighead.0/ladxhd_updated/-/raw/<tag>/ladxhd_patcher_source_code/Resources/patches_allplatforms.7z
    https://gitlab.com/bighead.0/ladxhd_updated/-/raw/<tag>/ladxhd_patcher_source_code/Resources/patches_linux_arm64_gl.7z

@@ -8,8 +8,7 @@ import shutil
 from contextlib import suppress
 from pathlib import Path
 
-# CFW_NAME values (case-insensitive) PortMaster's device_info.txt may export,
-# grouped by family: every member of a tuple shares one install code path.
+# Lowercase CFW_NAME values from PortMaster's device_info.txt
 _LIBREELEC_FAMILY = ("rocknix", "amberelec", "jelos", "emuelec", "unofficialos")
 _BATOCERA_FAMILY = ("batocera", "knulli", "reglinux")
 _KNOWN_UNSUPPORTED = (
@@ -32,8 +31,7 @@ _PREREQS = {
 
 
 def _missing_prereqs(bucket: str) -> list[str]:
-    """What the bucket needs that isn't on disk - env labels can be
-    wrong, so confirm capability before trusting them."""
+    """What the bucket needs that isn't on disk"""
     command, *folders = _PREREQS[bucket]
     missing = [] if shutil.which(command) else [command]
     return missing + [f for f in folders if not Path(f).exists()]
@@ -41,17 +39,7 @@ def _missing_prereqs(bucket: str) -> list[str]:
 
 @functools.lru_cache(maxsize=1)
 def detect_cfw(log) -> str:
-    """Returns 'systemd' / 'userland' / 'muos' / 'unknown' (or a
-    known-but-unsupported lowercase CFW name, so the 'not supported'
-    message names what we saw rather than just 'unknown').
-
-    Buckets name the install mechanism, not a CFW: 'systemd' = the
-    LibreELEC family (ROCKNIX, AmberELEC, JELOS, EmuELEC, UnofficialOS),
-    'userland' = the Batocera family (Knulli, Batocera, REGLinux).
-
-    $CFW_NAME first, then filesystem markers for the init-launched daemon
-    that inherits no env, then a capability check that downgrades a bucket
-    whose prereqs aren't on disk."""
+    """Returns 'systemd', 'userland', 'muos', 'unknown' or the name of a known unsupported CFW"""
     env_name = (os.environ.get("CFW_NAME") or "").lower()
     bucket: str | None = None
 
@@ -63,6 +51,7 @@ def detect_cfw(log) -> str:
         log(f"CFW detect: env={env_name!r} (known unsupported)")
         return env_name
 
+    # The daemon starts from init with no CFW_NAME
     if bucket is None:
         if Path("/run/muos").exists() or Path("/opt/muos").exists():
             log(f"CFW detect: env={env_name!r} fs=muos")

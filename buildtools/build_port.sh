@@ -17,11 +17,8 @@ SETUPSCRIPT=$BUILDTOOLS/docker-setup.sh
 PRODUCTSCRIPT=$SRCDIR/retrieve-products.txt
 BUILDSCRIPT=$SRCDIR/build.txt
 
-# Resolve the Dockerfile. Prefer the port's own src/Dockerfile; if absent, fall
-# back to the nearest shared Dockerfile in an ancestor dir. This lets a port
-# group (e.g. buildtools/ports/harbourmasters/) keep one shared Dockerfile instead of
-# an identical copy per port. Groups with port-specific deps just keep their own
-# src/Dockerfile and hit the fast path unchanged.
+# The port's src/Dockerfile, or else the nearest one in an ancestor dir, such as
+# a port group's shared buildtools/ports/harbourmasters/Dockerfile.
 DOCKERFILE=$SRCDIR/Dockerfile
 _d=$SRCDIR
 while [ ! -f "$DOCKERFILE" ]; do
@@ -39,6 +36,16 @@ fi
 BUILDDIR=build-port
 CONTAINER=$PORTNAME-build
 
+cleanup() {
+    [ "${KEEP_BUILD:-0}" = 1 ] && return
+    docker rm -f $CONTAINER >/dev/null 2>&1 || true
+    if [ -z "$CI" ] && [ "$CONTAINER" != gmloadernext-build ]; then
+        docker rmi $CONTAINER >/dev/null 2>&1 || true
+        docker image prune -f >/dev/null 2>&1 || true
+    fi
+}
+trap cleanup EXIT
+
 if grep -q '^FROM rhh-base' "$DOCKERFILE"; then
     if ! docker image inspect rhh-base >/dev/null 2>&1; then
         echo "Building rhh-base image..."
@@ -46,8 +53,8 @@ if grep -q '^FROM rhh-base' "$DOCKERFILE"; then
     fi
 fi
 
-# Stop any prior container for this port, and clean the shared staging dir
-# so a previous port in the same run can't leak its src/* or build outputs.
+# Clean the shared staging dir, or a previous port in the same run leaks its
+# src/* and build outputs into this one.
 docker rm -f $CONTAINER 2>/dev/null || true
 sudo rm -rf $HOSTROOT/$BUILDDIR
 mkdir -p $HOSTROOT/$BUILDDIR
@@ -59,8 +66,6 @@ bash $SETUPSCRIPT $CONTAINER
 
 sleep 5
 
-docker exec -e FORCE_HEAD=${FORCE_HEAD:-false} $CONTAINER /bin/bash -c "cd $BUILDDIR && bash $DOCKERROOT/$BUILDSCRIPT"
+docker exec -e FORCE_HEAD=${FORCE_HEAD:-false} -e REPO_URL -e REF $CONTAINER /bin/bash -c "cd $BUILDDIR && bash $DOCKERROOT/$BUILDSCRIPT"
 
 bash $HOSTROOT/$PRODUCTSCRIPT $HOSTROOT/$BUILDDIR $HOSTROOT/$PORTDIR
-
-docker rm -f $CONTAINER >/dev/null 2>&1 || true

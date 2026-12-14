@@ -35,19 +35,16 @@ $ESUDO chmod +x "$GAMEDIR/tools/otrgen"
 input_file="imgui.ini"
 temp_file="imgui_temp.ini"
 skip_section=0
-# Loop through each line in the input file
 while IFS= read -r line; do
-    # Check if the line is a window header
     case "$line" in
         "[Window][Main Game]"*|"[Window][Main - Deck]"*)
-            skip_section=1  # Set the flag to skip modifications for this section
+            skip_section=1
             ;;
         "[Window]"*)
-            skip_section=0  # Reset the flag for other windows
+            skip_section=0
             ;;
     esac
 
-    # Modify Pos and Size only if the current section is not skipped
     if [[ $skip_section -eq 0 ]]; then
         case "$line" in
             Pos=*) echo "Pos=30,30" >> "$temp_file" ;;
@@ -55,12 +52,10 @@ while IFS= read -r line; do
             *) echo "$line" >> "$temp_file" ;;
         esac
     else
-        # If skipping, write the line unchanged
         echo "$line" >> "$temp_file"
     fi
 done < "$input_file"
 
-# Replace the original file with the modified one
 mv "$temp_file" "$input_file"
 
 # Close the menu if open

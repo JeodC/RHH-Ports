@@ -170,7 +170,7 @@ download_hq() {
     show_progress $!
 }
 
-# The Autopatcher's own zip, for offline installs
+# The Autopatcher's zip, for offline installs
 extract_hq() {
     local zip track
     for zip in "$DATADIR"/*.zip; do
@@ -217,7 +217,6 @@ install_files() {
     mv -f "$TMPDIR/am2r.port" "$GAMEDIR/am2r.port"
 }
 
-# Cleanup function
 cleanup() {
     rm -rf "$TMPDIR"
 }
@@ -252,7 +251,6 @@ process_game() {
     record_update_preference
 }
 
-# Call the function
 if ! process_game; then
     [ -z "$FAIL_MSG_SET" ] && emit_fail_msg "Patching failed. Report on the RHH-Ports GitHub with patcherr.txt."
     echo "Patching process failed!"
@@ -261,5 +259,4 @@ else
     echo "Patching process complete!"
 fi
 
-# Always run cleanup at the end
 cleanup

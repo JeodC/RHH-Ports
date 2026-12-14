@@ -120,10 +120,9 @@ UI_STRINGS = {
     "DEVICE_PORTMASTER": "PortMaster",
     "DEVICE_DIFFERS": "{value} [PM: {portmaster}]",
     "SERVICE_HEADER": "Pharos Service",
-    "SERVICE_ABOUT": "Pharos Service is a small background daemon that watches the repos in sources.json for port updates "
-    "without you having to open Pharos.",
-    "SERVICE_ABOUT_BOOT": "It runs at boot, fires a notification if any installed ports are out of date, and re-checks "
-    "whenever you exit a game. Notifications appear as an EmulationStation toast.",
+    "SERVICE_ABOUT": "Pharos Service checks the repos in sources.json for port updates in the background.",
+    "SERVICE_ABOUT_BOOT": "It checks at boot and after every game, and shows an EmulationStation notification "
+    "when installed ports are out of date.",
     "SERVICE_INSTALLED": "Installed",
     "SERVICE_NOT_INSTALLED": "Not installed",
     "SERVICE_UNSUPPORTED": "CFW '{cfw}' not supported",

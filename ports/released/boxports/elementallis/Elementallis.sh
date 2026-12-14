@@ -29,9 +29,7 @@ cd "$GAMEDIR/data"
 # Permissions
 chmod +x "$GAME"
 
-# Pre-flight checks for X11 and OpenGL. This is a Unity game — the westonwrap
-# crusty GL bridge aborts it during graphics init, so it runs on native X11/GL
-# only (hence the opengl requirement in port.json).
+# Pre-flight checks for X11 and OpenGL. Unity aborts in graphics init under westonwrap's crusty GL bridge.
 if [ -z "$DISPLAY" ]; then
     echo "Error: Display manager not found. This game requires OpenGL and X11 to run."
     exit 1
@@ -84,7 +82,7 @@ export BOX64_PREFER_WRAPPED=1
 export BOX64_PREFER_EMULATED=0
 export BOX64_NOSIGSEGV=1
 
-# Face-button layout — swap a/b and x/y when swapabxy.txt is present
+# Face-button layout
 if [ -f "$GAMEDIR/swapabxy.txt" ]; then
     chmod +x "$GAMEDIR/tools/swapabxy.py"
     if [ -n "$SDL_GAMECONTROLLERCONFIG_FILE" ] && [ -f "$SDL_GAMECONTROLLERCONFIG_FILE" ]; then
@@ -101,6 +99,6 @@ $GPTOKEYB "$GAME" xbox360 &
 pm_platform_helper "$GAME" > /dev/null
 $BOX64 "$GAME"
 
-# Clean up after ourselves
+# Cleanup
 $ESUDO umount "$BOX" 2>/dev/null
 pm_finish

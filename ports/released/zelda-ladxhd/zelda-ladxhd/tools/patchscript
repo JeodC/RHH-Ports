@@ -55,15 +55,12 @@ is_linux_elf() {
     [ "$magic" = "7f454c46" ]
 }
 
-# Get derived files for a given source filename. Reads from $TARGETS_FILE
-# (fetched live from upstream by download_file_targets) so new upstream
-# derivatives are picked up automatically.
+# Derived files for a source filename, from $TARGETS_FILE (download_file_targets)
 get_derived_files() {
     [ -f "$TARGETS_FILE" ] || return
     awk -F'\t' -v s="$1" '$1==s {print $2; exit}' "$TARGETS_FILE"
 }
 
-# Build the set of every derived target filename from the live mapping.
 build_derived_set() {
     [ -f "$TARGETS_FILE" ] || return
     awk -F'\t' '{ n=split($2, a, " "); for (i=1;i<=n;i++) print a[i] }' \
@@ -207,9 +204,8 @@ download_patches() {
     for name in "$PATCHES_COMMON" "$PATCHES_PLATFORM"; do
         local archive="$TMPDIR/$name"
 
-        # Offline / manual install: if the user dropped the upstream archive into
-        # data/ themselves, use it instead of downloading. The original is left
-        # in place so future re-patches still find it.
+        # Offline install: use an archive the user dropped in data/. Copy it, since
+        # re-patches need to find it there again.
         local manual="$DATADIR/$name"
         if [ -f "$manual" ]; then
             echo "Using manually-placed $name from data/."
@@ -260,9 +256,7 @@ extract_achievements() {
 }
 
 download_file_targets() {
-    # Upstream publishes the mapping as plaintext TSV: <source>TAB<derived...>.
-    # Comments start with '#'. Strip those and blank lines; the rest of the
-    # script consumes $TARGETS_FILE directly.
+    # Upstream's mapping is a TSV of <source>TAB<derived...>, with '#' comments.
     local raw_file="$TMPDIR/$TARGETS_NAME"
     local manual="$DATADIR/$TARGETS_NAME"
 
@@ -390,9 +384,8 @@ patch_game_files() {
         [ -n "$derived" ] && handle_multi_file_patches "$file"
     done < "$files_list"
 
-    # Pass 2: log any patches the static mapping didn't cover. We can't safely
-    # auto-match them (upstream encodes without checksums; vcdiff won't reject
-    # wrong sources) - surface them so the mapping can be chased upstream.
+    # Pass 2: log patches the static mapping didn't cover. Auto-matching isn't safe,
+    # since upstream encodes without checksums and vcdiff won't reject wrong sources.
     report_unmapped_patches
 
     # Pass 3: 1:1 patches. Now we mutate sources. Re-run find since the derived
@@ -481,11 +474,8 @@ cleanup() {
 }
 
 record_patch_version() {
-    # Store the upstream release tag we patched against so the launch script
-    # can detect future releases and trigger a re-patch. Offline installs
-    # get a "manual" sentinel - the launchscript will detect it as a tag
-    # mismatch the next time the device comes online and re-patch from
-    # upstream automatically.
+    # The launcher compares this tag with upstream to trigger a re-patch. Offline
+    # installs store "manual", which mismatches once the device is back online.
     if [ -n "$UPSTREAM_TAG" ]; then
         echo "$UPSTREAM_TAG" > "$PATCH_VERSION_FILE"
         echo "Recorded patch version: $UPSTREAM_TAG"

@@ -1,6 +1,6 @@
 ## Installation
 
-This port accepts data from either **Sonic Origins** (recommended) or the **mobile Sonic The Hedgehog 2** Android APK. Drop the appropriate files into `ports/sonic.2/` and launch — the port patcher handles the rest on first run.
+This port accepts data from either **Sonic Origins** (recommended) or the **mobile Sonic The Hedgehog 2** Android APK. Drop the appropriate files into `ports/sonic.2/` and launch. The port patcher handles the rest on first run.
 
 ### Origins data (recommended)
 
@@ -26,8 +26,8 @@ On first launch the patcher will:
 - Synthesize the `_F` speed-shoes music variants by resampling zone
   tracks to 1.2x tempo (Origins doesn't ship these)
 - Flip the GameConfig into Anniversary mode + unlock the full 7-slot
-  Plus roster (Amy, Knuckles & Tails, etc. — requires a Plus-enabled
-  RSDKv4 rebuild to actually play as them; see BUILDING.md)
+  Plus roster (Amy, Knuckles & Tails, etc.). Playing as them requires
+  a Plus-enabled RSDKv4 rebuild; see BUILDING.md
 - Delete the source files
 
 The full patch takes around 30 seconds depending on device.
@@ -36,10 +36,10 @@ The full patch takes around 30 seconds depending on device.
 
 The [Sonic Origins Ultrafix](https://www.sonichacking.org/entries/contest2024/981) mod ships alternate music packs with matching cue tables (drop-in compatible). If you prefer Genesis sound-chip emulation or remastered orchestration, substitute Ultrafix's `STH2_music.awb` for the Origins original:
 
-- `<Ultrafix>/ModConfig/S2OST/Hardware/raw/sound/STH2_music.awb` — Genesis-style
-- `<Ultrafix>/ModConfig/S2OST/Remastered/raw/sound/STH2_music.awb` — remastered
+- `<Ultrafix>/ModConfig/S2OST/Hardware/raw/sound/STH2_music.awb` -- Genesis-style
+- `<Ultrafix>/ModConfig/S2OST/Remastered/raw/sound/STH2_music.awb` -- remastered
 
-Ultrafix's `STH2_sfx.acb` is a re-encode of the same 120 cues (no new content for Sonic 2). Drop-in compatible if you prefer the quality.
+Ultrafix's `STH2_sfx.acb` is a re-encode of the same cues (no new content for Sonic 2). Drop-in compatible if you prefer the quality.
 
 ### Mobile Data.rsdk (legacy)
 
@@ -59,13 +59,13 @@ Guidance for extracting `Data.rsdk` from a legal source is [here](https://github
 
 ## Using mods
 
-The port ships with the Menu Recreation mod enabled by default so the full mobile-style menu (character select, save slots, options) is available. Open the dev menu with SELECT to toggle mods or access stage select.
+The Menu Recreation mod is enabled by default. It adds the full mobile-style menu (character select, save slots, options). Open the dev menu with SELECT to toggle mods or access stage select.
 
 To add more mods, drop them into the `mods/` folder. Enable/disable from the dev menu.
 
 ### Sonic 2 Absolute
 
-The port ships a `sonic2absolute` binary — a custom RSDKv4 build by spec58 that's compatible with the [Sonic 2 Absolute](https://teamforeveronline.wixsite.com/home/sonic-2-absolute) mod — but **not** the mod itself. To use it:
+The port ships a `sonic2absolute` binary, a custom RSDKv4 build by spec58 for the [Sonic 2 Absolute](https://teamforeveronline.wixsite.com/home/sonic-2-absolute) mod. The mod is **not** included. To use it:
 
 1. Download the Sonic 2 Absolute `Mod Only` release from the project site above and drop the folder into `mods/`.
 2. Set `Sonic2Absolute=true` under `[mods]` in `mods/modconfig.ini`.

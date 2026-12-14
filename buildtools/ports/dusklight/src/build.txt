@@ -35,7 +35,7 @@ cd dusklight-src
 # Latest release tag, or HEAD if FORCE_HEAD=true.
 git fetch --tags
 if [[ "${FORCE_HEAD:-false}" == "true" ]]; then
-  echo "FORCE_HEAD=true — building from branch HEAD (nightly)"
+  echo "FORCE_HEAD=true, building from branch HEAD (nightly)"
 else
   DUSKLIGHT_TAG=$(git describe --tags "$(git rev-list --tags --max-count=1)")
   if [[ -z "$DUSKLIGHT_TAG" ]]; then
@@ -45,9 +45,8 @@ else
   git checkout "$DUSKLIGHT_TAG"
 fi
 
-# Submodule init can hit transient HTTP 500s — retry. --jobs parallelises
-# across Aurora's many small submodules (SDL3, magic_enum, abseil, fmt, ...)
-# which otherwise serialise and dominate clone time on a cold runner.
+# Submodule init hits transient HTTP 500s too. Aurora has many small
+# submodules, hence --jobs.
 for attempt in 1 2 3 4 5; do
   if git submodule update --init --recursive --jobs "$(nproc)"; then break; fi
   echo "submodule update failed (attempt $attempt); retrying in $((attempt * 5))s..." >&2
@@ -72,10 +71,8 @@ cmake --preset linux-clang \
 cmake --build build/linux-clang --parallel "$(nproc)"
 cmake --install build/linux-clang
 
-# Locate the installed binary. Upstream renamed the target from `dusk` to
-# `dusklight` in PR #1064 (merged 2026-05-12, lands in v1.0.2+); v1.0.1 and
-# older still produce `dusk`. Probe both so the build keeps working through
-# the transition without a flag day.
+# Upstream renamed `dusk` to `dusklight` in v1.0.2 (PR #1064). v1.0.1 and older
+# still produce `dusk`.
 bin=""
 for candidate in build/install/dusklight build/install/dusk; do
     if [[ -f "$candidate" ]]; then bin="$candidate"; break; fi
@@ -91,8 +88,6 @@ strip --strip-unneeded "$bin"
 rm -rf ../libs
 mkdir -p ../libs
 
-# cp -L follows the SONAME symlink chain to a real file; the destination
-# filename matches the SONAME exactly so the loader resolves it by name.
 declare -A STAGED
 declare -A SYSTEM_LIBS=(
     [libc.so.6]=1 [libm.so.6]=1 [libpthread.so.0]=1 [libdl.so.2]=1
@@ -103,7 +98,6 @@ declare -A SYSTEM_LIBS=(
 )
 
 resolve_lib_path() {
-    # Return the canonical filesystem path for a SONAME on the build host.
     # ldconfig -p output: "<soname> (<arch>) => <path>"
     ldconfig -p | awk -v lib="$1" '$1==lib {print $NF; exit}'
 }
@@ -119,10 +113,10 @@ stage_lib_recursive() {
     if [[ -z "$src" || ! -f "$src" ]]; then
         echo "ERROR: cannot resolve $lib on build host (ldconfig miss)"; exit 1
     fi
+    # The file name has to match the SONAME for the loader to find it.
     cp -L "$src" "../libs/$lib"
     echo "  staged: $lib  ($src)"
 
-    # Recurse into this lib's own NEEDED list.
     local dep
     while read -r dep; do
         [[ -z "$dep" ]] && continue
@@ -140,15 +134,10 @@ done <<< "$needed"
 
 echo "Final ../libs/ contents:"; ls -la ../libs/
 
-# Copy artifacts up so retrieve-products.txt finds them at stable paths.
-# Binary always lands at $SRCDIR/dusklight regardless of upstream's target
-# name, so the registry artifact list is stable across the v1.0.1 → v1.0.2
-# rename.
+# Always ../dusklight, whatever upstream named the target.
 cp "$bin" ../dusklight
 
-# res/ — fonts, icons, RML stylesheets. cmake --install put them in
-# build/install/res/. Mirror via cp -a so the directory tree (including any
-# new font/RML files added between releases) ships exactly as installed.
+# res/ holds fonts, icons and RML stylesheets.
 if [[ ! -d build/install/res ]]; then
     echo "ERROR: build/install/res not found after install"; exit 1
 fi

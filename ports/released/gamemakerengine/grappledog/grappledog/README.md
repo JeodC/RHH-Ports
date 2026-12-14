@@ -14,7 +14,7 @@ Patching on a weak device can take up to an hour. You can instead do the heavy w
    curl -L --create-dirs -o gml/gml_Object_oPlr_Step_0.gml https://github.com/JeodC/RHH-Ports/raw/main/ports/released/gamemakerengine/grappledog/grappledog/tools/gml/gml_Object_oPlr_Step_0.gml
    curl -L --create-dirs -o gml/gml_Object_oCamera_Step_0.gml https://github.com/JeodC/RHH-Ports/raw/main/ports/released/gamemakerengine/grappledog/grappledog/tools/gml/gml_Object_oCamera_Step_0.gml
    ```
-   The `gml` folder must sit beside `grappledog.json` — the config's patch paths are resolved relative to itself.
+   The `gml` folder must sit beside `grappledog.json`, since the config's patch paths are relative to it.
 3. Run gmtoolkit, picking the texture preset for your screen size:
    ```bash
    gmtoolkit.exe --config grappledog.json --block 5x5 --quality fast assets/data.win
@@ -26,11 +26,11 @@ Patching on a weak device can take up to an hour. You can instead do the heavy w
    | larger | omit both flags (defaults to `4x4` / `medium`) |
 
    Bigger blocks use less RAM at runtime; smaller blocks look sharper.
-4. gmtoolkit patches `assets/data.win` in place and writes the textures to a new `saves/textures` folder beside `assets` — the same layout the device uses, so nothing needs rearranging.
-5. Copy both folders into the port directory on the device, keeping that layout: the contents of `assets` → `grappledog/assets/`, and the `saves/textures` folder → `grappledog/saves/`.
+4. gmtoolkit patches `assets/data.win` in place and writes the textures to a new `saves/textures` folder beside `assets`, the same layout the device uses.
+5. Copy both folders into the port directory on the device, keeping that layout: the contents of `assets` -> `grappledog/assets/`, and the `saves/textures` folder -> `grappledog/saves/`.
 6. Launch the port. It detects the PC-patched `data.win`, keeps your textures, and skips the slow on-device transcode.
 
-**Linux / macOS:** build `gmtoolkit` from source ([build instructions](https://github.com/JeodC/gmtoolkit/blob/main/BUILDING.md)), then run the same `--config grappledog.json … assets/data.win` command.
+**Linux / macOS:** build `gmtoolkit` from source ([build instructions](https://github.com/JeodC/gmtoolkit/blob/main/BUILDING.md)), then run the same `--config grappledog.json ... assets/data.win` command.
 
 ## Notes
 Grapple Dog is a heavy game with both cpu and memory. Patching aims to remove the memory bottlenecks, and the launchscript `Grapple Dog.sh` has a tweakable cpu cap. This port was tested on the following devices:

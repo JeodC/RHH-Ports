@@ -130,9 +130,8 @@ async function loadPorts() {
         try { localStorage.setItem(DISCOUNT_CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
     };
 
-    // Returns { appid: { shopName: cutPct, ... }, ... } — empty on any failure
-    // or timeout. The 3s bound keeps a slow/hung proxy from blocking first paint
-    // when we await this before the initial render.
+    // { appid: { shopName: { cut, url } } }, or {} on failure. Capped at 3s,
+    // since the first render waits on it.
     const DISCOUNT_FETCH_TIMEOUT_MS = 3000;
     const fetchDiscounts = async (steamAppids) => {
         if (!steamAppids.length) return {};
@@ -159,7 +158,6 @@ async function loadPorts() {
     let discountsByAppid = {};
 
     try {
-        // Fetch data concurrently for speed
         const [res, apiRes] = await Promise.all([
             fetch('ports.json', { cache: 'no-cache' }),
             fetch(`https://api.github.com/repos/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/releases`).catch(() => null)
@@ -217,12 +215,9 @@ async function loadPorts() {
             const valid = stores
                 .filter(s => s && s.gameurl)
                 .map(s => ({ s, cfg: STORE_CONFIG[s.name] || { priority: 99, modifier: 'other', icon: '', short: s.name || 'Buy', addAffiliate: (u) => u } }));
-            // Canonical store ordering: Steam, GOG, Itch.io, Epic, then everything else.
             valid.sort((a, b) => (a.cfg.priority ?? 99) - (b.cfg.priority ?? 99));
 
-            // The ITAD discount map is keyed by Steam appid. Find this port's
-            // appid (if any) so every store button on the port can pick up its
-            // shop-specific discount from the same lookup.
+            // ITAD discounts for every store are keyed by the Steam appid.
             const steamEntry = valid.find(({ s }) => /store\.steampowered\.com\/app\//.test(s.gameurl));
             const appidMatch = steamEntry && steamEntry.s.gameurl.match(/store\.steampowered\.com\/app\/(\d+)/);
             const portDiscounts = appidMatch ? discountsByAppid[appidMatch[1]] : null;
@@ -233,10 +228,7 @@ async function loadPorts() {
                     const label = cfg.short || s.name || 'Buy';
                     const iconHtml = cfg.icon ? `<i class="${cfg.icon}" aria-hidden="true"></i>` : '';
                     const labelHtml = `<span class="port-store-label">${escAttr(label)}</span>`;
-                    // Discount precedence: explicit s.discount > ITAD lookup > empty
-                    // ITAD entries are { cut: number, url: string } since the Worker
-                    // started returning full listings + URLs. Only render a badge
-                    // when there's an actual discount (cut > 0).
+                    // An explicit s.discount beats ITAD's cut.
                     const explicit = s.discount;
                     const itadEntry = portDiscounts ? portDiscounts[s.name] : null;
                     const itadCut = itadEntry && itadEntry.cut > 0 ? itadEntry.cut : null;
@@ -252,8 +244,6 @@ async function loadPorts() {
             return `<div class="port-stores" aria-label="Buy the game">${buttons}</div>`;
         };
 
-        // Shared tile renderer: same template for the Recently Updated and
-        // What's New carousels.
         const renderTile = (p) => {
             const title = p.attr?.title || p.name;
             const screenshot = p.source?.screenshot_url || '';
@@ -288,8 +278,7 @@ async function loadPorts() {
             recentStrip.innerHTML = recent.map(renderTile).join('');
         };
 
-        // --- "What's New" Carousel: the N most-recently-added ports by
-        //     first_seen. Always shows N tiles; never hides the section. ---
+        // --- What's New Carousel ---
         const renderNewStrip = () => {
             if (!newStrip) return;
             const fresh = [...ports]
@@ -330,15 +319,11 @@ async function loadPorts() {
                 const olderHtml = `<p class="devlog-older"><a href="https://github.com/JeodC/RHH-Ports/tree/main/docs/devlog" target="_blank" rel="noopener noreferrer">Older posts →</a></p>`;
 
                 devlogContent.innerHTML = postsHtml + olderHtml;
-                // "Read more →" opens the full post in the shared README modal
-                // (wired via delegation on devlogContent once the modal helpers exist).
             } catch (err) {
                 devlogContent.innerHTML = '<p class="devlog-empty">Devlog unavailable.</p>';
             }
         };
 
-        // Shared card template: the main grid and the pinned Pharos card
-        // render identical content from a port's ports.json entry.
         const renderPortCard = (port) => {
             const title = port.attr.title || port.name;
             const screenshot = port.source.screenshot_url || '';
@@ -424,7 +409,6 @@ async function loadPorts() {
                 if (genre !== 'all' && !p.attr?.genres?.includes(genre)) return false;
                 if (availability !== 'all' && p.attr?.availability !== availability) return false;
 
-                // Fixed requirements check
                 if (reqLabel !== 'all') {
                     const mapsToSelected = pReqs.some(key => keyToLabel[key] === reqLabel);
                     if (!mapsToSelected) return false;
@@ -437,9 +421,6 @@ async function loadPorts() {
                 return true;
             });
 
-            // Helper: deepest active discount across all of a port's stores.
-            // Returns 0 when nothing is on sale (so ports without discounts
-            // naturally fall to the bottom of the "biggest discount" sort).
             const bestDiscountForPort = (port) => {
                 const stores = port.attr?.store || [];
                 const steamEntry = stores.find(s => s && /store\.steampowered\.com\/app\//.test(s.gameurl || ''));
@@ -483,10 +464,7 @@ async function loadPorts() {
         [searchBar, genreDropdown, availabilityDropdown, requirementsDropdown, runtimeDropdown, statusDropdown, sortDropdown]
             .forEach(el => el.addEventListener('input', updateDisplay));
 
-        // Await ITAD discounts before the first render so the default
-        // "biggest discount" sort has real data on the initial paint.
-        // fetchDiscounts caps itself at 3s and returns {} on error/timeout,
-        // so a slow proxy can't hang the page.
+        // The default sort is biggest discount, so wait for discounts first.
         const appids = new Set();
         ports.forEach(p => {
             (p.attr?.store || []).forEach(s => {
@@ -588,8 +566,6 @@ hr { border: none; border-top: 1px solid rgba(0,0,0,0.15); margin: 1.5rem 0; }
             if (!url) return;
             const card = link.closest('.port-card');
             const title = card?.querySelector('.port-title')?.textContent || 'README';
-            // Clone the card's already-rendered store row (preserves any
-            // discount badges populated post-render by the sale tracker).
             const storesEl = card?.querySelector('.port-stores');
             const storesHtml = storesEl ? storesEl.outerHTML : '';
             const downloadUrl = card?.querySelector('.download-link')?.getAttribute('href') || '';
@@ -598,9 +574,7 @@ hr { border: none; border-top: 1px solid rgba(0,0,0,0.15); margin: 1.5rem 0; }
         container.addEventListener('click', handleDetailsClick);
         document.getElementById('pharos-card')?.addEventListener('click', handleDetailsClick);
 
-        // Carousel tiles open the README modal when clicked. If a port has
-        // no README, data-readme is empty and the default link behavior
-        // takes over (the href falls back to the download URL).
+        // Without a README, the tile's href (the download URL) takes over.
         const wireTileClicks = (strip) => {
             strip?.addEventListener('click', (e) => {
                 const tile = e.target.closest('.recent-tile');
@@ -609,8 +583,7 @@ hr { border: none; border-top: 1px solid rgba(0,0,0,0.15); margin: 1.5rem 0; }
                 if (!readme) return;
                 e.preventDefault();
                 const title = tile.getAttribute('data-port-title') || 'README';
-                // Carousel tiles don't have a store row baked into them;
-                // re-render fresh from the source port's data.
+                // Tiles have no store row to copy.
                 const port = ports.find(p => (p.attr?.title || p.name) === title);
                 const storesHtml = port ? renderStores(port.attr?.store) : '';
                 const downloadUrl = port?.source?.download_url || '';

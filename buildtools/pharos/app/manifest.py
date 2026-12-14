@@ -83,8 +83,7 @@ def is_muted(port: Port) -> bool:
     return bool(entry and entry.get("muted"))
 
 
-# Per-port mute is a "muted" boolean on each manifest entry; the daemon reads
-# the same manifest the Pharos UI mutates here.
+# The daemon reads "muted" too
 def toggle_muted(port: Port) -> None:
     try:
         with edit():
@@ -95,7 +94,6 @@ def toggle_muted(port: Port) -> None:
 
 
 def record(entry: dict, key: str) -> None:
-    # Preserve user-set fields (currently `muted`) so a re-download doesn't wipe them.
     with edit() as data:
         kept = []
         for e in data[key]:

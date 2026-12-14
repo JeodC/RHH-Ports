@@ -1,6 +1,4 @@
-# Build-time scratch — only src/ is source, everything else is output from
-# build.txt / retrieve-products.txt and should not be tracked. The
-# .upstream-sha marker IS tracked so the workflow can detect freshness.
+# Build scratch. Only src/ and the .upstream-sha marker are tracked.
 /*
 !/.gitignore
 !/.upstream-sha

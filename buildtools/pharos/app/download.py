@@ -30,13 +30,11 @@ BASE_DIR = Path(DATA_DIR)
 AUTOINSTALL_DIR = BASE_DIR / "autoinstall"
 AUTOINSTALL_DIR.mkdir(parents=True, exist_ok=True)
 
-# Runtime environment
 controlfolder = os.environ.get("controlfolder", "")
 LIBS_DIR = Path(controlfolder) / "libs" if controlfolder else None
 DEVICE_ARCH = os.environ.get("DEVICE_ARCH", "")
 
-# CLI binary every GameMaker port needs at patch time. /releases/latest/download
-# auto-redirects to the newest non-prerelease asset, so this URL never needs bumping.
+# latest/download redirects to the newest non-prerelease asset
 GMTOOLKIT_RELEASE_URL = "https://github.com/JeodC/gmtoolkit/releases/latest/download"
 
 PROGRESS_INTERVAL = 0.1  # seconds
@@ -156,8 +154,7 @@ class Downloader:
     # Runtime URL resolution
     # ------------------------------------------------------------------
     def _runtime_catalog(self, repo_slug: str) -> dict:
-        """Runtime name -> its entry (url, md5) in the repo's PortMaster catalog:
-        'utils' for repo-hosted runtimes, 'official_runtimes' for PortMaster's own."""
+        """Runtime name -> its entry (url, md5) in the repo's PortMaster catalog"""
         if repo_slug in self._runtime_cache:
             return self._runtime_cache[repo_slug]
         entries = {}
@@ -247,7 +244,6 @@ class Downloader:
             if rt_path.exists():
                 local_md5 = known.get(rt_name, {}).get("md5")
                 if not local_md5:
-                    # On disk but not in manifest - record its md5 so we skip next time
                     print(f"[RUNTIME] {rt_name} found on disk, recording md5")
                     local_md5 = self._record_runtime(rt_name, rt_path)
                 if not entry.get("md5") or entry["md5"] == local_md5:
@@ -293,7 +289,6 @@ class Downloader:
             self._sync_gmtoolkit_binary()
 
     def refresh_gmtoolkit_if_installed(self) -> None:
-        """Update a gmtoolkit that is already on disk."""
         if not controlfolder:
             return
         if not (Path(controlfolder) / f"gmtoolkit.{DEVICE_ARCH}").exists():
@@ -323,12 +318,10 @@ class Downloader:
                 print("[GMTOOLKIT] Present and up to date")
                 return
 
-            # Extract binary + license bundle into $controlfolder.
             with zipfile.ZipFile(zip_tmp) as zf:
                 zf.extractall(controlfolder)
             with suppress(OSError):
                 os.chmod(dest, 0o755)
-            # Record installed version so future runs detect staleness.
             with manifest.edit() as data:
                 data["gmtoolkit"] = {"etag": etag}
             self.progress_q.put((1, 1, UI_STRINGS["DOWNLOAD_GMTOOLKIT_DONE"], "download"))

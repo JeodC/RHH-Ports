@@ -21,7 +21,7 @@ get_controls
 # Variables
 GAMEDIR="/$directory/ports/sonictt16b"
 
-# CD and set permissions
+# CD and set logging
 cd $GAMEDIR
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
@@ -43,11 +43,11 @@ export GMLOADER_LIB_PATH="$GMLOADER/lib"
 # Exports
 export LD_LIBRARY_PATH="$GMLOADER/lib:/usr/lib:$GAMEDIR/lib:$LD_LIBRARY_PATH"
 
-# Check if patchlog.txt to skip patching
+# Check if we need to patch the game
 if [ ! -f patchlog.txt ]; then
     if [ -f "$controlfolder/utils/patcher.txt" ]; then
         export PATCHER_FILE="$GAMEDIR/tools/patchscript"
-        export PATCHER_GAME="$(basename "${0%.*}")" # This gets the current script filename without the extension
+        export PATCHER_GAME="$(basename "${0%.*}")"
         export PATCHER_TIME="10 to 15 minutes"
         export controlfolder
         export ESUDO
@@ -60,12 +60,12 @@ if [ ! -f patchlog.txt ]; then
 fi
 
 
-# Run the game
+# Assign gptokeyb and load the game
 $GPTOKEYB "gmloadernext.aarch64" -c "./sonic.gptk" &
 pm_platform_helper "$GMLOADER/gmloadernext.aarch64" >/dev/null
 "$GMLOADER/gmloadernext.aarch64" -c gmloader.json
 
-# Kill processes
+# Cleanup
 # Unmount gmloadernext runtime
 $ESUDO umount "$GMLOADER" 2>/dev/null || true
 

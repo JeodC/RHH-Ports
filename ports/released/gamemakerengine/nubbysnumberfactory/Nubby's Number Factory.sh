@@ -23,7 +23,7 @@ BIG_DELAY=10
 SMALL_SCALE=6000
 SMALL_DELAY=16
 
-# CD and set permissions
+# CD and set logging
 cd $GAMEDIR
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 

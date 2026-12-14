@@ -25,7 +25,7 @@ fi
 
 # Exports
 export PATCHER_FILE="$GAMEDIR/config/download"
-export PATCHER_GAME="$(basename "${0%.*}")" # This gets the current script filename without the extension
+export PATCHER_GAME="$(basename "${0%.*}")"
 export PATCHER_TIME="a few minutes"
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$GAMEDIR/libs.${DEVICE_ARCH}"
 export QT_VERSION=$(ls -d $GAMEDIR/Qt-* 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1)
@@ -39,13 +39,11 @@ chmod +x -R "$GAMEDIR/config"
 chmod +x "$GAMEDIR/bin/bsdtar"
 
 # ---- RK3566 + Batocera Mali ----
-# Batocera ships mesa-panfork (Mesa 22.x era) for Mali GPUs, which doesn't
-# satisfy Qt 5.14.1 eglfs requirements that Valve's Steam Link build
-# expects. RK3566 + Batocera devices need a self-contained AppImage that
-# bundles its own Mesa 26 + LLVM 20 stack.
+# Batocera's mesa-panfork (Mesa 22.x) can't meet the Qt 5.14.1 eglfs needs of
+# Valve's Steam Link build. This AppImage bundles Mesa 26 and LLVM 20 instead.
 case "$DEVICE_CPU:$CFW_NAME" in
     RK3566:Batocera)
-        echo "[STEAMLINK] RK3566 + Batocera detected — using bundled AppImage."
+        echo "[STEAMLINK] RK3566 + Batocera detected, using bundled AppImage."
 
         # AppImage sourced from suckbluefrog
         APPIMAGE_URL="https://github.com/suckbluefrog/batocera.linux/releases/download/stuff/Steamlink-aarch64-rk3566.AppImage"

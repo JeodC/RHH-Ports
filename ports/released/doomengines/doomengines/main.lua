@@ -33,7 +33,7 @@ local previousPath = ""
 -- Font globals
 local referenceWidth = 1050
 local referenceHeight = 900
-local normalColor = {0.5, 0.5, 0.5, 1}  -- Grey for non-selected
+local normalColor = {0.5, 0.5, 0.5, 1}  -- Gray for non-selected
 local selectedColor = {1, 1, 1, 1}      -- White for selected
 local currentColors = {}
 local transitionSpeed = 2
@@ -75,7 +75,6 @@ local timeSinceLastInput = 0
 local escapePressed = false
 local gamepadAPressed = false
 
--- Initialize display
 function setupWindow()
     love.window.setTitle("Minilauncher")
     love.window.setFullscreen(true, "desktop")
@@ -94,17 +93,13 @@ function love.draw()
     end
 end
 
--- Load background music
 function loadMusic()
-    -- Stop the background music if it's playing
     if backgroundMusic and backgroundMusic:isPlaying() then
         love.audio.stop(backgroundMusic)
     end
 
-    -- Load a specific music file
     backgroundMusic = love.audio.newSource("launcher/assets/audio/music/menu.ogg", "stream")
 
-    -- Set the music to loop and play it if it is not nil
     if backgroundMusic then
         backgroundMusic:setLooping(true)
         love.audio.play(backgroundMusic)
@@ -117,7 +112,6 @@ function fadeOutBackgroundMusic()
     if backgroundMusic and backgroundMusic:isPlaying() then
         local initialVolume = backgroundMusic:getVolume()
 
-        -- Perform gradual volume reduction
         local startTime = love.timer.getTime()
         local elapsedTime = 0
 
@@ -134,7 +128,6 @@ function fadeOutBackgroundMusic()
     end
 end
 	
--- Play UI sounds
 function playUISound(actionType)
     local soundMapping = {
         toggle = "launcher/assets/audio/fx/toggle.ogg",
@@ -148,9 +141,7 @@ function playUISound(actionType)
     end
 end
 
--- Handle fade effect
 function fadeScreen(fadeDirection)
-    -- Handle fade effect
     fadeParams.fadeTimer = fadeParams.fadeTimer + 1
     local progress = fadeParams.fadeTimer / fadeParams.fadeDurationFrames
 
@@ -178,17 +169,14 @@ function fadeScreen(fadeDirection)
         love.event.quit()
     end
 
-    love.graphics.setColor(1, 1, 1, 1)  -- Reset color to white
+    love.graphics.setColor(1, 1, 1, 1)
 end
 
--- Draw background
 function loadBackground()
-    -- Release previously loaded images (if any)
     if bg then
         bg:release()
     end
 
-    -- Load the background image
     bg = love.graphics.newImage("launcher/assets/doombg.png")
 end
 
@@ -199,26 +187,23 @@ function drawBackground()
 
     local windowWidth, windowHeight = love.graphics.getDimensions()
 
-    -- Stretch the background to fit the entire screen
     love.graphics.draw(bg, 0, 0, 0, windowWidth / bg:getWidth(), windowHeight / bg:getHeight())
 end
 
 -- Setup regular font based on window size
 function setupFonts()
-    local displayWidth, displayHeight = love.graphics.getDimensions()  -- Get the current display dimensions
+    local displayWidth, displayHeight = love.graphics.getDimensions()
 
     local scaleFactor = math.min(displayWidth / referenceWidth, displayHeight / referenceHeight)
 
-    local fontSize = 44 * scaleFactor  -- Adjust the font size based on the scale factor
+    local fontSize = 44 * scaleFactor
 
-    -- Create regular font with specified filter mode
     font = love.graphics.newFont("launcher/assets/font/Proxima Nova Regular Italic.otf", fontSize)
-    font:setFilter("linear", "linear")  -- Set filter mode to nearest for sharp edges
+    font:setFilter("linear", "linear")
 
-    love.graphics.setFont(font)  -- Set the default font
+    love.graphics.setFont(font)
 end
 
--- Initialize currentColors with normalColor for all menu options
 function initializeColors()
     for i = 1, #menus[selectedMenu] do
         currentColors[i] = {unpack(normalColor)}
@@ -234,41 +219,34 @@ function love.load()
     initializeColors()
     loadMusic()
 
-    -- Initialize the splash screen with current window dimensions
     local width, height = love.graphics.getDimensions()
     initializeSplashScreen(width, height)
 
-    -- Initialize fade parameters for fade-in effect
     fadeParams.fadeAlpha = 1
     fadeParams.fadeDurationFrames = 20
     fadeParams.fadeTimer = 0
-    fadeParams.fadeType = "in"  -- Set initial fade type
+    fadeParams.fadeType = "in"
     fadeParams.fadeFinished = false
 end
 
 function initializeSplashScreen(width, height)
-    -- Configure the splash screen
     local splashConfig = {
-        background = {0, 0, 0},  -- Black background
+        background = {0, 0, 0},
     }
 
-    -- Initialize or update the splash screen
     splash = splashlib(splashConfig, width, height)
 end
 
 function love.gamepadpressed(joystick, button)
-    -- Handle gamepad input
-    if splash and button == "b" then  -- Adjust "a" to the specific button you want to use
+    if splash and button == "b" then
         splash:skip()
     end
 end
 
--- Function to convert a string to lowercase
 function to_lower(str)
     return str:lower()
 end
 
--- Reset the menu
 function resetMenu()
     menus.mainMenu = {}
     menus.subfolders = {}
@@ -317,7 +295,6 @@ function readDoomFile(filePath)
     return { iwads = iwadPaths, mods = modPaths }
 end
 
--- Function to process all .doom files in the "doom" folder
 function loadMenuOptions()
     resetMenu()
 
@@ -381,7 +358,7 @@ function scanBaseDirectory(subdir, results)
 
         if info then
             if info.type == "directory" then
-                scanBaseDirectory(fullPath, results) -- Recurse into subdir
+                scanBaseDirectory(fullPath, results)
             elseif fullPath:match("%.doom$") then
                 table.insert(results, fullPath)
             end
@@ -391,7 +368,6 @@ function scanBaseDirectory(subdir, results)
     return results
 end
 
--- Function to check if all files in a list exist
 function validateFiles(filePaths)
     for _, relativePath in ipairs(filePaths) do
         if not love.filesystem.getInfo(relativePath) then
@@ -405,48 +381,42 @@ end
 -------------------------------------------------------------------------------------------
 -- INPUT HANDLING -------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------
--- Main input handler (default menu)
 function handleInput()
     local gamepad = love.joystick.getJoysticks()[1]
     handleDefaultMenuInput(gamepad)
 end
 
--- Initialize an empty path stack
 local pathStack = {}
 
 function handleSubMenu(button)
     if button == "A" then
-        -- Check if a subfolder was selected
-        local selectedItem = menus.mainMenu[selectedOption]  -- Assume selectedIndex is the current selection
+        local selectedItem = menus.mainMenu[selectedOption]
         if selectedItem:match("^%[Folder%]") then
-            -- Extract folder name
             local subfolderName = selectedItem:match("%[Folder%] (.+)$")
             if subfolderName then
-                table.insert(pathStack, currentPath)  -- Push the current path onto the stack
-                currentPath = currentPath .. "/" .. subfolderName  -- Update current path to subfolder
-                loadMenuOptions()  -- Reload the menu
+                table.insert(pathStack, currentPath)
+                currentPath = currentPath .. "/" .. subfolderName
+                loadMenuOptions()
                 drawMenu()
                 timeSinceLastInput = 0
             end
         end
     elseif button == "B" then
-        if currentPath ~= "doomfiles" then  -- If not in the root folder
-            -- Pop the last path from the stack and update the current path
+        if currentPath ~= "doomfiles" then
             currentPath = table.remove(pathStack) or currentPath  -- Ensure pathStack is not empty
-            loadMenuOptions()  -- Reload the menu
+            loadMenuOptions()
             drawMenu()
             timeSinceLastInput = 0
         end
     end
 end
 
--- Default menu input handler
 function handleDefaultMenuInput(gamepad)
     if love.keyboard.isDown("up") or (gamepad and gamepad:isGamepadDown("dpup")) then
-        selectPreviousOption()  -- Move up in the menu
+        selectPreviousOption()
         playUISound("toggle")
     elseif love.keyboard.isDown("down") or (gamepad and gamepad:isGamepadDown("dpdown")) then
-        selectNextOption()  -- Move down in the menu
+        selectNextOption()
         playUISound("toggle")
     elseif (gamepad and gamepad:isGamepadDown("leftshoulder")) then
         selectedRadioOption = selectedRadioOption - 1
@@ -459,25 +429,20 @@ function handleDefaultMenuInput(gamepad)
         selectRadioOption()
         playUISound("toggle")
     elseif love.keyboard.isDown("return") or (gamepad and gamepad:isGamepadDown("a")) then
-        -- A button or Enter for selection
         local selectedItem = menus.mainMenu[selectedOption]
         if selectedItem:match("^%[Folder%]") then
-            -- If it's a folder, navigate into it
             handleSubMenu("A")
         else
-            -- If it's a file, handle selection
             handleSelection()
         end
         playUISound("enter")
     elseif (gamepad and gamepad:isGamepadDown("b")) then
-        -- B button to go back to the previous folder
         handleSubMenu("B")
         playUISound("back")
     end
 end
 
 
--- Select previous option (upward movement)
 function selectPreviousOption()
     selectedOption = selectedOption - 1
     if selectedOption < 1 then
@@ -486,7 +451,6 @@ function selectPreviousOption()
     timeSinceLastInput = 0
 end
 
--- Select next option (downward movement)
 function selectNextOption()
     selectedOption = selectedOption + 1
     if selectedOption > #menus[selectedMenu] then
@@ -495,7 +459,6 @@ function selectNextOption()
     timeSinceLastInput = 0
 end
 
--- Select radio option
 function selectRadioOption()
     timeSinceLastInput = 0
 end
@@ -504,7 +467,7 @@ end
 -- DRAW MENU -------------------------------------------------------------------------
 --------------------------------------------------------------------------------------
 function drawMenu()
-    love.graphics.setColor(1, 1, 1, 1)  -- Reset color to white
+    love.graphics.setColor(1, 1, 1, 1)
 
     local windowHeight = love.graphics.getHeight()
     local windowWidth = love.graphics.getWidth()
@@ -512,9 +475,8 @@ function drawMenu()
     local optionX = windowWidth * menuPositionXPercentage
     local optionSpacing = font:getHeight() * 1.5
 
-    -- Check if there are any options to display
     if #menus[selectedMenu] == 0 then
-        return  -- No options to draw
+        return
     end
 
     -- Calculate the starting Y position so that the menu is centered vertically
@@ -532,7 +494,6 @@ function drawMenu()
 
     -- Check if the headerLabelX overlaps headerStaticX
     while headerLabelX < (headerStaticX + headerStaticWidth + (windowWidth * 0.01)) do
-        -- Find the first "/" in the path
         local firstSlashIndex = truncatedPath:find("/")
         if not firstSlashIndex then
             -- If no "/" is found, break to prevent infinite loop
@@ -540,16 +501,12 @@ function drawMenu()
             break
         end
     
-        -- Truncate the path by removing the first folder and prepend "..."
         truncatedPath = truncatedPath:sub(firstSlashIndex + 1)
     
-        -- Calculate the width of the truncated path
         headerLabelWidth = font:getWidth(truncatedPath)
     
-        -- Recalculate the headerLabelX position
         headerLabelX = (windowWidth - headerLabelWidth) - 50
     
-        -- If the label no longer overlaps, exit the loop
         if headerLabelX >= (headerStaticX + headerStaticWidth) then
             truncatedPath = ".../" .. truncatedPath
             break
@@ -567,20 +524,18 @@ function drawMenu()
     for i = 0, math.min(maxVisibleItems - 1, #menus[selectedMenu] - 1) do
         local index = (selectedOption + i - 1) % #menus[selectedMenu] + 1  -- Wrap around the menu options
 
-        local option = menus[selectedMenu][index]  -- Get the current option
-        love.graphics.setFont(font)  -- Use the regular font
+        local option = menus[selectedMenu][index]
+        love.graphics.setFont(font)
 
-        -- Check if the font is valid and if the option is a string
         if font and type(option) == "string" then
-            -- Set color for selected option
             if index == selectedOption then
-                love.graphics.setColor(1, 1, 1, 1)  -- White for selected option
+                love.graphics.setColor(1, 1, 1, 1)
             else
                 -- If the option is a folder, use a dull yellow when not selected
                 if option:match("^%[Folder%]") then
-                    love.graphics.setColor(0.8, 0.8, 0, 1)  -- Dull yellow color
+                    love.graphics.setColor(0.8, 0.8, 0, 1)
                 else
-                    love.graphics.setColor(currentColors[index] or {1, 1, 1, 1})  -- Set default color for other options
+                    love.graphics.setColor(currentColors[index] or {1, 1, 1, 1})
                 end
             end
 
@@ -589,46 +544,36 @@ function drawMenu()
         end
     end
 
-    love.graphics.setColor(1, 1, 1, 1)  -- Reset color to white
+    love.graphics.setColor(1, 1, 1, 1)
 end
 
--- Draw the radio buttons
 function drawRadioButtons()
     love.graphics.setColor(1, 1, 1, 1)
     local windowWidth, windowHeight = love.graphics.getDimensions()
 
-    -- Calculate scale factor based on current window size
     local scaleFactor = math.min(windowWidth / referenceWidth, windowHeight / referenceHeight)
 
-    -- Adjust button sizes and spacing using scale factor
     local radioButtonSize = radioButtonBaseSize * scaleFactor
     local radioButtonSpacing = radioButtonBaseSpacing * scaleFactor
     local radioButtonLabelOffset = radioButtonBaseLabelOffset * scaleFactor
 
-    -- Set font size dynamically
-    local fontSize = radioButtonSize * 0.8  -- Font size relative to button size
-    love.graphics.setFont(love.graphics.newFont(fontSize))  -- Create and set font with scaled size
+    local fontSize = radioButtonSize * 0.8
+    love.graphics.setFont(love.graphics.newFont(fontSize))
 
-    -- Calculate the base X position for the first radio button
     local radioX = windowWidth * radioButtonXPercentage
     local radioY = windowHeight * radioButtonYPercentage
 
-    -- Draw each radio button and its label
     for i, label in ipairs(radioLabels) do
         local buttonX = radioX + (i - 1) * (radioButtonSize + radioButtonSpacing)
 
-        -- Draw outer circle
         love.graphics.circle("line", buttonX, radioY, radioButtonSize / 2)
-        -- Draw filled inner circle if selected
         if selectedRadioOption == i then
             love.graphics.circle("fill", buttonX, radioY, radioButtonSize / 4)
         end
 
-        -- Draw the label next to the radio button
         love.graphics.print(label, buttonX + radioButtonLabelOffset, radioY - fontSize / 2)
     end
 
-    -- Draw the instruction text below the buttons
     local helpText = "Use L/R to select an engine"
     local helpTextWidth = love.graphics.getFont():getWidth(helpText)
     local buttonsWidth = #radioLabels * (radioButtonSize + radioButtonSpacing) - radioButtonSpacing
@@ -641,20 +586,17 @@ end
 -- HANDLE SELECTION ---------------------------------------------------------------
 -----------------------------------------------------------------------------------
 function handleSelection()
-    -- Define mappings and file paths
     local selectedGame = menus[selectedMenu][selectedOption]
     local radioOptions = { "crispydoom", "gzdoom", "uzdoom" }
     local selectedGameFile = "selected_game.txt"
     local radioFile = "launcher/radio.txt"
 
-    -- Get the engine name or handle invalid selection
     local gameEngineName = radioOptions[selectedRadioOption]
     if not gameEngineName then
         print("Error: Invalid selectedRadioOption.")
         return
     end
 
-    -- Define the full path for the selected game
     local fullGamePath
     if selectedGame == "Exit" then
         fullGamePath = selectedGame
@@ -662,7 +604,6 @@ function handleSelection()
         fullGamePath = currentPath .. "/" .. selectedGame .. ".doom"
     end
 
-    -- Function to write content to a file
     local function writeToFile(filename, content)
         local file = io.open(filename, "w")
         if file then
@@ -673,11 +614,9 @@ function handleSelection()
         end
     end
 
-    -- Write files
     writeToFile(selectedGameFile, fullGamePath .. "\n" .. gameEngineName .. "\n")
     writeToFile(radioFile, tostring(selectedRadioOption) .. "\n")
 
-    -- Fade out the background music and initiate fade-out effect
     fadeOutBackgroundMusic()
     fadeParams.fadeTimer = 0
     fadeParams.fadeType = "out"
@@ -694,11 +633,9 @@ end
 -------------------------------------------------------------------------------------------
 -- UPDATE LOGIC ---------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------
--- Main update function
 function love.update(dt)
 	timeSinceLastInput = timeSinceLastInput + dt
 
-    -- Update the splash screen if it's not done
     if splash and not splash.done then
         splash:update(dt)
         return
@@ -707,12 +644,11 @@ function love.update(dt)
     -- Transition from splash screen to main content
     if splash and splash.done and not splash.skipped then
         splash = nil
-        fadeParams.fadeTimer = 0  -- Reset fade timer when splash is done
+        fadeParams.fadeTimer = 0
         fadeParams.fadeFinished = false
-        fadeParams.fadeType = "in"  -- Set fade type to "in" for fade-in effect
+        fadeParams.fadeType = "in"
     end
 
-       -- Handle user input
 		if timeSinceLastInput >= inputCooldown then
         if isNumberPadActive then
             handleNumberPadInput()

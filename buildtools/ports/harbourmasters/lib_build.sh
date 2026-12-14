@@ -4,30 +4,28 @@
 # (the RHH-Ports repo root is bind-mounted at /root inside the build container).
 #
 # Provides:
-#   project_clone               — clone the port repo, optionally with submodules,
-#                                 honoring REPO_URL/REF/FORCE_HEAD
-#   pin_submodule               — move a submodule off upstream's recorded commit
-#   strip_upstream_cpu_option   — drop upstream's set(CPU_OPTION ...) so -DCPU_OPTION wins
-#   project_configure_and_build — cmake configure + asset-generation target + main build
-#   build_<dep>                 — clone, configure, build, and install a common dep into /usr/local
-#   stage_libs                  — copy host libs into $PROJECT_BUILD_DIR/libs and verify NEEDED
-#   fetch_gamecontrollerdb      — download a current SDL_GameControllerDB into the build dir
+#   project_clone               clone the port repo, optionally with submodules,
+#                               honoring REPO_URL/REF/FORCE_HEAD
+#   pin_submodule               move a submodule off upstream's recorded commit
+#   strip_upstream_cpu_option   drop upstream's set(CPU_OPTION ...) so -DCPU_OPTION wins
+#   project_configure_and_build cmake configure + asset-generation target + main build
+#   build_<dep>                 clone, configure, build, and install a common dep into /usr/local
+#   stage_libs                  copy host libs into $PROJECT_BUILD_DIR/libs and verify NEEDED
+#   fetch_gamecontrollerdb      download a current SDL_GameControllerDB into the build dir
 #
 # Environment knobs:
-#   PROJECT_URL  (optional) — fork URL to clone; default: caller-provided
-#   REF          (optional) — branch/tag/SHA to check out
-#   FORCE_HEAD   (optional) — "true" to skip latest-tag fallback and stay on HEAD
+#   REPO_URL     (optional) fork URL to clone; default: caller-provided
+#   REF          (optional) branch/tag/SHA to check out
+#   FORCE_HEAD   (optional) "true" to skip latest-tag fallback and stay on HEAD
 #   PROJECT_DIR=/root/build-port/project
 #   DEPS_DIR=/root/build-port/deps
 #   PROJECT_BUILD_DIR=$PROJECT_DIR/build
 #
-# Local-iteration knobs (see buildtools/Build-HMPort.ps1). These are all no-ops
-# in CI, where every build gets a fresh container, so the same build.txt drives
-# both paths:
-#   RHH_LOCAL=1           — $PROJECT_DIR is a bind-mounted working copy: never
-#                           clone, never move HEAD, build exactly what's there
-#   RHH_SKIP_SUBMODULES=1 — don't touch submodules of that working copy
-#   RHH_FORCE_DEPS=1      — rebuild deps even if a marker says they're installed
+# Local-iteration knobs (see buildtools/Build-HMPort.ps1), no-ops in CI:
+#   RHH_LOCAL=1           $PROJECT_DIR is a bind-mounted working copy: never
+#                         clone, never move HEAD, build exactly what's there
+#   RHH_SKIP_SUBMODULES=1 don't touch submodules of that working copy
+#   RHH_FORCE_DEPS=1      rebuild deps even if a marker says they're installed
 
 set -euo pipefail
 
@@ -35,17 +33,15 @@ PROJECT_DIR=${PROJECT_DIR:-/root/build-port/project}
 DEPS_DIR=${DEPS_DIR:-/root/build-port/deps}
 PROJECT_BUILD_DIR=${PROJECT_BUILD_DIR:-$PROJECT_DIR/build}
 
-# Markers recording which deps are already installed into the prefix. Lives
-# under /usr/local on purpose: a local run mounts a persistent volume there, so
-# the markers survive exactly as long as the installed artifacts they describe.
+# Dep markers live under /usr/local since a local run mounts a persistent volume
+# there. They last exactly as long as the deps they describe.
 RHH_DEP_MARKER_DIR=${RHH_DEP_MARKER_DIR:-/usr/local/.rhh-deps}
 
 mkdir -p "$DEPS_DIR"
 
 # _dep_marker <name> <identity...>
 #   Marker path for <name>, keyed on everything that would change the build
-#   (url, pinned ref, cmake args). Bump any of them and the old marker no
-#   longer matches, so the dep rebuilds instead of silently going stale.
+#   (url, pinned ref, cmake args).
 _dep_marker() {
     local name=$1
     shift
@@ -54,7 +50,7 @@ _dep_marker() {
     echo "$RHH_DEP_MARKER_DIR/$name-$key"
 }
 
-# _dep_cached <marker> — true if this exact dep/config is already installed.
+# _dep_cached <marker>
 _dep_cached() {
     [[ "${RHH_FORCE_DEPS:-0}" != "1" && -f "$1" ]]
 }
@@ -64,8 +60,7 @@ _dep_mark_built() {
     : > "$1"
 }
 
-# GitHub occasionally returns transient HTTP 500s during git clone. Retry with
-# backoff so single failures don't abort the whole build.
+# GitHub occasionally returns transient HTTP 500s during git clone.
 git_clone_retry() {
     local attempt
     for attempt in 1 2 3 4 5; do
@@ -107,8 +102,7 @@ project_clone() {
         sm_flags+=(--recursive)
     fi
 
-    # Local iteration: $PROJECT_DIR is your own working copy. Build what's
-    # checked out — don't clone over it and don't move HEAD to a release tag.
+    # $PROJECT_DIR is your working copy. Never clone over it or move HEAD.
     if [[ "${RHH_LOCAL:-0}" == "1" ]]; then
         if [[ ! -d "$PROJECT_DIR" ]]; then
             echo "project_clone: ERROR: RHH_LOCAL=1 but $PROJECT_DIR does not exist" >&2
@@ -134,8 +128,7 @@ project_clone() {
     echo ">>> project_clone: $url -> $PROJECT_DIR"
     git_clone_retry "${clone_flags[@]}" "$url" "$PROJECT_DIR"
 
-    # Non-fatal: a tagless or tag-fetch-flaky remote shouldn't kill the build,
-    # the latest-tag lookup below degrades to HEAD on its own.
+    # Non-fatal: without tags, the latest-tag lookup below stays on HEAD.
     git -C "$PROJECT_DIR" fetch --tags ||
         echo ">>> project_clone: WARNING: fetch --tags failed, continuing" >&2
 
@@ -287,8 +280,8 @@ fix_upstream_ucustom_precision() {
 }
 
 # project_configure_and_build <generate-target> [extra cmake -D args...]
-#   <generate-target>  — name of the asset-generation target (e.g. GenerateSohOtr,
-#                        GeneratePortO2R), or "" to skip
+#   <generate-target>  name of the asset-generation target (e.g. GenerateSohOtr,
+#                      GeneratePortO2R), or "" to skip
 project_configure_and_build() {
     local gen_target=$1
     shift
@@ -339,8 +332,7 @@ _build_dep() {
         git_clone_retry "$url" "$src"
     fi
 
-    # A cached $src may predate a bumped pin, in which case the ref isn't in
-    # the local object store yet — fetch and retry before giving up.
+    # A cached $src may predate a bumped pin and not have the ref yet.
     echo ">>> _build_dep $name: checking out $ref"
     if ! git -C "$src" checkout "$ref"; then
         echo ">>> _build_dep $name: $ref not present locally, fetching"
@@ -402,9 +394,8 @@ build_bzip2() {
         1ea1ac188ad4b9cb662e3f8314673c63df95a589 "$@"
 }
 
-# tinyxml2: the installed cmake config conflicts with libultraship's own
-# find_package mechanism; rename it post-install so downstream falls through
-# to libultraship's path. Matches the original hm64-builder behavior.
+# tinyxml2's installed cmake config conflicts with libultraship's find_package,
+# so it's renamed after install. hm64-builder did the same.
 build_tinyxml2() {
     local cfg="$DEPS_DIR/tinyxml2/cmake/tinyxml2-config.cmake"
     if [[ -f "$cfg.disabled" && ! -f "$cfg" ]]; then
@@ -425,8 +416,7 @@ build_opus() {
         "$@"
 }
 
-# opusfile uses autotools, not cmake — keep an inline helper so callers
-# can still write `build_opusfile`.
+# opusfile uses autotools, not cmake.
 build_opusfile() {
     local src="$DEPS_DIR/opusfile"
     local marker
@@ -453,12 +443,9 @@ build_opusfile() {
     _dep_mark_built "$marker"
 }
 
-# openssl uses its own Perl Configure, not cmake — custom helper like opusfile.
-# Built from source (3.5 LTS) rather than using focal's EOL 1.1.1 so we ship a
-# current, patchable, known-provenance TLS stack. Installed shared into
-# /usr/local; pass -DOPENSSL_ROOT_DIR=/usr/local to the project configure so
-# downstream find_package(OpenSSL) (ixwebsocket's TLS) picks this over the
-# system 1.1.1. no-docs/no-tests keeps the build lean.
+# openssl uses a Perl Configure, not cmake. 3.5 LTS from source, since focal's
+# 1.1.1 is EOL. Pass -DOPENSSL_ROOT_DIR=/usr/local to the project configure, or
+# find_package(OpenSSL) picks the system 1.1.1.
 build_openssl() {
     local src="$DEPS_DIR/openssl"
     local marker
@@ -474,9 +461,8 @@ build_openssl() {
     fi
     (
         cd "$src"
-        # Explicit target (don't rely on ./config auto-detect); --libdir=lib so
-        # it lands in /usr/local/lib, not lib64, matching our staging + find
-        # paths.
+        # An explicit target, not ./config's guess. --libdir=lib keeps it out of
+        # lib64, where stage_libs doesn't look.
         env -u LD ./Configure linux-aarch64 shared \
             --prefix=/usr/local \
             --openssldir=/usr/local/ssl \
@@ -486,6 +472,32 @@ build_openssl() {
         env -u LD make install_sw
     )
     _dep_mark_built "$marker"
+}
+
+build_curl() {
+    _build_dep curl https://github.com/curl/curl.git curl-8_24_0 \
+        -DBUILD_SHARED_LIBS=OFF \
+        -DBUILD_STATIC_LIBS=ON \
+        -DBUILD_CURL_EXE=OFF \
+        -DBUILD_EXAMPLES=OFF \
+        -DBUILD_LIBCURL_DOCS=OFF \
+        -DBUILD_MISC_DOCS=OFF \
+        -DENABLE_CURL_MANUAL=OFF \
+        -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+        -DHTTP_ONLY=ON \
+        -DCURL_USE_OPENSSL=ON \
+        -DOPENSSL_ROOT_DIR=/usr/local \
+        -DOPENSSL_USE_STATIC_LIBS=ON \
+        -DCURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt \
+        -DCURL_CA_PATH=/etc/ssl/certs \
+        -DCURL_USE_LIBPSL=OFF \
+        -DCURL_USE_LIBSSH2=OFF \
+        -DUSE_NGHTTP2=OFF \
+        -DUSE_LIBIDN2=OFF \
+        -DCURL_BROTLI=OFF \
+        -DCURL_ZSTD=OFF \
+        -DCURL_ZLIB=OFF \
+        "$@"
 }
 
 build_fmt() {
@@ -526,8 +538,8 @@ _hm_is_device_lib() {
 }
 
 # _hm_needed_of <elf-file>
-#   Prints one DT_NEEDED soname per line. Errors if the file isn't a readable
-#   ELF object — a silent empty result here would ship a port with no libs/.
+#   Prints one DT_NEEDED soname per line. Fails on a non-ELF file, since an
+#   empty result would ship a port with no libs/.
 _hm_needed_of() {
     if ! readelf -h "$1" >/dev/null 2>&1; then
         echo "stage_libs: ERROR: not a readable ELF object: $1" >&2
@@ -537,8 +549,8 @@ _hm_needed_of() {
 }
 
 # _hm_stage_needed <elf-file>
-#   Recursive worker for stage_libs. Reads $_hm_libs_dir and the $_hm_seen map
-#   from its caller's scope (bash dynamic scoping) — do not call directly.
+#   Recursive worker for stage_libs. Reads $_hm_libs_dir and $_hm_seen from
+#   stage_libs' locals (bash dynamic scoping), so don't call it directly.
 _hm_stage_needed() {
     local needed lib src
     needed=$(_hm_needed_of "$1")
@@ -546,7 +558,7 @@ _hm_stage_needed() {
     while read -r lib; do
         [[ -z "$lib" ]] && continue
 
-        # Already provided by the target device — don't ship, don't recurse.
+        # Device-provided: don't ship, don't recurse.
         if _hm_is_device_lib "$lib"; then
             continue
         fi
@@ -569,7 +581,6 @@ _hm_stage_needed() {
         cp -L "$src" "$_hm_libs_dir/$lib"
         _hm_seen[$lib]=1
 
-        # Recurse into this library's own dependencies.
         _hm_stage_needed "$_hm_libs_dir/$lib"
     done <<< "$needed"
 }
@@ -621,13 +632,8 @@ stage_libs() {
 }
 
 # fetch_gamecontrollerdb
-#   Pull a fresh SDL_GameControllerDB into the build dir so the shipped mapping
-#   database tracks upstream instead of aging in the port payload.
-#
-#   Most HarbourMasters CMakeLists download this themselves, but some only do it
-#   on a subset of platforms (Lighthouse: Darwin only), which leaves the Linux
-#   build with nothing for retrieve-products to pick up. Calling this is safe
-#   either way — it just overwrites whatever cmake did or didn't produce.
+#   Most HarbourMasters CMakeLists download this, but some only on some
+#   platforms (Lighthouse: Darwin only). Overwrites whatever cmake left.
 fetch_gamecontrollerdb() {
     local url=${1:-https://raw.githubusercontent.com/mdqinc/SDL_GameControllerDB/master/gamecontrollerdb.txt}
     local dest="$PROJECT_BUILD_DIR/gamecontrollerdb.txt"
@@ -636,16 +642,14 @@ fetch_gamecontrollerdb() {
     mkdir -p "$PROJECT_BUILD_DIR"
 
     echo ">>> fetch_gamecontrollerdb: $url"
-    # Checking the file as well as the exit code: not every curl build reports a
-    # 404 as a failure, so an unwritten/empty output is the reliable tell.
+    # Not every curl build fails on a 404, so check for an empty file too.
     if ! curl -fsSL --retry 3 --retry-delay 2 -o "$tmp" "$url" || [[ ! -s "$tmp" ]]; then
         echo "fetch_gamecontrollerdb: ERROR: download failed" >&2
         rm -f "$tmp"
         return 1
     fi
 
-    # A truncated or error-page response would ship a broken mapping db, so
-    # sanity-check that we got something that actually looks like the database.
+    # Catches an error page served in place of the db.
     if ! grep -q "platform:Linux" "$tmp"; then
         echo "fetch_gamecontrollerdb: ERROR: downloaded file has no Linux mappings" >&2
         rm -f "$tmp"

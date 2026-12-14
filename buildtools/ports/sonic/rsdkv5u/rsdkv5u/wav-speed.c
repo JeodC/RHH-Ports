@@ -10,7 +10,7 @@
  * frames at the ORIGINAL sample rate. The output is the same format as the
  * input (channels, bit depth, sample rate preserved) with fewer/more frames.
  * Pitch is preserved because sample rate is unchanged; only duration shrinks
- * by the ratio, so playback reaches the end sooner — that's tempo-change.
+ * by the ratio.
  *
  * This is a naive resample (no anti-aliasing), which is fine for music that
  * will be re-encoded to Vorbis by oggenc afterward.

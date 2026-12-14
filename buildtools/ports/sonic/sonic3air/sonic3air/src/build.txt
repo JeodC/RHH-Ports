@@ -1,10 +1,6 @@
 set -e
 
-# GitHub occasionally returns HTTP 500s during git clone. Retry with backoff
-# so transient failures don't abort the whole build. Use this instead of
-# `git clone` directly for any remote clone. Derives the target dir from
-# the URL basename (same as `git clone` itself) to clean up partial clones
-# between attempts.
+# Retry git clone on transient HTTP 500s.
 git_clone_retry() {
     local url target attempt
     for arg in "$@"; do
@@ -31,10 +27,7 @@ git_clone_retry() {
     return 1
 }
 
-# Build SDL2 2.32 from source so sonic3air links against a modern SDL2 at
-# build time. We do NOT ship libSDL2-2.0.so.0 — every supported device
-# provides one, often with device-specific patches. Shipping ours via
-# LD_LIBRARY_PATH would override those patches.
+# Build SDL2 2.32 for link-time only. Device provides libSDL2 at runtime.
 git_clone_retry https://github.com/libsdl-org/SDL.git
 cd SDL
 git checkout release-2.32.0
@@ -49,19 +42,17 @@ cd ../..
 git_clone_retry --recursive https://github.com/Eukaryot/sonic3air.git
 cd sonic3air
 
-# Check out the latest release tag, or branch HEAD if FORCE_HEAD is set.
-# We capture the tag into SONIC3AIR_TAG because later we download upstream's
-# release tarball for this same tag to pull scripts.bin out of it.
+# Latest -stable tag. SONIC3AIR_TAG also picks the release tarball that
+# scripts.bin comes from.
 git fetch --tags
 SONIC3AIR_TAG=""
 if [[ "${FORCE_HEAD:-false}" == "true" ]]; then
-  echo "FORCE_HEAD=true — building from branch HEAD (nightly)"
+  echo "FORCE_HEAD=true, building from branch HEAD (nightly)"
   echo "WARN: scripts.bin download from release tarball won't be possible for"
   echo "      HEAD builds; nightly sonic3air ports are not supported."
   exit 1
 else
-  # sonic3air tags prereleases too (e.g. -preview, -test). Filter to the
-  # latest -stable tag so we don't accidentally ship an unstable build.
+  # sonic3air tags prereleases too (-preview, -test).
   SONIC3AIR_TAG=$(git tag --sort=-creatordate | grep -E '\-stable$' | head -n1)
   if [[ -z "$SONIC3AIR_TAG" ]]; then
     echo "ERROR: No -stable tag found"
@@ -71,7 +62,7 @@ else
   git checkout "$SONIC3AIR_TAG"
 fi
 
-# Submodule init can also hit transient HTTP 500s from GitHub — retry.
+# Submodule init hits transient HTTP 500s too.
 for attempt in 1 2 3 4 5; do
   if git submodule update --init --recursive; then break; fi
   echo "submodule update failed (attempt $attempt); retrying in $((attempt * 5))s..." >&2
@@ -81,36 +72,20 @@ done
 
 mkdir -p Oxygen/sonic3air/build/_cmake/build
 cd Oxygen/sonic3air/build/_cmake/build
-# USE_GLES=ON links GLESv2 instead of desktop OpenGL (libGLX.so.0 +
-# libOpenGL.so.0 from libglvnd). PortMaster devices provide libGLESv2.so.2
-# but not libglvnd, so desktop-GL builds fail at runtime. Also defines
-# RMX_LINUX_ENFORCE_GLES2 which fixes rmxmedia's GL calls for embedded.
+# USE_GLES=ON links GLESv2, not libglvnd's desktop GL, which devices don't
+# ship. It also defines RMX_LINUX_ENFORCE_GLES2 for rmxmedia's GL calls.
 cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_GLES=ON
 make -j$(nproc)
 cd ../../../../..
 
-# Package the raw asset tree into the compact .bin files upstream's Linux
-# release ships. `-pack` produces four bins (gamedata.bin, audiodata.bin,
-# audioremaster.bin, enginedata.bin) in cwd plus data/metadata.json. It
-# returns from main() before EngineMain is constructed (see main.cpp's
-# if (arguments.mPack) block), so there's no SDL window creation and no
-# video/audio init — safe to run on a headless CI runner.
-#
-# Per PackageBuilder.cpp, `-pack` REQUIRES ../oxygenengine/ to exist next
-# door, which our build tree has.
-#
-# `-pack` does NOT produce scripts.bin. Generating scripts.bin via the
-# engine's script compilation path would require full engine startup
-# (SDL window + GL context), which needs a display we don't have in CI.
-# Instead, we grab scripts.bin from upstream's tagged release tarball —
-# Lemon's serialization format (see Oxygen/lemonscript/source/lemon/program/
-# ModuleSerializer.cpp) uses fixed-width integer types with no pointer or
-# host-architecture dependence, so upstream's x86_64-built scripts.bin
-# loads cleanly in our aarch64 binary from the same tag.
+# -pack returns before EngineMain is built (main.cpp's mPack block), so it
+# runs headless. It needs ../oxygenengine/ next door (PackageBuilder.cpp).
+# It doesn't make scripts.bin, and compiling scripts needs a GL context.
+# Upstream's x86_64 scripts.bin for the same tag loads on aarch64, since
+# Lemon's ModuleSerializer.cpp writes fixed-width types only.
 cd Oxygen/sonic3air
 ./sonic3air_linux -pack
 
-# Fetch upstream's Linux tarball for the same tag and extract scripts.bin.
 mkdir -p upstream
 curl -sfL -o upstream/game.tar.gz \
     "https://github.com/Eukaryot/sonic3air/releases/download/$SONIC3AIR_TAG/sonic3air_game.tar.gz" \
@@ -137,15 +112,12 @@ mv data.new data
 echo "Packaged data/ contents:"; ls -l data/
 cd ../..
 
-# sonic3air ships no bundled libs — the binary's NEEDED list is covered by
-# device system libs (libSDL2, libGLESv2, libcurl). Verify and fail loudly
-# if a future upstream bump adds a new dep we'd have to start shipping.
+# sonic3air ships no libs. Warn if upstream adds a NEEDED entry the device
+# doesn't provide.
 mkdir -p Oxygen/sonic3air/build/_cmake/build/libs
 needed=$(readelf -d Oxygen/sonic3air/sonic3air_linux | awk -F'[][]' '/NEEDED/ {print $2}')
 echo "Binary NEEDED:"; echo "$needed"
-# Libs that are OK to not ship (device system provides them or they're stdlibs).
-# ld-linux-aarch64.so.1 is the dynamic loader itself — part of glibc, always
-# present on aarch64 systems, referenced via DT_NEEDED on some toolchains.
+# ld-linux-aarch64.so.1 is the dynamic loader; always present.
 system_libs="libSDL2-2.0.so.0 libGLESv2.so.2 libcurl.so.4 \
              libc.so.6 libm.so.6 libpthread.so.0 libdl.so.2 librt.so.1 \
              libstdc++.so.6 libgcc_s.so.1 \
@@ -153,7 +125,7 @@ system_libs="libSDL2-2.0.so.0 libGLESv2.so.2 libcurl.so.4 \
 while read -r lib; do
   [[ -z "$lib" ]] && continue
   if ! echo " $system_libs " | grep -q " $lib "; then
-    echo "::warning::Binary NEEDs $lib which is not in the system-libs allowlist — consider shipping it explicitly"
+    echo "::warning::Binary NEEDs $lib but it is not on the system allowlist; consider shipping it"
   fi
 done <<< "$needed"
 

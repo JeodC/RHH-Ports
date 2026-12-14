@@ -46,7 +46,7 @@ export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 if [ ! -f patchlog.txt ] || [ -f $GAMEDIR/assets/data.win ] || [ -f $GAMEDIR/assets/game.unx ]; then
     if [ -f "$controlfolder/utils/patcher.txt" ]; then
         export PATCHER_FILE="$GAMEDIR/tools/patchscript"
-        export PATCHER_GAME="$(basename "${0%.*}")" # This gets the current script filename without the extension
+        export PATCHER_GAME="$(basename "${0%.*}")"
         export PATCHER_TIME="5 to 10 minutes"
         export controlfolder
         export ESUDO

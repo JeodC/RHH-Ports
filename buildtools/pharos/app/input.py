@@ -50,16 +50,13 @@ class Input:
         self._frame_pressed: set[str] = set()
         self._next_repeat: Dict[str, float] = {}  # held keys
 
-        # Key repeat settings
         self._initial_delay = 0.35
         self._repeat_interval = 0.07
 
-        # Enable controller events
         self._load_controller_mappings()
         sdl2.SDL_GameControllerEventState(sdl2.SDL_ENABLE)
         sdl2.SDL_JoystickEventState(sdl2.SDL_ENABLE)
 
-        # Open controllers
         self.controllers: list[Any] = []
 
         num_controllers = sdl2.SDL_NumJoysticks()
@@ -85,7 +82,6 @@ class Input:
         return mapping.decode("utf-8", "replace") if mapping else ""
 
     def _load_controller_mappings(self) -> None:
-        """Load controller mappings from environment variable or fallback file."""
         config_path = sdl2.SDL_getenv(b"SDL_GAMECONTROLLERCONFIG")
         if config_path:
             config_str = config_path.decode("utf-8")
@@ -105,7 +101,6 @@ class Input:
             print("No controller mappings loaded - using SDL defaults")
 
     def _add_key_pressed(self, key_name: str) -> None:
-        """Add a key to the pressed set"""
         with self._input_lock:
             # A stick past the deadzone sends an event per movement
             if key_name in self._next_repeat:
@@ -114,14 +109,12 @@ class Input:
             self._next_repeat[key_name] = time.time() + self._initial_delay
 
     def _remove_key_held(self, key_name: str) -> None:
-        """Remove a key from the pressed set"""
         with self._input_lock:
             self._next_repeat.pop(key_name, None)
 
     def check_event(self, event=None) -> bool:
-        """Check for input events, update key states, and return whether one was processed."""
+        """Returns True if the event pressed a key"""
         if event:
-            # Controller button press
             if event.type == sdl2.SDL_CONTROLLERBUTTONDOWN:
                 button = event.cbutton.button
                 if button in self._key_mapping:
@@ -129,16 +122,13 @@ class Input:
                     self._add_key_pressed(key_name)
                     return True
 
-            # Controller button release
             elif event.type == sdl2.SDL_CONTROLLERBUTTONUP:
                 button = event.cbutton.button
 
-                # Clear the key if it was pressed
                 if button in self._key_mapping:
                     key_name = self._key_mapping[button]
                     self._remove_key_held(key_name)
 
-            # Controller axis motion
             elif event.type == sdl2.SDL_CONTROLLERAXISMOTION:
                 axis = event.caxis.axis
                 value = event.caxis.value
@@ -173,7 +163,6 @@ class Input:
             return is_pressed
 
     def handle_navigation(self, selected_position: int, items_per_page: int, total_items: int) -> int:
-        """Handle navigation based on pressed keys"""
         last = total_items - 1
         if self.key("DY+", repeat=True):  # DOWN
             return 0 if selected_position >= last else selected_position + 1
@@ -198,7 +187,6 @@ class Input:
             self._frame_pressed, self._keys_pressed = self._keys_pressed, set()
 
     def cleanup(self) -> None:
-        """Clean up SDL resources"""
         with self._input_lock:
             for controller in self.controllers:
                 sdl2.SDL_GameControllerClose(controller)

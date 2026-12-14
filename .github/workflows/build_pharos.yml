@@ -38,11 +38,8 @@ jobs:
             /buildtools/pharos/**
             /ports/released/apps/pharos/**
 
-      # Build inside a bullseye container so the binary links against glibc
-      # 2.31 — broad enough to run on ArkOS, MuOS, ROCKNIX, Knulli without
-      # the runtime mount. The runner itself (ubuntu-24.04-arm, glibc 2.39)
-      # would otherwise produce a binary that fails on older devices with a
-      # "GLIBC_2.XX not found" loader error.
+      # Bullseye links against glibc 2.31, which every supported CFW has. The
+      # runner's 2.39 would fail on older devices.
       - name: Build Pharos binary
         run: |
           docker run --rm \
@@ -51,9 +48,7 @@ jobs:
             python:3.11-slim-bullseye \
             bash build.sh
 
-      # Manual runs (workflow_dispatch) just publish the binary as a workflow
-      # artifact for download — no commit, no chained collect_ports.yml. Used
-      # for ad-hoc builds to test on-device without cutting a release.
+      # Manual runs only upload the binary, for on-device testing.
       - name: Upload artifact (manual run)
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v6
@@ -62,9 +57,8 @@ jobs:
           path: buildtools/pharos/dist/Pharos
           retention-days: 14
 
-      # Push-triggered runs (a __version__.py change landed) commit the new
-      # binary back so collect_ports.yml's workflow_run chain re-publishes
-      # the port zip.
+      # collect_ports.yml's workflow_run chain republishes the port zip from
+      # this commit.
       - name: Stage and commit binary (release run)
         if: github.event_name == 'push'
         run: |

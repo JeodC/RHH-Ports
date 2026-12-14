@@ -1,5 +1,5 @@
 ## Installation
-Copy your gamew files to `fadingafternoon/assets`.
+Copy your game files to `fadingafternoon/assets`.
 
 ## Default Gameplay Controls (Xbox Layout)
 | Button            | Action |

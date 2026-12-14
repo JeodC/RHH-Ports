@@ -28,7 +28,7 @@ MUSICDIR="$DATADIR/Music"
 SFXDIR="$DATADIR/SoundFX"
 TOOLSDIR="$GAMEDIR/tools"
 
-# Audio pack source files — user drops these in $GAMEDIR.
+# Origins audio files the user drops in $GAMEDIR
 MUSIC_ACB="$GAMEDIR/SCD_music.acb"
 MUSIC_AWB="$GAMEDIR/SCD_music.awb"
 SFX_ACB="$GAMEDIR/SCD_sfx.acb"
@@ -48,21 +48,20 @@ NORMALIZE="$TOOLSDIR/wav-normalize"
 # Origins SFX are mastered ~8dB quieter than mobile. Normalize to -3dBFS.
 SFX_TARGET_DBFS="-3"
 
-# === Pre-flight: fail loudly if inputs are incomplete ===
 # Accepted starting states:
 #   A) Origins bundle: SonicCDu.rsdk + SCD_music.acb/awb + SCD_sfx.acb + HITE_sfx.acb
 #   B) Mobile-only pass-through: Data.rsdk already mobile-signed (RSDKvB)
 #   C) Already-extracted pass-through: Data/Game/GameConfig.bin exists
 check_inputs() {
     if [ -f "$DATADIR/Game/GameConfig.bin" ]; then
-        echo "Existing extracted Data/ detected — no new drops to process."
+        echo "Existing extracted Data/ detected. No new drops to process."
         return 0
     fi
     if [ -f "$TARGET" ]; then
         sig=$(dd if="$TARGET" bs=1 count=6 2>/dev/null)
         case "$sig" in
             RSDKvB)
-                echo "Mobile Data.rsdk detected — engine will load it directly."
+                echo "Mobile Data.rsdk detected. The engine will load it directly."
                 return 0
                 ;;
             RSDKv3|RSDKv4|RSDKv5)
@@ -87,11 +86,11 @@ check_inputs() {
         printf "$missing"
         echo ""
         echo "This port needs the following from Sonic Origins:"
-        echo "  SonicCDu.rsdk    — image/x64/raw/retro/SonicCDu.rsdk"
-        echo "  SCD_music.acb    — image/x64/raw/sound/SCD_music.acb"
-        echo "  SCD_music.awb    — image/x64/raw/sound/SCD_music.awb"
-        echo "  SCD_sfx.acb      — image/x64/raw/sound/SCD_sfx.acb"
-        echo "  HITE_sfx.acb     — image/x64/raw/sound/HITE_sfx.acb"
+        echo "  SonicCDu.rsdk    - image/x64/raw/retro/SonicCDu.rsdk"
+        echo "  SCD_music.acb    - image/x64/raw/sound/SCD_music.acb"
+        echo "  SCD_music.awb    - image/x64/raw/sound/SCD_music.awb"
+        echo "  SCD_sfx.acb      - image/x64/raw/sound/SCD_sfx.acb"
+        echo "  HITE_sfx.acb     - image/x64/raw/sound/HITE_sfx.acb"
         echo ""
         emit_fail_msg "Missing required files from Sonic Origins. See patcherr.txt for the list, then drop them into this folder and relaunch."
         return 1
@@ -139,7 +138,7 @@ extract_rsdk() {
 # Origins SCD cue name -> path relative to Data/SoundFX/. Empty = skip.
 map_sfx_name() {
     case "$1" in
-        # Global/ — shared/menu/player
+        # Global/: shared/menu/player
         SFX_SCD_F00_Skidding)        echo Global/Skidding.wav ;;
         SFX_SCD_F01_Release)         echo Global/Release.wav ;;
         SFX_SCD_F02_Jump)            echo Global/Jump.wav ;;
@@ -161,16 +160,10 @@ map_sfx_name() {
         SFX_SCD_F32_Explosion)       echo Global/Explosion.wav ;;
         SFX_SCD_F56_SpecialWarp)     echo Global/SpecialWarp.wav ;;
         SFX_SCD_F72_TimeWarp)        echo Global/TimeWarp.wav ;;
-        # Compound: Achievement (Plus) + 1Up (base). Both should play the same
-        # audio; place_sfx for each target is handled via special-case below
-        # since shell case patterns can only yield one target.
         SFX_SCD_P00_Future)          echo Global/Future.wav ;;
         SFX_SCD_P01_Past)            echo Global/Past.wav ;;
-        # P03/P06/P07 cues are declared in vanilla Origins SCD_sfx.acb but
-        # have no audio data behind them — the Ultrafix mod's replacement
-        # SCD_sfx.acb (https://www.sonichacking.org/entries/contest2024/981)
-        # supplies the missing audio. Users who want complete Amy SFX
-        # should drop Ultrafix's SCD_sfx.acb instead of Origins' original.
+        # Vanilla Origins declares P03/P06/P07 with no audio behind them. The Ultrafix
+        # mod's SCD_sfx.acb (https://www.sonichacking.org/entries/contest2024/981) has the audio.
         SFX_SCD_P03_OuttaHere)       echo Global/OuttaHere.wav ;;
         SFX_SCD_P06_Giggle)          echo Stage/Giggle.wav ;;
         SFX_SCD_P07_AmyCaptured)     echo Stage/AmyCaptured.wav ;;
@@ -189,7 +182,7 @@ map_sfx_name() {
         SFX_Plus_KN2_Land)           echo Global/GlideDropLand.wav ;;
         SFX_Plus_KN3_Grab)           echo Global/Grab.wav ;;
 
-        # Stage/ — level-specific
+        # Stage/: level-specific
         RSDK-CD---Bomb)              echo Stage/Bomb.wav ;;
         RSDK-CD---Event)             echo Stage/Event.wav ;;
         RSDK-CD---Flipper)           echo Stage/Flipper.wav ;;
@@ -325,19 +318,16 @@ map_music_name() {
         *_Invincibility_E)        echo US/Invincibility.ogg ;;
         *_GameOver_E)             echo US/GameOver.ogg ;;
         *_TitleScreen_E*)         echo US/TitleScreen.ogg ;;
-        # US TimeAttack — Origins only ships the JP version with the
-        # RSDK_SCD_J prefix. Routed above. US engine will play JP track as
-        # fallback (no crash; mobile ships both but content is identical).
-        # Opening/Ending FMV tracks — handled by theoraplay in the video
-        # path, not as Data/Music files. Skip.
+        # Origins only ships the JP TimeAttack (RSDK_SCD_J prefix, routed above). The
+        # US engine falls back to it; mobile ships both with identical content.
+        # theoraplay plays the Opening/Ending FMV tracks from the video path.
         *_Opening*|*_Ending*)     echo "" ;;
         *) echo "" ;;
     esac
 }
 
 # place_sfx <tmp_wav> <relative_target>
-# Normalize + move to $SFXDIR/$target. SCD audio is all .wav (unlike S2
-# which has .ogg Globals), so the normalize-to-wav path is always used.
+# Normalize + move to $SFXDIR/$target. SCD audio is all .wav.
 place_sfx() {
     src="$1"; rel="$2"
     dst="$SFXDIR/$rel"
@@ -358,7 +348,7 @@ extract_music() {
     rm -f "$TMPDIR"/*.wav 2>/dev/null
 
     size=$(wc -c <"$MUSIC_AWB")
-    echo "Extracting SCD_music.awb ($((size / 1048576)) MB — larger Remastered/Hardware variants can take several minutes)..."
+    echo "Extracting SCD_music.awb ($((size / 1048576)) MB; larger Remastered/Hardware variants can take several minutes)..."
     if ! "$VGMSTREAM" -S -1 -o "$TMPDIR/?s_?n.wav" "$MUSIC_AWB" >/dev/null; then
         emit_fail_msg "ERROR: vgmstream-cli failed on music."
         rm -f "$GAMEDIR/SCD_music.hcakey"
@@ -381,7 +371,6 @@ extract_music() {
         mkdir -p "$MUSICDIR/$(dirname "$target")"
         if "$OGGENC" -Q -q 5 --discard-comments -o "$MUSICDIR/$target" "$wav" 2>/dev/null; then
             count=$((count + 1))
-            # Progress dot every 5 tracks so the patcher UI looks alive.
             [ $((count % 5)) -eq 0 ] && printf "."
         else
             echo "WARNING: failed to encode $base -> $target"
@@ -401,9 +390,7 @@ extract_sfx() {
     rm -f "$TMPDIR"/*.wav 2>/dev/null
 
     echo "Extracting SCD_sfx.acb..."
-    # -S -1 enumerates all subsongs. Vanilla Origins has 99, Ultrafix has 106
-    # (the extra 7 include the P03/P06/P07 Amy cues). Filenames come out as
-    # "<subsong>_<cue>.wav" — our *_CueName globs below still match.
+    # -S -1 enumerates all subsongs, including Ultrafix's P03/P06/P07 Amy cues.
     if ! "$VGMSTREAM" -S -1 -o "$TMPDIR/?s_?n.wav" "$SFX_ACB" >/dev/null; then
         emit_fail_msg "ERROR: vgmstream-cli failed on SFX."
         rm -f "$GAMEDIR/SCD_sfx.hcakey"
@@ -417,17 +404,16 @@ extract_sfx() {
     for wav in "$TMPDIR"/*.wav; do
         [ -f "$wav" ] || continue
         base=$(basename "$wav" .wav)
-        # Strip the "<subsong>_" prefix that vgmstream's -S -1 adds to each
-        # output file, so our case patterns match on bare cue names.
+        # Strip the "<subsong>_" prefix that -S -1 adds
         base="${base#[0-9]*_}"
 
-        # Vanilla Origins ships F73 and P04 as ONE compound cue, joined by
-        # "; " in the filename — same audio plays both Achievement and 1Up.
+        # Vanilla Origins ships F73 and P04 as one compound cue, joined by "; "
+        # in the filename. The same audio plays for Achievement and 1Up.
         # Ultrafix's SCD_sfx.acb splits them: F73 is the 3.8s Achievement
         # fanfare, P04 is the 0.4s 1Up ding (distinct audio).
         case "$base" in
             *"; "*SFX_SCD_P04_1Up|SFX_SCD_F73_Achievement*"; "*)
-                # Vanilla compound cue — copy to both targets.
+                # Vanilla compound cue, copied to both targets
                 cp "$wav" "${wav}.dup.wav"
                 if place_sfx "$wav" "Global/Achievement.wav"; then
                     count=$((count + 1))

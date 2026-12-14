@@ -40,18 +40,17 @@ fi
 # Make config dir for saves
 mkdir -p "$GAMEDIR/config"
 
-# stdlib lives inside the runtime. Drop any pre-runtime extracted copy
-# first so the bind mount lands cleanly, then bind into $GAMEDIR.
+# stdlib is in the runtime. Delete a copy extracted by older versions, then bind it.
 [ -e "$GAMEDIR/stdlib" ] && [ ! -L "$GAMEDIR/stdlib" ] && rm -rf "$GAMEDIR/stdlib"
 bind_directories "$GAMEDIR/stdlib" "$MKXPZ/stdlib"
 
-# Exports — LD_LIBRARY_PATH deferred until just before mkxp-z runs
+# Exports
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export XDG_DATA_HOME="$GAMEDIR/config"
 export LC_ALL=C
 export LANG=C
 
-# Sanity check — game data must be copied in by the user
+# Check for game data
 if [ ! -f "$GAMEDIR/Game.rgssad" ]; then
     pm_message "Game data missing. Copy your Steam install of Beach Episode into $GAMEDIR."
     sleep 5
@@ -72,8 +71,7 @@ if [ -d "$GAMEDIR/config/preload" ]; then
     cp -rf "$GAMEDIR/config/preload/." "$GAMEDIR/preload/"
 fi
 
-# Gptk — launched with stock LD path so its hotkey/kill logic isn't
-# broken by our runtime libs
+# Start gptokeyb before the runtime libs go on LD_LIBRARY_PATH. They break its hotkey/kill logic.
 $GPTOKEYB "mkxp-z.aarch64" -c "$GAMEDIR/to_the_moon_beachsode.gptk" &
 pm_platform_helper "$MKXPZ/mkxp-z.aarch64" >/dev/null
 

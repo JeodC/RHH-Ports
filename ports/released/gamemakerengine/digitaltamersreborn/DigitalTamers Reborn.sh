@@ -31,11 +31,11 @@ $ESUDO chmod +x -R $GAMEDIR/*
 # Exports
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 
-# Check if patchlog.txt to skip patching
+# Check if we need to patch the game
 if [ ! -f patchlog.txt ]; then
     if [ -f "$controlfolder/utils/patcher.txt" ]; then
         export PATCHER_FILE="$GAMEDIR/tools/patchscript"
-        export PATCHER_GAME="$(basename "${0%.*}")" # This gets the current script filename without the extension
+        export PATCHER_GAME="$(basename "${0%.*}")"
         export PATCHER_TIME="2 to 5 minutes"
         export controlfolder
         export ESUDO

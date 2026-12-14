@@ -2,7 +2,7 @@
 Copy game data to `ooo/assets`.
 
 ## Notes
-Needs instance culling due to 10560×8160 room, perform in `gml_GlobalScript_scCameraGameplay`
+Needs instance culling due to 10560x8160 room, perform in `gml_GlobalScript_scCameraGameplay`
 
 ## Runtimes
 

@@ -41,10 +41,9 @@ export GMLOADER_LIB_PATH="$GMLOADER/lib"
 # Exports
 export LD_LIBRARY_PATH="$GMLOADER/lib:$LD_LIBRARY_PATH"
 
-# Check if patchlog.txt to skip patching
+# Check if we need to patch the game
 if [ ! -f patchlog.txt ] || [ -f "$GAMEDIR/assets/data.win" ]; then
     if [ -f "$controlfolder/utils/patcher.txt" ]; then            
-        # Setup and execute the Portmaster Patcher utility with our patch file
         export PATCHER_FILE="$GAMEDIR/tools/patchscript"
         export PATCHER_GAME="$(basename "${0%.*}")"
         export PATCHER_TIME="a while"
@@ -61,12 +60,12 @@ if [ ! -f patchlog.txt ] || [ -f "$GAMEDIR/assets/data.win" ]; then
     fi
 fi
 
-# Run the game
+# Assign gptokeyb and load the game
 $GPTOKEYB "gmloadernext.aarch64" -c "./darkdeity.gptk" & 
 pm_platform_helper "$GMLOADER/gmloadernext.aarch64" >/dev/null
 "$GMLOADER/gmloadernext.aarch64" -c gmloader.json
 
-# Kill processes
+# Cleanup
 # Unmount gmloadernext runtime
 $ESUDO umount "$GMLOADER" 2>/dev/null || true
 

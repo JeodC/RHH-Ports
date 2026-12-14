@@ -34,22 +34,17 @@ get_res() {
     BASE_WIDTH=424
     BASE_HEIGHT=240
 
-    # Calculate integer scale factor for height
     SCALE=$(( DISPLAY_HEIGHT / BASE_HEIGHT ))
 
-    # Calculate scaled width
     SCALED_WIDTH=$(( BASE_WIDTH * SCALE ))
 
-    # If scaled width is too big for screen, reduce until it fits
     while [ $SCALED_WIDTH -gt $DISPLAY_WIDTH ]; do
         BASE_WIDTH=$(( BASE_WIDTH - 1 ))
         SCALED_WIDTH=$(( BASE_WIDTH * SCALE ))
     done
 
-    # Final internal width is base width after adjustment
     WIDTH=$BASE_WIDTH
 
-    # Update settings.ini
     if grep -q "^ScreenWidth=[0-9]\+" "$GAMEDIR/settings.ini"; then
         sed -i "s/^ScreenWidth=[0-9]\+/ScreenWidth=$WIDTH/" "$GAMEDIR/settings.ini"
     else
@@ -110,20 +105,16 @@ elif [ ! -f "$GAMEDIR/Data.rsdk" ] && [ ! -f "$GAMEDIR/Data/Game/GameConfig.bin"
 fi
 
 # Binary selection:
-#   sonicforever — spec58's custom RSDKv4 build for the Sonic Forever mod.
-#                  Reads either a mobile Data.rsdk or a loose Origins-
-#                  extracted Data/ tree. Selected when the Forever mod
-#                  flag is on.
-#   RSDKv4       — everything else (Forever flag off).
+#   sonicforever: spec58's RSDKv4 build for the Sonic Forever mod, used when its
+#                 flag is on. Reads a mobile Data.rsdk or the loose Origins Data/.
+#   RSDKv4:       everything else.
 #
 # GameType must match the chosen binary + data:
 #   Forever + mobile       -> GameType=0 (Standalone scripts), DataFile=Data.rsdk
-#   RSDKv4  + Origins data -> GameType=1 (activates USE_ORIGINS branches),
-#                             DataFile=Data.rsdk.disabled so the engine ignores
-#                             any leftover mobile rsdk and uses the loose Data/.
+#   RSDKv4  + Origins data -> GameType=1 (USE_ORIGINS branches), DataFile=Data.rsdk.disabled
 #   RSDKv4  + mobile only  -> GameType=0, DataFile=Data.rsdk
-# Users with BOTH data sources toggle behavior via the Forever mod flag,
-# so we re-assert these on every launch.
+# Disabling Data.rsdk keeps the engine on the loose Data/. Users with both data
+# sources switch with the Forever flag, so this runs every launch.
 GAME=RSDKv4
 GAMETYPE=0
 DATAFILE=Data.rsdk
@@ -133,21 +124,15 @@ if [ -f "$GAMEDIR/sonicforever" ] \
     GAME=sonicforever
     GAMETYPE=0
     DATAFILE=Data.rsdk
-    # Forever replaces the menu itself; don't also run Menu Recreation.
     MENU_RECREATION=false
 elif [ -f "$GAMEDIR/Data/Game/GameConfig.bin" ]; then
-    # Origins data extracted (loose Data/ present) -> Origins scripts.
-    # If Data.rsdk is also present (e.g. user dropped both), point the
-    # engine away from it so the loose Origins data is authoritative.
     GAMETYPE=1
     [ -f "$GAMEDIR/Data.rsdk" ] && DATAFILE=Data.rsdk.disabled
 fi
 
 # Mutex the mod sets. Menu Recreation and Sonic Forever both provide a menu
-# system — running them together confuses the engine's start-menu flow.
-# Forever strips `Menu Recreation=...` from modconfig.ini entirely when it
-# starts up, so we can't just sed-replace — we also have to re-insert the
-# line under [mods] if it's gone.
+# system, and running both confuses the engine's start menu. Forever deletes the
+# `Menu Recreation=` line on startup, so it may need re-inserting under [mods].
 MODCFG="$GAMEDIR/mods/modconfig.ini"
 if [ -f "$MODCFG" ]; then
     want="Menu Recreation=$MENU_RECREATION"
@@ -156,14 +141,11 @@ if [ -f "$MODCFG" ]; then
     elif grep -q "^\[mods\]" "$MODCFG"; then
         sed -i "/^\[mods\]/a $want" "$MODCFG"
     else
-        # No [mods] section at all — prepend one.
         printf '[mods]\n%s\n' "$want" >> "$MODCFG"
     fi
 fi
 
-# Sync settings.ini to match. The Forever binary strips the GameType line
-# entirely on startup, so we have to handle both "wrong value" (sed
-# replace) and "line missing" (re-insert under [Game]).
+# Sync settings.ini to match. The Forever binary deletes the GameType line on startup.
 INI="$GAMEDIR/settings.ini"
 if [ -f "$INI" ]; then
     if ! grep -q "^GameType=$GAMETYPE" "$INI"; then

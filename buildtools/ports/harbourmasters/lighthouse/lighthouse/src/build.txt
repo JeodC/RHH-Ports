@@ -9,12 +9,16 @@ build_libzip
 build_json
 build_tinyxml2
 build_spdlog
+build_openssl
+build_curl
 
 project_configure_and_build GeneratePortO2R \
     -DUSE_OPENGLES=1 \
     -DCPU_OPTION=-mcpu=cortex-a53 \
     -DCMAKE_BUILD_TYPE=${BUILD_TYPE:-Release} \
-    -DCMAKE_CXX_FLAGS=-ldl
+    -DCMAKE_CXX_FLAGS=-ldl \
+    -DOPENSSL_ROOT_DIR=/usr/local \
+    -DOPENSSL_USE_STATIC_LIBS=ON
 
 stage_libs Lighthouse
 fetch_gamecontrollerdb

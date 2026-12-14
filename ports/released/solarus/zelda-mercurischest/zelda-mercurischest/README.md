@@ -15,7 +15,7 @@ This game is currently in development with a demo available. Download the demo f
 
 This port requires the following runtimes in `PortMaster/libs`:
 
-- **Solarus** — [solarus-1.6.5.squashfs](https://github.com/JeodC/RHH-Ports/raw/main/runtimes/solarus-1.6.5.squashfs)
+- **Solarus** -- [solarus-1.6.5.squashfs](https://github.com/JeodC/RHH-Ports/raw/main/runtimes/solarus-1.6.5.squashfs)
 
 [Pharos](https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pharos.zip) will fetch these automatically when installing the port. Otherwise download them manually from the [runtimes folder](https://github.com/JeodC/RHH-Ports/tree/main/runtimes) and drop them in `PortMaster/libs`.
 

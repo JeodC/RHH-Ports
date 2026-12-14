@@ -9,7 +9,6 @@ You need bleak and dbus-fast to connect to droids. For convenience they are incl
 </div>
 
 ## Usage
-When a release is prepared, a proper launchscript (`.sh` file) will be added so the application can be launched directly by the device.
 
 ### Scanning
 In scanning mode, the script finds all bluetooth devices with the name `DROID` and checks their Manufacturer ID for the magic Disney byte. If it's a match, the script fetches info with bluetoothctl, if possible, to grab the droid's Faction and Personality. You can add a droid to your favorites list to remember it.
@@ -25,6 +24,6 @@ You can connect to droids either from the scan menu or from the connection menu,
 [x] Remotely drive your droid  
 [ ] Use an on-screen keyboard to type in names for favorite droids  
 
-## Credits
+## Thanks
 Massive thanks to Ruthsarian and their extensive documentation and research on SWGE Droids!
 Fonts originate from [Unfiction.GitHub.IO](https://unfiction.github.io/resources/fonts/GEFonts.html)

@@ -30,9 +30,7 @@ cd "$GAMEDIR/data"
 chmod +x "$GAMEDIR/tools/gptokeyb"
 chmod +x "$GAME"
 
-# Pre-flight checks for X11 and OpenGL. This is a Unity game — the westonwrap
-# crusty GL bridge aborts it during graphics init, so it runs on native X11/GL
-# only (hence the opengl requirement in port.json).
+# Pre-flight checks for X11 and OpenGL. Unity aborts in graphics init under westonwrap's crusty GL bridge.
 if [ -z "$DISPLAY" ]; then
     echo "Error: Display manager not found. Hollow Knight: Silksong requires OpenGL and X11 to run."
     exit 1
@@ -42,20 +40,16 @@ if ! command -v glxinfo >/dev/null 2>&1; then
     echo "Error: OpenGL not found. Hollow Knight requires OpenGL and X11 to run."
     exit 1
 else
-    # Extract the OpenGL version number (e.g., "4.6" or "3.3")
     version=$(glxinfo | grep -oP 'OpenGL version string: \K[0-9]+\.[0-9]+' | head -n 1)
 
-    # Split into major and minor version
     major=${version%%.*}
     minor=${version#*.}
 
-    # Check if it's at least 3.3
     if [ "$major" -lt 3 ] || { [ "$major" -eq 3 ] && [ "$minor" -lt 3 ]; }; then
         # Spoof the GL version so we can launch the game
         export MESA_GL_VERSION_OVERRIDE=3.3
         export MESA_GLSL_VERSION_OVERRIDE=330
         export MESA_NO_ASYNC_COMPILE=1
-        # Warn the user in log
         echo "[WARNING] Overriding GL version to run the game; this may have unintended side effects or performance issues!"
     fi
 fi
@@ -95,12 +89,12 @@ export BOX64_DYNAREC_FORWARD=1024      # Scan up to X bytes ahead to extend bloc
 export BOX64_RDTSC_1GHZ=1              # Emulate RDTSC at 1 GHz for predictable timing
 
 # OpenGL/Mesa error suppression (minor perf gain)
-export MESA_NO_ERROR=1                 # Don’t check Mesa GL errors
+export MESA_NO_ERROR=1                 # Don't check Mesa GL errors
 
 # Use custom gptokeyb to fix d-pad
 export GPTOKEYB="$GAMEDIR/tools/gptokeyb $ESUDOKILL"
 
-# Ignore input plumber — only expose the gptokeyb virtual pad to the game
+# Ignore input plumber. The game only sees the gptokeyb virtual pad.
 export SDL_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT=0x045e/0x028e
 
 # Run it
@@ -108,6 +102,6 @@ $GPTOKEYB "$GAME" xbox360 &
 pm_platform_helper $GAME > /dev/null
 $BOX64 "$GAMEDIR/data/$GAME" -force-opengl -screen-fullscreen 1 -screen-width $DISPLAY_WIDTH -screen-height $DISPLAY_HEIGHT
 
-# Clean up after ourselves
+# Cleanup
 $ESUDO umount "$BOX" 2>/dev/null
 pm_finish

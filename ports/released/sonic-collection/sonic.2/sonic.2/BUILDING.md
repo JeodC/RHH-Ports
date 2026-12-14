@@ -20,7 +20,7 @@ Build automation lives in `buildtools/ports/sonic/rsdkv4/` in the RHH-Ports repo
 This adds the Anniversary-mode roster: `SONIC AND TAILS`,
 `KNUCKLES AND TAILS`, `AMY`, `AMY AND TAILS`. Sonic 2 in particular
 gates Amy selection on `Game.hasPlusDLC` at the script level AND on
-the engine-side Plus implementation — both must be in place.
+the engine-side Plus implementation.
 
 1. Clone the upstream decomp:
    ```

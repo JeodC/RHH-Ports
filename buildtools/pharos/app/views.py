@@ -85,7 +85,6 @@ class RepoView(View):
         self.idx = 0
         self.selected = ""  # slug or MENU key
 
-        # Loading spinner (only used during repo fetch)
         self.spinner = cycle(["|", "/", "-", "\\"])
         self.spinner_speed = 0.12
         self.last_spinner = 0.0
@@ -177,7 +176,6 @@ class PortsView(View):
         self._items_cache: tuple = (None, [])
         self._selected_since: tuple = (None, 0.0)  # port name, time
 
-        # 2-second sticky message handling
         self.last_progress_msg = None  # (dl, tot, txt, stage)
         self.last_progress_time = 0.0
         self.progress_percent = 0.0
@@ -185,14 +183,12 @@ class PortsView(View):
         images.assign(repo)
 
     def _max_discount_for_port(self, port) -> int:
-        """Deepest active discount % across all of a port's stores, or 0."""
         shops = self.app.discounts_by_appid.get(port.appid)
         if not shops:
             return 0
         return max((shops.get(s.get("name", ""), 0) for s in port.store), default=0)
 
     def items(self) -> List[Port]:
-        """Apply the active view_mode's filter+sort to the repo's items."""
         mode = self.app.view_mode
         visible = self.app.visible(self.repo)
         key = (mode, visible, manifest.installed, self.app.discounts_by_appid)
@@ -208,7 +204,6 @@ class PortsView(View):
         elif mode == "new":
             items.sort(key=lambda p: p.first_seen or "", reverse=True)
         elif mode == "discount":
-            # Deepest discount first; alphabetical tiebreak keeps no-sale ports at bottom.
             items.sort(key=lambda p: (-self._max_discount_for_port(p), p.title.lower()))
         self._items_cache = (key, items)
         # Installing it from another repo drops it from the installed list
@@ -251,16 +246,11 @@ class PortsView(View):
                 self.ui.screen_width // 3,
                 28,
                 sel,
-                # Muted ports get a darker background and lose the "update
-                # available" highlight - consistent with the daemon, which
-                # filters muted ports out before notifying.
                 muted=is_muted,
                 highlight=highlight,
             )
         if selected_item:
             self._draw_selected_image(selected_item)
-        # Reserve space below the description for the store-icon row (only when
-        # the port has stores, else the description gets the full vertical area).
         has_stores = bool(selected_item and selected_item.store)
         store_reserve = STORE_ROW_HEIGHT if has_stores else 0
         if selected_item:
@@ -283,9 +273,6 @@ class PortsView(View):
 
         self._update_progress()
 
-        # ------------------------------------------------------------------
-        # Bottom Log
-        # ------------------------------------------------------------------
         if self.last_progress_msg:
             _, _, txt, stage = self.last_progress_msg
             bottom_log = txt
@@ -312,8 +299,6 @@ class PortsView(View):
 
         btns.append("BACK")
 
-        # X toggles per-port mute - only meaningful for ports in the local
-        # manifest; nothing to mute otherwise.
         if selected_item and manifest.entry_for(selected_item):
             btns.append("UNMUTE" if manifest.is_muted(selected_item) else "MUTE")
 
@@ -354,8 +339,7 @@ class PortsView(View):
     def handle_input(self) -> None:
         items = self.items()
 
-        # B (back) and Y (cycle view mode) must work even when the filtered
-        # list is empty, else the user gets stuck in an empty view.
+        # Before the empty check, or an empty filter traps the user
         if self._pressed("b"):
             self.app.pop()
             self.app.downloader.clear_queue()
@@ -375,7 +359,6 @@ class PortsView(View):
             self._download(items[self.idx])
 
         elif self._pressed("x"):
-            # Toggle mute; only acts on ports with a manifest entry.
             if manifest.entry_for(items[self.idx]):
                 manifest.toggle_muted(items[self.idx])
 
@@ -897,7 +880,7 @@ class ServiceView(View):
     def __init__(self, app) -> None:
         super().__init__(app)
         self.service = app.service
-        self.msg = ""  # last install/uninstall result, shown in log strip
+        self.msg = ""
 
     def draw(self) -> None:
         sw = self.ui.screen_width
@@ -913,7 +896,6 @@ class ServiceView(View):
                 y += self.ui.font_size + 10
             y += self.ui.font_size
 
-        # Status line, centered.
         status_label = self.service.status_text()
         sw_text = self.ui.get_text_width(status_label)
         self.ui.draw_text(
@@ -921,7 +903,6 @@ class ServiceView(View):
             status_label,
         )
 
-        # Footer log: most-recent action result, if any.
         if self.msg:
             self.ui.draw_log(text=self.msg)
         elif not supported:
@@ -943,8 +924,7 @@ class ServiceView(View):
             return
 
         if self._pressed("a"):
-            # install/uninstall blocks for a couple seconds (systemctl /
-            # batocera-settings / filesystem); show a transient "Working..." hint.
+            # install() and uninstall() take a couple of seconds
             self.ui.draw_log(text=UI_STRINGS["SERVICE_WORKING"])
             self.ui.render_to_screen()
             if self.service.installed:

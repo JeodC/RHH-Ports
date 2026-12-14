@@ -40,18 +40,17 @@ fi
 # Make config dir for saves
 mkdir -p "$GAMEDIR/config"
 
-# stdlib lives inside the runtime. Drop any pre-runtime extracted copy
-# first so the bind mount lands cleanly, then bind into $GAMEDIR.
+# stdlib is in the runtime. Delete a copy extracted by older versions, then bind it.
 [ -e "$GAMEDIR/stdlib" ] && [ ! -L "$GAMEDIR/stdlib" ] && rm -rf "$GAMEDIR/stdlib"
 bind_directories "$GAMEDIR/stdlib" "$MKXPZ/stdlib"
 
-# Exports — LD_LIBRARY_PATH deferred until just before mkxp-z runs
+# Exports
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export XDG_DATA_HOME="$GAMEDIR/config"
 export LC_ALL=C
 export LANG=C
 
-# Sanity check — game data must be copied in by the user
+# Check for game data
 if [ ! -f "$GAMEDIR/Game.ini" ]; then
     pm_message "Game data missing. Copy your Pokemon Reborn install (19.16/19.17) into $GAMEDIR."
     sleep 5
@@ -76,8 +75,7 @@ TE_FILE="$GAMEDIR/Scripts/PokemonTextEntry.rb"
 SETTINGS_FILE="$GAMEDIR/Scripts/Reborn/Settings.rb"
 [ -f "$SETTINGS_FILE" ] && sed -i 's/^\(\s*DEFAULTSCREENZOOM\s*=\s*\).*/\14.0/' "$SETTINGS_FILE"
 
-# Gptk — launched with stock LD path so its hotkey/kill logic isn't
-# broken by our runtime libs
+# Start gptokeyb before the runtime libs go on LD_LIBRARY_PATH. They break its hotkey/kill logic.
 $GPTOKEYB "mkxp-z.aarch64" -c "$GAMEDIR/reborn.gptk" &
 pm_platform_helper "$MKXPZ/mkxp-z.aarch64" >/dev/null
 
@@ -86,7 +84,7 @@ export LD_LIBRARY_PATH="$MKXPZ/libs:$LD_LIBRARY_PATH"
 export SRCDIR="$GAMEDIR"
 "$MKXPZ/mkxp-z.aarch64"
 
-# Cleanup — unmount bind first, then the runtime
+# Cleanup
 $ESUDO umount "$GAMEDIR/stdlib" 2>/dev/null || true
 $ESUDO umount "$MKXPZ" 2>/dev/null || true
 pm_finish

@@ -19,7 +19,7 @@ get_controls
 # Variables
 GAMEDIR="/$directory/ports/zeldadoi"
 
-# CD and set permissions
+# CD and set logging
 cd "$GAMEDIR"
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
@@ -84,7 +84,7 @@ if [ "${DEVICE_RAM:-0}" -lt 2 ]; then
     pm_message "Dungeons of Infinity is not designed to run well on devices less than 2GB. You will likely experience crashes."
 fi
 
-# Assign configs and load the game
+# Assign gptokeyb and load the game
 $GPTOKEYB "gmloadernext.aarch64" -c "zelda.gptk" &
 pm_platform_helper "$GMLOADER/gmloadernext.aarch64" > /dev/null
 "$GMLOADER/gmloadernext.aarch64" -c gmloader.json

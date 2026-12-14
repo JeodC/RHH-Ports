@@ -30,7 +30,7 @@ export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export XDG_DATA_HOME="$GAMEDIR/configs"
 export XDG_CONFIG_HOME="$GAMEDIR/configs"
 export TEXTINPUTINTERACTIVE="Y"        # enables interactive text input mode
-export TEXTINPUTNOAUTOCAPITALS="Y"     # disables automatic capitalisation of first letter of words in interactive text input mode
+export TEXTINPUTNOAUTOCAPITALS="Y"     # disables automatic capitalization of first letter of words in interactive text input mode
 export TEXTINPUTADDEXTRASYMBOLS="Y"    # enables additional symbols for interactive text input
 
 # Convert all files in iwads and mods folders to lowercase
@@ -72,7 +72,7 @@ fi
 SAVEDIR="$(basename "$FILE")"
 SAVEDIR="${SAVEDIR%.*}"
 
-# Modify resolution ad save dir in config files
+# Modify resolution and save dir in config files
 for config in "$GAMEDIR"/configs/gzdoom/*.ini "$GAMEDIR"/configs/gzdoom/*.cfg; do
     [ -f "$config" ] || continue
     sed -i "s/^vid_defheight=[0-9]\+/vid_defheight=$DISPLAY_HEIGHT/" "$config"
@@ -98,7 +98,6 @@ if [ "$FILE" = "Exit" ]; then
     exit
 fi
 
-# Function to convert a string to lowercase
 to_lower() {
     echo "$1" | tr '[:upper:]' '[:lower:]'
 }

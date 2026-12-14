@@ -31,15 +31,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # ────────────────────────────────────────────────────────────────────
-  # Discover which ports need building
-  #
-  # Emits a JSON array suitable for `strategy.matrix.include`. Each entry
-  # carries just the minimal handoff the matrix job needs (id, upstream_sha,
-  # label); everything else (port_dir, target_dirs, artifacts, prefix) is
-  # re-read from registry.json inside the matrix job to keep the matrix
-  # payload small.
-  # ────────────────────────────────────────────────────────────────────
+  # Matrix entries carry id, upstream_sha, label and base. The build job reads
+  # the rest from registry.json.
   discover:
     runs-on: ubuntu-24.04-arm
     outputs:
@@ -74,41 +67,28 @@ jobs:
           while read -r id; do
             [[ -z "$id" ]] && continue
             repo=$(jq -r --arg id "$id" '.ports[$id].upstream_repo' buildtools/registry.json)
-            # Two tracking modes:
-            #   branch (default): resolve HEAD of upstream_branch to a SHA.
-            #                     Right for ports without release tags (e.g.
-            #                     Sonic Mania decomp which has rolling main).
-            #   release:          resolve the latest published release tag to
-            #                     its commit SHA. Right for projects with a
-            #                     stable release cadence (e.g. sonic3air).
             track_mode=$(jq -r --arg id "$id" '.ports[$id].track // "branch"' buildtools/registry.json)
 
-            # Scheduled runs only consider release-tagged ports. Branch-tracked
-            # upstreams (rolling main, no release cadence — e.g. rsdkv3 nightlies)
-            # would rebuild on every cron tick; manual workflow_dispatch is the
-            # right trigger for those.
+            # Branch-tracked upstreams would rebuild on every cron tick.
             if [[ "$GITHUB_EVENT_NAME" == "schedule" && "$track_mode" != "release" ]]; then
               echo "[$id] skipping in scheduled run (track=$track_mode; cron is release-only)"
               continue
             fi
 
-            # A port can fan out to multiple target dirs (e.g. one build
-            # produces both sonic.1 and sonic.2 payloads). Use the first as
-            # the SHA marker source of truth; all targets stay in sync.
+            # The first target's .upstream-sha speaks for all of them.
             first_target=$(jq -r --arg id "$id" '.ports[$id].target_dirs[0]' buildtools/registry.json)
 
             case "$track_mode" in
               release)
                 tag=$(curl -sf "https://api.github.com/repos/$repo/releases/latest" | jq -r .tag_name) || tag=""
                 if [[ -z "$tag" || "$tag" == "null" ]]; then
-                  echo "[$id] failed to resolve latest release on $repo — skipping"
+                  echo "[$id] failed to resolve latest release on $repo, skipping"
                   continue
                 fi
-                # Resolve the tag to the commit SHA it points at. Annotated
-                # tags require one extra hop via the tag object.
+                # Annotated tags take one extra hop through the tag object.
                 ref=$(curl -sf "https://api.github.com/repos/$repo/git/ref/tags/$tag") || ref=""
                 if [[ -z "$ref" ]]; then
-                  echo "[$id] failed to resolve tag ref on $repo — skipping"
+                  echo "[$id] failed to resolve tag ref on $repo, skipping"
                   continue
                 fi
                 ref_type=$(echo "$ref" | jq -r .object.type)
@@ -119,8 +99,6 @@ jobs:
                   upstream_sha=$(echo "$ref" | jq -r .object.sha)
                 fi
                 source="$repo@$tag"
-                # Human label for the commit message — tag name conveys
-                # release version more clearly than a 7-char SHA.
                 label="$tag"
                 ;;
               branch|*)
@@ -132,7 +110,7 @@ jobs:
             esac
 
             if [[ -z "$upstream_sha" || "$upstream_sha" == "null" ]]; then
-              echo "[$id] failed to resolve upstream SHA on $source — skipping"
+              echo "[$id] failed to resolve upstream SHA on $source, skipping"
               continue
             fi
 
@@ -149,13 +127,11 @@ jobs:
               matrix_entries+=("$(jq -cn --arg id "$id" --arg sha "$upstream_sha" --arg label "$label" --arg base "$base" \
                 '{id:$id, upstream_sha:$sha, label:$label, base:$base}')")
             else
-              echo "[$id] up to date at $upstream_sha — skipping"
+              echo "[$id] up to date at $upstream_sha, skipping"
             fi
           done <<< "$ids"
 
-          # Build the JSON array. Empty list emits `[]` so the matrix job's
-          # `if:` guard skips it cleanly (an empty matrix is a GH Actions
-          # config error).
+          # An empty matrix is a config error, so emit [] for the jobs' if: guards.
           if (( ${#matrix_entries[@]} == 0 )); then
             matrix="[]"
           else
@@ -164,15 +140,8 @@ jobs:
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "Matrix: $matrix"
 
-  # ────────────────────────────────────────────────────────────────────
-  # Build the shared rhh-base image once, push to GHCR
-  #
-  # Matrix jobs pull it instead of rebuilding it locally — a from-scratch
-  # rhh-base build takes ~5 minutes and would be paid N times under matrix.
-  # Tag = sha1 of Dockerfile.base so we only actually build + push when the
-  # base recipe changes; otherwise we just confirm the existing tag is
-  # reachable.
-  # ────────────────────────────────────────────────────────────────────
+  # rhh-base is built once and pushed to GHCR, tagged with Dockerfile.base's
+  # sha1. Only a change to Dockerfile.base rebuilds it.
   base-image:
     runs-on: ubuntu-24.04-arm
     needs: discover
@@ -187,8 +156,7 @@ jobs:
         run: |
           set -euo pipefail
           digest=$(sha1sum buildtools/Dockerfile.base | cut -c1-12)
-          # Lowercase the owner (GHCR rejects uppercase in image names; the
-          # repo owner might be capitalised, e.g. JeodC).
+          # GHCR rejects uppercase in image names.
           owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           image="ghcr.io/$owner/rhh-base:$digest"
           echo "image=$image" >> "$GITHUB_OUTPUT"
@@ -212,17 +180,9 @@ jobs:
           docker build --platform linux/aarch64 -t "$image" -f buildtools/Dockerfile.base buildtools/
           docker push "$image"
 
-  # ────────────────────────────────────────────────────────────────────
-  # Build each port in parallel
-  #
-  # - fail-fast: false so one port's build failure doesn't cancel the others.
-  # - continue-on-error catches port-level build failures so the job still
-  #   exits 0; per-port success/failure is recorded in a status artifact for
-  #   the issues job to consume. This is what lets the overall workflow
-  #   conclusion stay 'success' on partial-success runs, so the workflow_run
-  #   chain into Release Ports fires reliably.
-  # - max-parallel caps concurrent runner-minute burn
-  # ────────────────────────────────────────────────────────────────────
+  # A failed port doesn't fail a batch run (continue-on-error below), or the
+  # workflow_run chain into Release Ports wouldn't fire. failure-issues reads
+  # each port's status artifact instead.
   build:
     runs-on: ubuntu-24.04-arm
     needs: [discover, base-image]
@@ -259,9 +219,7 @@ jobs:
           id='${{ matrix.port.id }}'
           port_dir=$(jq -r --arg id "$id" '.ports[$id].port_dir' buildtools/registry.json)
 
-          # Capture build output to a file as well as the runner log so the
-          # issues job can attach a focused tail without needing to download
-          # and grep the full job log via API.
+          # failure-issues attaches this log's tail.
           mkdir -p _ci/status
           if FORCE_HEAD="$FORCE" bash buildtools/build_port.sh "$port_dir" 2>&1 | tee "_ci/status/build.log"; then
             : # pipefail above propagates build_port.sh's exit code
@@ -270,10 +228,7 @@ jobs:
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           if (( rc != 0 )); then
             echo "::error::[$id] build_port.sh failed (rc=$rc)"
-            # Exit non-zero so the step records a failure. For batch runs the
-            # continue-on-error expression above masks it (job stays green,
-            # other ports proceed); for a single-port dispatch it surfaces as
-            # a failed run.
+            # Batch runs mask this with continue-on-error; a single-port dispatch fails.
             exit "$rc"
           fi
 
@@ -290,15 +245,9 @@ jobs:
           upstream_sha='${{ matrix.port.upstream_sha }}'
           label='${{ matrix.port.label }}'
 
-          # Verify every required artifact was produced. If any is missing,
-          # the build silently failed (e.g. docker exec exit code swallowed
-          # by build_port.sh, or a step in build.txt didn't fail-fast).
-          # Bailing here prevents committing a stale .upstream-sha that would
-          # make the next run think we're up-to-date when no binaries changed.
-          #
-          # Artifact entries containing '*' are treated as globs (useful for
-          # multi-volume archives like data.7z.* where the part count can
-          # vary between upstream versions).
+          # A missing artifact means the build failed quietly. Committing the new
+          # .upstream-sha anyway would mark the port up to date.
+          # Entries containing '*' are globs, for split archives (data.7z.*).
           missing=()
           shopt -s nullglob
           while read -r a; do
@@ -312,28 +261,23 @@ jobs:
           done <<< "$artifacts"
           shopt -u nullglob
           if (( ${#missing[@]} > 0 )); then
-            echo "::error::[$id] build produced no output — missing artifacts: ${missing[*]}"
+            echo "::error::[$id] build produced no output, missing artifacts: ${missing[*]}"
             echo "validated=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
-          # Sync to target_dirs (handles globs, dir-vs-file, prefix paths).
           shopt -s nullglob
           for target_dir in "${target_dirs[@]}"; do
             mkdir -p "$target_dir"
             while read -r a; do
               [[ -z "$a" ]] && continue
               if [[ "$a" == *\** ]]; then
-                # Glob artifact: purge any existing matches in target_dir
-                # first so shrinking part counts (e.g. 3 parts → 2 parts)
-                # don't leave orphaned files behind.
+                # Purge old matches, or going from 3 parts to 2 leaves a stale part.
                 for stale in $target_dir/$a; do rm -rf "$stale"; done
                 for f in $port_dir/$a; do
                   cp -r "$f" "$target_dir/$(basename "$f")"
                 done
               else
-                # Path artifacts may include a subdirectory prefix (e.g.
-                # `doc/license.txt`), so ensure the parent dir exists.
                 mkdir -p "$target_dir/$(dirname "$a")"
                 if [[ -d "$port_dir/$a" ]]; then
                   rm -rf "$target_dir/$a"
@@ -347,9 +291,7 @@ jobs:
           done
           shopt -u nullglob
 
-          # Package the synced trees + commit metadata for the commit job.
-          # tar preserves relative paths so the commit job can extract over
-          # its own workspace at the same locations.
+          # Hand the synced trees and commit metadata to the commit job.
           mkdir -p _ci/payload
           tar czf "_ci/payload/payload.tar.gz" "${target_dirs[@]}"
           jq -cn \
@@ -423,8 +365,7 @@ jobs:
             --arg label '${{ matrix.port.label }}' \
             '{id:$id, status:$status, label:$label}' \
             > _ci/status/status.json
-          # Trim the build log to last 200 lines so the artifact stays small;
-          # the issues job picks the final 40 from this.
+          # Keep 200 lines; failure-issues shows the last 40.
           [[ -f _ci/status/build.log ]] || touch _ci/status/build.log
           tail -200 _ci/status/build.log > _ci/status/build.log.tail
           mv _ci/status/build.log.tail _ci/status/build.log
@@ -438,15 +379,8 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # ────────────────────────────────────────────────────────────────────
-  # Commit and push all built payloads atomically
-  #
-  # Each successful matrix job uploaded its target_dir trees + commit metadata
-  # as a `payload-<id>` artifact. We download all of them, make one commit
-  # per port (so per-port `last_commit` resolution in collect_ports.yml keeps
-  # working), then do a single `git push` so main observes all-or-nothing
-  # for this run.
-  # ────────────────────────────────────────────────────────────────────
+  # One commit per port, since collect_ports.yml reads each port's last commit.
+  # One push for the whole run.
   commit:
     runs-on: ubuntu-24.04-arm
     needs: [discover, build]
@@ -473,7 +407,7 @@ jobs:
           set -euo pipefail
           mapfile -t metas < <(find _ci/payloads -type f -name meta.json | sort)
           if (( ${#metas[@]} == 0 )); then
-            echo "No payloads produced — nothing to commit."
+            echo "No payloads produced; nothing to commit."
             exit 0
           fi
 
@@ -485,7 +419,7 @@ jobs:
             payload="$(dirname "$meta")"
             tarball="$payload/payload.tar.gz"
             [[ -f "$meta" && -f "$tarball" ]] || {
-              echo "::warning::malformed payload at $payload — skipping"
+              echo "::warning::malformed payload at $payload, skipping"
               continue
             }
             id=$(jq -r .id "$meta")
@@ -493,15 +427,13 @@ jobs:
             label=$(jq -r .label "$meta")
             mapfile -t target_dirs < <(jq -r '.target_dirs[]' "$meta")
 
-            # Extract the payload tree over the workspace at its original
-            # relative paths.
             tar xzf "$tarball"
 
             for target_dir in "${target_dirs[@]}"; do
               git add "$target_dir"
             done
             if git diff --staged --quiet; then
-              echo "[$id] no payload changes after extract — skipping commit"
+              echo "[$id] no payload changes after extract, skipping commit"
               continue
             fi
             git commit -m "[$prefix] Update to $label"
@@ -513,9 +445,7 @@ jobs:
             exit 0
           fi
 
-          # One push for all N commits. Rebase loop in case collect_ports
-          # (or anything else) landed a commit between the matrix jobs'
-          # checkout and now.
+          # Rebase in case collect_ports landed a commit since checkout.
           for attempt in 1 2 3 4 5; do
             git fetch origin "$GITHUB_REF_NAME"
             if ! git rebase "origin/$GITHUB_REF_NAME"; then
@@ -533,15 +463,7 @@ jobs:
           echo "::error::push failed after 5 attempts"
           exit 1
 
-  # ────────────────────────────────────────────────────────────────────
-  # Open or update per-port failure issues
-  #
-  # Runs only on scheduled failures (manual runs are interactive and the
-  # operator already sees what failed). Reads each matrix job's status
-  # artifact instead of slicing the parent job log — each artifact already
-  # carries the last 200 lines of its own build, so no log-format parsing
-  # gymnastics needed.
-  # ────────────────────────────────────────────────────────────────────
+  # Scheduled runs only. A manual run's operator already sees what failed.
   failure-issues:
     runs-on: ubuntu-latest
     needs: [discover, base-image, build, commit]
@@ -599,9 +521,7 @@ jobs:
               }
             }
 
-            // Infrastructure failures: discover or base-image broke before
-            // matrix could run, or the commit job failed after matrix.
-            // File a single generic issue so the breakage gets noticed.
+            // discover or base-image broke before the matrix, or commit failed after it.
             const infraFailures = [];
             if (process.env.DISCOVER_RESULT !== 'success') {
               infraFailures.push(`discover (${process.env.DISCOVER_RESULT})`);
@@ -619,23 +539,15 @@ jobs:
                 `- Workflow run: ${runUrl}`,
               ].join('\n');
               await openOrComment('[auto] Build Ports scheduled run failure', body);
-              // Fall through — port-level failures (if any) still get their
-              // own issues below.
             }
 
-            // Empty matrix is the "nothing to build" steady state — don't
-            // file anything.
             if (process.env.MATRIX === '[]') {
               core.info('Matrix was empty; no port-level failures possible.');
               return;
             }
 
-            // Port-level failures from status artifacts. Walk recursively
-            // for status.json files: when download-artifact@v7 matches
-            // exactly one artifact via `pattern`, it extracts contents
-            // directly into the root path with no per-artifact subdir
-            // (artifacts.length === 1 special case). Recursive find handles
-            // both that flat case and the normal nested case.
+            // download-artifact@v7 extracts a lone matched artifact flat into
+            // the root, with no per-artifact subdir, so search recursively.
             const root = '_ci/statuses';
             function findStatusFiles(dir) {
               let entries;
@@ -682,13 +594,7 @@ jobs:
               await openOrComment(`[auto] ${f.id} build failure`, body);
             }
 
-  # ────────────────────────────────────────────────────────────────────
-  # Bundle per-port force-build artifacts into one zip
-  #
-  # On force-build, each matrix job uploaded its raw outputs as
-  # force-payload-<id>. Rebundle them all into a single force-build-outputs
-  # artifact so the operator only has to download one zip.
-  # ────────────────────────────────────────────────────────────────────
+  # Bundles each port's force-payload-<id> into one force-build-outputs zip.
   force-build-collect:
     runs-on: ubuntu-latest
     needs: [discover, build]

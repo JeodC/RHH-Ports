@@ -34,7 +34,7 @@ set_ini() {
     sed -i "s|^\([[:space:]]*$1[[:space:]]*=\).*|\1 $2|" "$GAMEDIR/zelda3.ini"
 }
 
-# rk3326-class SoCs and 1GB-RAM devices are the "weak" tier: favour
+# rk3326-class SoCs and 1GB-RAM devices are the "weak" tier: favor
 # compatibility and performance over the visual extras.
 is_weak_device() {
     case "$DEVICE_CPU" in
@@ -44,13 +44,11 @@ is_weak_device() {
     return 1
 }
 
-# Tune zelda3.ini's display/performance settings to this device.
 apply_device_config() {
     [ -f "$GAMEDIR/zelda3.ini" ] || return 0
 
     local mode7 samples renderer
 
-    # Weak devices
     if is_weak_device; then
         mode7="0";  samples="2048";  renderer="SDL"
     else

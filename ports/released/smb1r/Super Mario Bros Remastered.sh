@@ -51,7 +51,7 @@ gl_test() {
             fi
         fi
     else
-        echo "glxinfo not found — assuming limited OpenGL (using 3.3 fallback)."
+        echo "glxinfo not found; assuming limited OpenGL (using 3.3 fallback)."
         export MESA_GL_VERSION_OVERRIDE=3.3
         export MESA_GLSL_VERSION_OVERRIDE=330
     fi
@@ -256,7 +256,7 @@ $ESUDO env CRUSTY_BLOCK_INPUT=1 $weston_dir/westonwrap.sh headless noop kiosk cr
 	--resolution ${DISPLAY_WIDTH}x${DISPLAY_HEIGHT} -f \
 	--main-pack SMB1R.pck
 
-# Clean up
+# Cleanup
 $ESUDO $weston_dir/westonwrap.sh cleanup
 if [ "$PM_CAN_MOUNT" != "N" ]; then
 	$ESUDO umount "$weston_dir"

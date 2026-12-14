@@ -37,7 +37,7 @@ if [ -f "$GAMEDIR/config.json" ]; then
   sed -i "s|\"EnforceDebugMode\":[[:space:]]*\"[0-9]*\"|\"EnforceDebugMode\": \"1\"|" "$GAMEDIR/config.json"
 fi
 
-# # Extract audioremaster.bin
+# Extract audioremaster.bin
 if [ -f "$GAMEDIR/audioremaster.7z.001" ]; then
   SEVENZIP="$controlfolder/7zzs.${DEVICE_ARCH}"
   if [ ! -x "$SEVENZIP" ]; then

@@ -6,8 +6,7 @@ source "$SCRIPT_DIR/../../../lib_retrieve.sh"
 
 retrieve_init "$1" "$2"
 
-# 2s2h's build can produce multiple ELF binaries under build/mm/ (mods,
-# tooling, etc.). Ship all of them.
+# build/mm/ can hold more than one ELF (mods, tooling).
 for elf_file in "$PROJECT_BUILD/mm/"*.elf; do
     [[ -f "$elf_file" ]] && cp "$elf_file" "$DESTDIR/"
 done

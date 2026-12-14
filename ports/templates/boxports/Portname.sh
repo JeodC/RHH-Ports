@@ -71,13 +71,13 @@ export XDG_CONFIG_HOME="$GAMEDIR/saves" && mkdir -p "$GAMEDIR/saves"
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export SDL_VIDEODRIVER="x11"
 
-# Box64 dynarec tuning — see https://github.com/ptitSeb/box64/blob/main/docs/USAGE.md
+# Box64 dynarec tuning -- see https://github.com/ptitSeb/box64/blob/main/docs/USAGE.md
 export BOX64_NOBANNER=1                # Hide Box64 startup banner (cleaner logs)
 export BOX64_DYNAREC=1                 # Enable the JIT dynarec for x86 -> ARM
 export BOX64_DYNAREC_SAFEFLAGS=0       # Skip extra flag-preservation checks for speed
-export BOX64_DYNAREC_FASTROUND=1       # Fast (non-IEEE) FP rounding — set to 0 if game misbehaves
+export BOX64_DYNAREC_FASTROUND=1       # Fast (non-IEEE) FP rounding; set to 0 if game misbehaves
 export BOX64_DYNAREC_BIGBLOCK=1        # Merge more instructions per block
-export BOX64_DYNAREC_CALLRET=1         # CALL/RET optimization — set to 2 for more compatibility
+export BOX64_DYNAREC_CALLRET=1         # CALL/RET optimization; set to 2 for more compatibility
 export BOX64_DYNAREC_DIRTY=1
 export BOX64_DYNAREC_FORWARD=128       # Scan N bytes ahead to extend blocks; weaker CPUs may want lower
 export BOX64_RDTSC_1GHZ=1              # Emulate RDTSC at 1 GHz for predictable timing

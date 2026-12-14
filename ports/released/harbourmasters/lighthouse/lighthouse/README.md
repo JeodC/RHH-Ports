@@ -10,7 +10,7 @@ You need to provide your own rom. The supported roms are:
 
 You can verify you have dumped a supported copy of the game by using the SHA-1 File Checksum Online at https://www.romhacking.net/hash/.
 
-Legally obtain your rom and place it in `ports/lighthouse/baseroms`, then start the port. It must be in **big-endian `.z64` format** — `.n64` and `.v64` are not detected. Use https://hack64.net/tools/swapper.php to convert if needed. Lighthouse will offer to process any roms it finds. If none are found you will instead be prompted to pick your rom with the built-in file browser. Either way, Torch generates a `bk.o2r` in place. This takes a few minutes, on the first boot only.
+Legally obtain your rom and place it in `ports/lighthouse/baseroms`, then start the port. It must be in **big-endian `.z64` format**. `.n64` and `.v64` are not detected. Use https://hack64.net/tools/swapper.php to convert if needed. Lighthouse will offer to process any roms it finds. If none are found you will instead be prompted to pick your rom with the built-in file browser. Either way, Torch generates a `bk.o2r` in place. This takes a few minutes, on the first boot only.
 
 Logs are recorded automatically as `ports/lighthouse/log.txt`. Please provide a log if you report an issue. HarbourMasters is not affiliated with PortMaster or RHH-Ports and this distribution is not officially supported by them. *Please report an issue to the RHH-Ports repository before going to HarbourMasters!*
 
@@ -28,7 +28,7 @@ Lighthouse has built-in controller navigation for the imgui menu. Press `SELECT`
 
 There is also a `lighthouse.gptk` file you can use to change which button emulates F1, the keyboard shortcut for the menu (default is L3). Some devices have a special button called `guide` that makes for a good F1 mapping.
 
-## Credits
+## Thanks
 - Banjo-Kazooie made by Rare
 - Source port by HarbourMasters
 - Linux SBC build by Jeod

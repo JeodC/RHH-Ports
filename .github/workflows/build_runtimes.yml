@@ -57,12 +57,12 @@ jobs:
               release)
                 tag=$(curl -sf "https://api.github.com/repos/$repo/releases/latest" | jq -r .tag_name) || tag=""
                 if [[ -z "$tag" || "$tag" == "null" ]]; then
-                  echo "[$id] failed to resolve latest release on $repo — skipping"
+                  echo "[$id] failed to resolve latest release on $repo, skipping"
                   continue
                 fi
                 ref=$(curl -sf "https://api.github.com/repos/$repo/git/ref/tags/$tag") || ref=""
                 if [[ -z "$ref" ]]; then
-                  echo "[$id] failed to resolve tag ref on $repo — skipping"
+                  echo "[$id] failed to resolve tag ref on $repo, skipping"
                   continue
                 fi
                 ref_type=$(echo "$ref" | jq -r .object.type)
@@ -82,13 +82,11 @@ jobs:
             esac
 
             if [[ -z "$upstream_sha" || "$upstream_sha" == "null" ]]; then
-              echo "[$id] failed to resolve upstream SHA on $source — skipping"
+              echo "[$id] failed to resolve upstream SHA on $source, skipping"
               continue
             fi
 
-            # Per-recipe marker lives next to the build recipe rather than
-            # in target_dir/, because target_dir (runtimes/) is shared across
-            # every runtime and a single .upstream-sha there would collide.
+            # The marker sits with the recipe, since every runtime shares runtimes/.
             marker="$build_dir/.upstream-sha"
             if [[ -f "$marker" ]]; then
               origin_sha=$(cat "$marker")
@@ -100,7 +98,7 @@ jobs:
               echo "[$id] needs build (source=$source origin=${origin_sha:-none} upstream=$upstream_sha)"
               to_build+=("$id:$upstream_sha")
             else
-              echo "[$id] up to date at $upstream_sha — skipping"
+              echo "[$id] up to date at $upstream_sha, skipping"
             fi
           done <<< "$ids"
 
@@ -136,10 +134,7 @@ jobs:
             artifact=$(jq -r --arg id "$id" '.runtimes[$id].artifact' buildtools/registry.json)
 
             echo "::group::[$id] build"
-            # build_port.sh is the generic build driver — it takes a dir with
-            # src/ inside and doesn't know or care whether it's building a
-            # port or a runtime. FORCE_HEAD tells tag-tracking build.txt
-            # recipes to build from branch HEAD instead.
+            # FORCE_HEAD makes tag-tracking recipes build branch HEAD.
             if ! FORCE_HEAD="$FORCE" bash buildtools/build_port.sh "$build_dir"; then
               echo "::error::[$id] build_port.sh failed"
               failures+=("$id")
@@ -159,7 +154,7 @@ jobs:
             fi
 
             if [[ ! -e "$build_dir/$artifact" ]]; then
-              echo "::error::[$id] build produced no output — missing $artifact"
+              echo "::error::[$id] build produced no output, missing $artifact"
               failures+=("$id")
               continue
             fi
@@ -173,7 +168,7 @@ jobs:
             echo "::group::[$id] commit and push"
             git add "$target_dir/$artifact" "$build_dir/.upstream-sha"
             if git diff --staged --quiet; then
-              echo "[$id] no changes after sync — skipping commit"
+              echo "[$id] no changes after sync, skipping commit"
               echo "::endgroup::"
               continue
             fi

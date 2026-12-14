@@ -22,9 +22,7 @@ emit_fail_msg() {
 
 echo "GAMEDIR is set to: $GAMEDIR"
 
-# Check if we need to unzip the assets archive
 unzip_assets() {
-    # Define 7zzs binary
     SEVENZIP="$controlfolder/7zzs.${DEVICE_ARCH}"
     if [ ! -x "$SEVENZIP" ]; then
         emit_fail_msg "7zzs binary not found at $SEVENZIP"
@@ -42,7 +40,6 @@ unzip_assets() {
     fi
 }
 
-# Function handle the ROM file.
 process_rom() {
     cd "$GAMEDIR/tools"
     local input_file="$1"
@@ -51,7 +48,6 @@ process_rom() {
         exit 1
     fi
 
-    # Run the extraction
     echo "Extracting data from $input_file..."
     ./torch o2r "../baseroms/$input_file" >/dev/null 2>&1
     local rc=$?
@@ -68,7 +64,6 @@ process_rom() {
     cd "$GAMEDIR"
 }
 
-# Function to convert N64 ROM to Z64 format
 convert_n64() {
     local rom_file="$1"
     local output_file="rom.z64"

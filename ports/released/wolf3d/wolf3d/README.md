@@ -20,7 +20,7 @@ The launchscript is set up to use one of two `.cfg` files based on the presence 
 ## Mod
 The launcher lists `*.wolf` files in `wolf3d/wolffiles` and uses their information to construct arguments passed to the engines. It performs file validation and will not display menu options for any games that are missing data. To create a `*.wolf` file, open a text editor and add the following:
 
-- `ENGINE` - The engine to use (crispydoom or gzdoom). This line can be used to enforce a specific engine regardless of the engine selected in the launcher.
+- `ENGINE` - The engine to use (`lzwolf` or `ecwolf`). This line can be used to enforce a specific engine regardless of the engine selected in the launcher.
 - `DATA` - File extension to use (`WL6`, `SOD`, `SD2`, `SD3`, `N3D`, etc).
 - `MOD` - Any `.pk3` files to load after the data. You can load any number of files this way.
 

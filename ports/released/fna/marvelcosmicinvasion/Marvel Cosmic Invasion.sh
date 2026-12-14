@@ -43,12 +43,12 @@ bind_directories "$HOME/.local/share/Tribute Games/MARVELCosmicInvasion" "$GAMED
 # Strip bundled Windows deps
 rm -f System*.dll mscorlib.dll Mono.*.dll WindowsBase.dll
 
-# Harvest the game's own FNA.dll for the port
+# Move the game's FNA.dll into dlls/
 [ -f FNA.dll ] && cp -f FNA.dll "$GAMEDIR/dlls/FNA.dll" 2>/dev/null
 rm -f FNA.dll FNA.dll.config
 rm -f SDL2.dll SDL3.dll FNA3D.dll FAudio.dll MojoShader.dll fmod.dll fmodstudio.dll
 
-# Friendly ownership nudge
+# Ownership check
 if [ -f steam_api64.dll ] && ! grep -q "Valve" steam_api64.dll; then
     pm_message "This doesn't look like a genuine copy. Please support Tribute Games by buying MARVEL Cosmic Invasion on Steam."
 fi

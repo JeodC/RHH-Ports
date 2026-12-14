@@ -188,7 +188,7 @@ body {
     position: relative;
 }
 
-/* Re-using your blue accent stripe */
+/* Blue accent stripe */
 .instructions-accordion::before {
     content: "";
     position: absolute;
@@ -236,7 +236,7 @@ summary h2 small {
     line-height: 1.8;
 }
 
-/* Optional: Slight highlight when open */
+/* Slight highlight when open */
 details[open] summary {
     border-bottom: 1px solid rgba(0,0,0,0.1);
     margin-bottom: 1rem;
@@ -878,11 +878,8 @@ details[open] summary {
    ========================= */
 .page-layout {
 	display: grid;
-	/* Fluid rails: scale with viewport. On wide screens they max out at
-	   320 / 460 (the values the user picked for the ultrawide layout); on
-	   narrower screens they shrink down to 180 / 220 so the center column
-	   still has room for at least one full card before the mobile
-	   breakpoint kicks in. */
+	/* Rails max out at 320 / 460 on ultrawide and shrink to 180 / 220,
+	   leaving the center column room for one card above the mobile breakpoint. */
 	grid-template-columns:
 		clamp(180px, 16%, 320px)
 		minmax(0, 1fr)
@@ -991,8 +988,7 @@ details[open] summary {
 	font-size: 0.9rem;
 }
 
-/* The body holds a real .port-card (same template as the grid); the panel
-   already provides the chrome, so strip the card's own box. */
+/* The panel draws the chrome, so strip the .port-card's box. */
 .pharos-panel .port-card {
 	background: transparent;
 	border: none;
@@ -1001,8 +997,7 @@ details[open] summary {
 	height: auto;
 }
 
-/* Grid cards reserve description space to keep rows uniform — pointless
-   in the rail, where the card stands alone. */
+/* A lone card doesn't need the grid's reserved description space. */
 .pharos-panel .port-desc {
 	min-height: 0;
 	font-size: 0.9rem;
@@ -1091,8 +1086,7 @@ details[open] summary {
 	font-size: 0.85rem;
 }
 
-/* ---------- Above-grid stack: mirrors page-layout grid so its contents
-              (carousel, port count) sit only in the center column. ---------- */
+/* ---------- Above-grid stack: mirrors .page-layout's columns ---------- */
 .above-grid {
 	display: grid;
 	grid-template-columns:

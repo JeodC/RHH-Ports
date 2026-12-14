@@ -15,8 +15,6 @@ import xml.etree.ElementTree as ET
 # Basenames of the GameMaker data file inside a .port archive.
 GAME_DATA_NAMES = ("game.droid", "data.win")
 
-# DATA_DIR holds the autoinstall queue; INSTALL_DIR is the binary's dir. PORTS_DIR /
-# WINDOWS_DIR derive from its siblings (PortMaster's ports/ and windows/ trees).
 from config import DATA_DIR as _DATA_DIR_STR, INSTALL_DIR as _INSTALL_DIR_STR
 
 DATA_DIR = Path(_DATA_DIR_STR)
@@ -59,9 +57,6 @@ class AutoInstaller:
         return result
 
     def _extract_and_register(self, zip_path: Path, zip_name: str) -> int:
-        """Extract one autoinstall zip into the ports/windows tree and merge its
-        gameinfo.xml into gamelist.xml. Returns 0, or 255 when the zip lacks
-        port.json/bottle.json or a bottle can't install. May raise; install_zip maps that to 255."""
         with zipfile.ZipFile(zip_path, "r") as zf:
             print(f"[EXTRACT] Zip contents: {zf.namelist()}")
             # NextOS ports have an nxport.json
@@ -194,8 +189,7 @@ class AutoInstaller:
             print(f"[SPLIT] Joined {target.name} ({target.stat().st_size} bytes)")
 
     def _merge_port(self, zf: zipfile.ZipFile, member: zipfile.ZipInfo, target: Path) -> bool:
-        """Reconcile an incoming .port with the one on disk. Returns True if handled
-        here (caller skips the normal extract), False to fall back to a plain overwrite."""
+        """Merges into the .port on disk, or returns False to overwrite it"""
         try:
             incoming = zipfile.ZipFile(io.BytesIO(zf.read(member)))
             incoming_infos = incoming.infolist()
@@ -203,8 +197,7 @@ class AutoInstaller:
             print(f"[PORT][WARN] {member.filename}: unreadable incoming .port ({e}); overwriting")
             return False
 
-        # Ships a complete game -> overwrite to deliver updates. Carries no user
-        # data (saves live in a separate save_dir).
+        # Saves live in save_dir, not the .port
         if any(os.path.basename(i.filename) in GAME_DATA_NAMES for i in incoming_infos):
             print(f"[PORT] {member.filename}: ships game data -> overwriting")
             return False
@@ -224,8 +217,6 @@ class AutoInstaller:
             if not runtime_changed:
                 return True
 
-            # Runtime changed: splice new runtime libs into the user's .port,
-            # preserving every entry the base doesn't provide (their game data).
             incoming_names = {i.filename for i in incoming_infos}
             fd, tmp = tempfile.mkstemp(dir=str(target.parent), suffix=".porttmp")
             os.close(fd)
@@ -249,7 +240,6 @@ class AutoInstaller:
 
     @staticmethod
     def _copy_entry(src: zipfile.ZipFile, info: zipfile.ZipInfo, out: zipfile.ZipFile) -> None:
-        """Stream one entry from src into out, preserving name and compression."""
         if info.is_dir():
             out.writestr(info, b"")
             return

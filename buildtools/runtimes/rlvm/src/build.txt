@@ -1,24 +1,9 @@
 set -e
 
-# SuperEngine (rlvm successor) runtime build.
-#
-# Source: JeodC/SuperEngine fork (which tracks upstream Mickey-snow/SuperEngine
-#   plus the SDL2 + GLEW removal + Boost.Locale → iconv + dep trim work).
-# Output: rlvm-sdl2.squashfs containing:
-#   - rlvm binary (statically linked where possible, transitive lib closure
-#     in libs/). Built with -DRLVM_USE_GLES2=ON, so DT_NEEDED is
-#     libGLESv2.so.2 — the binary uses native EGL + GLES on the device and
-#     never touches libGL.so / desktop-GL dispatch.
-#   - fonts/ (sazanami-gothic + DejaVuSans, copied from the existing committed
-#     runtimes/rlvm-sdl2.squashfs — they don't change build-to-build and shouldn't
-#     be re-shipped as separate binary blobs in the source tree)
-#
-# Historically this also bundled gl4es/ (a libGL→GLES shim) and the launcher
-# pointed SDL_VIDEO_GL_DRIVER at it on Mali-only devices. That's no longer
-# needed: with the GLES2 link path the binary doesn't reference libGL at all,
-# so the shim has nothing to override.
+# SuperEngine (rlvm successor), from JeodC's fork. -DRLVM_USE_GLES2=ON links
+# libGLESv2.so.2, so it needs no libGL or gl4es on the device.
 
-# Retry git clone on transient HTTP 500s (lifted from gmloadernext recipe).
+# Retry git clone on transient HTTP 500s.
 git_clone_retry() {
     local url target attempt
     for arg in "$@"; do
@@ -45,11 +30,8 @@ git_clone_retry() {
     return 1
 }
 
-# ---------------------------------------------------------------------------
-# Clone + build SuperEngine
-# ---------------------------------------------------------------------------
-# feat/sdl2 is the working branch in JeodC's fork; switch to master once the
-# SDL2 / GLEW-removal / Boost.Locale-removal PRs land upstream and merge back.
+#### SuperEngine ####
+# Switch to master once the SDL2, GLEW and Boost.Locale PRs land upstream.
 SE_BRANCH="${SE_BRANCH:-feat/sdl2}"
 SE_REPO="${SE_REPO:-https://github.com/JeodC/SuperEngine.git}"
 
@@ -68,9 +50,7 @@ BIN="rlvm-src/build/rlvm"
 [[ -f "$BIN" ]] || { echo "ERROR: rlvm binary not built at $BIN"; exit 1; }
 file "$BIN"
 
-# ---------------------------------------------------------------------------
-# Stage transitive lib closure
-# ---------------------------------------------------------------------------
+#### Stage transitive lib closure ####
 declare -A STAGED
 declare -A SYSTEM_LIBS=(
     [libc.so.6]=1 [libm.so.6]=1 [libpthread.so.0]=1 [libdl.so.2]=1
@@ -122,9 +102,7 @@ stage_lib_recursive() {
     done < <(readelf -d "$src" 2>/dev/null | awk -F'[][]' '/NEEDED/ {print $2}')
 }
 
-# ---------------------------------------------------------------------------
-# Build squashfs staging tree
-# ---------------------------------------------------------------------------
+#### Assemble the squashfs tree ####
 rm -rf squashfs-stage
 mkdir -p squashfs-stage/libs
 
@@ -139,19 +117,15 @@ while read -r lib; do
     stage_lib_recursive "$lib"
 done <<< "$needed"
 
-# Strip staged libs to shave a couple MB off the squashfs.
 for f in squashfs-stage/libs/*.so*; do
     [[ -f "$f" ]] && strip --strip-unneeded "$f" 2>/dev/null || true
 done
 
-# ---------------------------------------------------------------------------
-# Pull fonts/ from the existing committed runtimes/rlvm-sdl2.squashfs. They're
-# stable across rebuilds (we put them there ourselves) and aren't worth
-# re-shipping as standalone binary blobs in the source tree.
-# ---------------------------------------------------------------------------
+#### fonts/ from the committed runtimes/rlvm-sdl2.squashfs ####
+# They never change, and stay out of the source tree as loose files.
 EXISTING_SQUASHFS="/root/runtimes/rlvm-sdl2.squashfs"
 if [[ ! -f "$EXISTING_SQUASHFS" ]]; then
-    echo "ERROR: $EXISTING_SQUASHFS not found — needed for fonts/"
+    echo "ERROR: $EXISTING_SQUASHFS not found (needed for fonts/)"
     echo "First-time bootstrap: copy fonts/ into squashfs-stage/ manually and"
     echo "rerun, or seed runtimes/rlvm-sdl2.squashfs with the kloptops build before"
     echo "invoking the workflow."
@@ -164,15 +138,12 @@ unsquashfs -d existing-extract "$EXISTING_SQUASHFS"
 cp -a existing-extract/fonts squashfs-stage/
 rm -rf existing-extract
 
-# ---------------------------------------------------------------------------
-# Verify final layout matches what the launcher expects
-# ---------------------------------------------------------------------------
+#### Verify layout ####
 echo
 echo "Final squashfs-stage/ layout:"
 find squashfs-stage -maxdepth 2 -printf '  %p\n' | head -40
 
-# Sanity: launcher refers to $rlvm_dir/{rlvm, libs/, fonts/sazanami-gothic.ttf}.
-# Make sure each is present.
+# The launcher uses $rlvm_dir/{rlvm, libs/, fonts/sazanami-gothic.ttf}.
 for required in \
     squashfs-stage/rlvm \
     squashfs-stage/libs \
@@ -183,9 +154,7 @@ for required in \
     fi
 done
 
-# ---------------------------------------------------------------------------
-# Package squashfs (gzip + 128 KB blocks + all-root, matches existing runtimes)
-# ---------------------------------------------------------------------------
+#### Package squashfs ####
 rm -f rlvm-sdl2.squashfs
 mksquashfs squashfs-stage rlvm-sdl2.squashfs \
     -comp gzip -b 131072 -all-root -no-progress -noappend

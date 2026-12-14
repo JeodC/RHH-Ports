@@ -40,14 +40,11 @@ fi
 # Make config dir for saves
 mkdir -p "$GAMEDIR/config"
 
-# stdlib lives inside the runtime. Drop any pre-runtime extracted copy
-# first so the bind mount lands cleanly, then bind into $GAMEDIR.
+# stdlib is in the runtime. Delete a copy extracted by older versions, then bind it.
 [ -e "$GAMEDIR/stdlib" ] && [ ! -L "$GAMEDIR/stdlib" ] && rm -rf "$GAMEDIR/stdlib"
 bind_directories "$GAMEDIR/stdlib" "$MKXPZ/stdlib"
 
-# Exports — LD_LIBRARY_PATH deferred until just before mkxp-z runs.
-# Backgrounded gptokeyb inherits its env at fork time, and runtime libs
-# in its LD path confuse gptokeyb's dependency chain.
+# Exports
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export XDG_DATA_HOME="$GAMEDIR/config"
 export LC_ALL=C
@@ -77,8 +74,7 @@ export LANG=C
 # TE_FILE="$GAMEDIR/path/to/TextEntry.rb"
 # [ -f "$TE_FILE" ] && sed -i 's/^\(\s*USEKEYBOARD\s*=\s*\).*/\1false/' "$TE_FILE"
 
-# Gptk — launched with stock LD path so its hotkey/kill logic isn't
-# broken by our runtime libs
+# Start gptokeyb before the runtime libs go on LD_LIBRARY_PATH. They break its hotkey/kill logic.
 $GPTOKEYB "mkxp-z.aarch64" -c "$GAMEDIR/game.gptk" &
 
 # Now wire the runtime libs in for mkxp-z and run it
@@ -87,7 +83,7 @@ export SRCDIR="$GAMEDIR"
 pm_platform_helper "$MKXPZ/mkxp-z.aarch64" >/dev/null
 "$MKXPZ/mkxp-z.aarch64"
 
-# Cleanup — unmount bind first, then the runtime
+# Cleanup
 $ESUDO umount "$GAMEDIR/stdlib" 2>/dev/null || true
 $ESUDO umount "$MKXPZ" 2>/dev/null || true
 pm_finish

@@ -1,11 +1,5 @@
-# SuperEngine (rlvm successor) runtime build environment.
-#
-# Why not FROM rhh-base: rhh-base is Ubuntu 20.04 with GCC 9.4. SuperEngine
-# requires C++20 <format> (GCC 13+). Ubuntu 24.04 ships GCC 13 which is fine.
-#
-# Why ubuntu:24.04 directly: the build_runtimes.yml workflow runs on
-# ubuntu-24.04-arm (native aarch64 GitHub runner), so an aarch64 Ubuntu
-# image is pulled and used natively — no qemu emulation, no cross-compile.
+# Not rhh-base: SuperEngine needs C++20 <format> (GCC 13+), and rhh-base's
+# focal has GCC 9.4.
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive

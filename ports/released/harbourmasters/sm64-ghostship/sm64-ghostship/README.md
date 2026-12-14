@@ -11,9 +11,9 @@ You must generate your `sm64.o2r` file with a rom that has one of the following 
 
 You can verify your rom at https://www.romhacking.net/hash.
 
-Legally obtain your rom and place it in `ports/ghostship/baseroms`, then start the port. Texture pack files can be added to the `ports/ghostship/mods` folder.
+Legally obtain your rom and place it in `ports/sm64-ghostship/baseroms`, then start the port. Texture pack files can be added to the `ports/sm64-ghostship/mods` folder.
 
-Logs are recorded automatically as `ports/ghostship/log.txt`. Please provide a log if you report an issue. HarbourMasters is not affiliated with PortMaster or RHH-Ports and this distribution is not officially supported by them. *Please report an issue to the RHH-Ports repository before going to HarbourMasters!*
+Logs are recorded automatically as `ports/sm64-ghostship/log.txt`. Please provide a log if you report an issue. HarbourMasters is not affiliated with PortMaster or RHH-Ports and this distribution is not officially supported by them. *Please report an issue to the RHH-Ports repository before going to HarbourMasters!*
 
 ## Graphics Adjustments
 You can open `ghostship.cfg.json` in a text editor and modify the values as you wish. If you mess up the syntax, the game will regenerate this file and your settings will be reverted to default. Please create a backup before modification.
@@ -27,7 +27,7 @@ The port uses SDL controller mapping and controls can be remapped from the menu 
 ## Suggested Mods
 Find mods at the [Gamebanana page](https://gamebanana.com/mods/games/24131), and [SM64-Reloaded](https://github.com/GhostlyDark/SM64-Reloaded-GS).
 
-Add the mod packs to `ghostship/mods`, and either have the line `"gAltAssets": 1,` in your json or assign `TAB` to a button in the `soh2.gptk` file (default R3).
+Add the mod packs to `sm64-ghostship/mods`, and either have the line `"gAltAssets": 1,` in your json or assign `TAB` to a button in the `ghostship.gptk` file (default R3).
 
 ## Thanks
 - Nintendo for the game  

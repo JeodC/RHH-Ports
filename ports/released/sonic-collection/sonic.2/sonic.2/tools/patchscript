@@ -28,15 +28,11 @@ MUSICDIR="$DATADIR/Music"
 SFXDIR="$DATADIR/SoundFX"
 TOOLSDIR="$GAMEDIR/tools"
 
-# Audio pack source files — user drops these in $GAMEDIR.
+# Origins audio files the user drops in $GAMEDIR
 MUSIC_ACB="$GAMEDIR/STH2_music.acb"
 MUSIC_AWB="$GAMEDIR/STH2_music.awb"
 SFX_ACB="$GAMEDIR/STH2_sfx.acb"
 HITE_ACB="$GAMEDIR/HITE_sfx.acb"
-# Sonic 2 shares several audio cues with Sonic 1 that Origins only ships
-# under STH1. Require the STH1 packs too:
-#   STH1_music.awb — Drowning track, 1up jingle
-#   STH1_sfx.acb   — ScoreAdd, Event
 STH1_MUSIC_AWB="$GAMEDIR/STH1_music.awb"
 STH1_SFX_ACB="$GAMEDIR/STH1_sfx.acb"
 
@@ -58,22 +54,20 @@ GCPATCH="$TOOLSDIR/patch-gameconfig"
 # Origins SFX are mastered ~8dB quieter than mobile. Normalize to -3dBFS.
 SFX_TARGET_DBFS="-3"
 
-# === Pre-flight: fail loudly if inputs are incomplete ===
 # Accepted starting states:
 #   A) Origins bundle: Sonic2u.rsdk + STH2_music.acb/awb + STH2_sfx.acb + HITE_sfx.acb
 #   B) Mobile-only pass-through: Data.rsdk already mobile-signed (RSDKvB)
 #   C) Already-extracted pass-through: Data/Game/GameConfig.bin exists
 check_inputs() {
-    # Pass-through shortcuts — no source files needed.
     if [ -f "$DATADIR/Game/GameConfig.bin" ]; then
-        echo "Existing extracted Data/ detected — no new drops to process."
+        echo "Existing extracted Data/ detected. No new drops to process."
         return 0
     fi
     if [ -f "$TARGET" ]; then
         sig=$(dd if="$TARGET" bs=1 count=6 2>/dev/null)
         case "$sig" in
             RSDKvB)
-                echo "Mobile Data.rsdk detected — engine will load it directly."
+                echo "Mobile Data.rsdk detected. The engine will load it directly."
                 return 0
                 ;;
             RSDKv4)
@@ -87,7 +81,7 @@ check_inputs() {
         esac
     fi
 
-    # Origins path — require all seven files.
+    # The Origins path needs all seven files
     missing=""
     [ -f "$ORIGINS" ]         || missing="${missing}  Sonic2u.rsdk\n"
     [ -f "$MUSIC_ACB" ]       || missing="${missing}  STH2_music.acb\n"
@@ -101,14 +95,14 @@ check_inputs() {
         printf "$missing"
         echo ""
         echo "This port needs the following from Sonic Origins:"
-        echo "  Sonic2u.rsdk      — image/x64/raw/retro/Sonic2u.rsdk"
-        echo "  STH2_music.acb    — image/x64/raw/sound/STH2_music.acb"
-        echo "  STH2_music.awb    — image/x64/raw/sound/STH2_music.awb"
-        echo "  STH2_sfx.acb      — image/x64/raw/sound/STH2_sfx.acb"
-        echo "  HITE_sfx.acb      — image/x64/raw/sound/HITE_sfx.acb"
-        echo "  STH1_music.awb    — image/x64/raw/sound/STH1_music.awb"
+        echo "  Sonic2u.rsdk      - image/x64/raw/retro/Sonic2u.rsdk"
+        echo "  STH2_music.acb    - image/x64/raw/sound/STH2_music.acb"
+        echo "  STH2_music.awb    - image/x64/raw/sound/STH2_music.awb"
+        echo "  STH2_sfx.acb      - image/x64/raw/sound/STH2_sfx.acb"
+        echo "  HITE_sfx.acb      - image/x64/raw/sound/HITE_sfx.acb"
+        echo "  STH1_music.awb    - image/x64/raw/sound/STH1_music.awb"
         echo "                      (Drowning + 1Up, shared with Sonic 1)"
-        echo "  STH1_sfx.acb      — image/x64/raw/sound/STH1_sfx.acb"
+        echo "  STH1_sfx.acb      - image/x64/raw/sound/STH1_sfx.acb"
         echo "                      (ScoreAdd + Event, shared with Sonic 1)"
         echo ""
         emit_fail_msg "Missing required files from Sonic Origins. See patcherr.txt for the list, then drop them into this folder and relaunch."
@@ -161,8 +155,8 @@ extract_rsdk() {
 
 # Post-extraction GameConfig.bin fixups:
 #   1. game.playMode -> 1 (Anniversary mode; enables Drop Dash etc.)
-#   2. Players list expanded to the full 7-entry Plus roster so
-#      Plus-enabled rebuilds (see BUILDING.md) work without extra RetroED work.
+#   2. Players list -> the full 7-entry Plus roster, for Plus-enabled rebuilds
+#      (see BUILDING.md) without extra RetroED work.
 patch_gameconfig() {
     cfg="$1"
     [ -f "$cfg" ] || return 0
@@ -173,7 +167,7 @@ patch_gameconfig() {
 # Origins cue name -> path relative to Data/SoundFX/. Empty = skip.
 map_sfx_name() {
     case "$1" in
-        # Global/ — menu, player, shields (shared across most acts)
+        # Global/: menu, player, shields (shared across most acts)
         SFX_STH2_20_Jump)          echo Global/Jump.ogg ;;
         SFX_STH2_21_StarPost)      echo Global/StarPost.ogg ;;
         SFX_STH2_22_SpikesMove)    echo Global/SpikesMove.ogg ;;
@@ -203,16 +197,13 @@ map_sfx_name() {
         SFX_STH2_68_Landing)       echo Global/Landing.ogg ;;
         SFX_STH2_6B_InstaShield)   echo Global/InstaShield.ogg ;;
         SFX_STH2_6C_Teleport)      echo Global/Teleport.ogg ;;
-        # Plus-mode additions
-        # Plus-mode additions — S2's Plus GameConfig has these as .wav
-        # (Origins exception to the Global/*.ogg convention).
+        # Plus-mode additions are .wav in S2's Plus GameConfig, unlike the rest of Global/
         SFX_Add00_DropDash)        echo Global/DropDash.wav ;;
         SFX_Plus_AM1_Hammer-Jump)  echo Global/HammerJump.wav ;;
         SFX_Plus_AM2_Hammer-Attack) echo Global/HammerDash.wav ;;
         SFX_Plus_AM3_Hammer-Hit)   echo Global/HammerHit.wav ;;
-        # Origins S3K shield cues; STH2 uses its own 48_FireDash and
-        # 6B_InstaShield (see above). S017_BubbleBounce is S2's Bubble
-        # Bounce, not handled via A3 like in S1.
+        # Origins S3K shield cues. FireDash and InstaShield come from STH2's 48 and 6B
+        # above. S017_BubbleBounce is S2's BubbleBounce (S1 uses A3).
         S011_*FireShield)          echo Global/FireShield.ogg ;;
         S012_*BubbleShield)        echo Global/BubbleShield.ogg ;;
         S014_*LightningShield)     echo Global/LightningShield.ogg ;;
@@ -225,7 +216,7 @@ map_sfx_name() {
         RSDK-2---Resume)           echo Global/Resume.ogg ;;
         RSDK-2---Select)           echo Global/Select.ogg ;;
         RSDK-2---Tired)            echo Global/Tired.ogg ;;
-        # Stage/ — level-specific objects
+        # Stage/: level-specific objects
         SFX_STH2_27_Twinkle)       echo Stage/Twinkle.wav ;;
         SFX_STH2_28_Beep)          echo Stage/Beep.wav ;;
         SFX_STH2_2A_WaterSplash)   echo Stage/WaterSplash.wav ;;
@@ -333,10 +324,8 @@ map_music_name() {
         *_Ending)           echo Ending.ogg ;;
         *_Credits)          echo Credits.ogg ;;
         *_Extra)            echo Extra.ogg ;;
-        # Continue exists in both music and SFX with the same cue name in
-        # STH2_music — the music version goes here; STH2_sfx ships a
-        # separate SFX_STH2_3F_Continue that place_sfx routes to
-        # Global/Continue.ogg for SfxName[Continue] at end-of-act.
+        # STH2_music's Continue is the music track. STH2_sfx's SFX_STH2_3F_Continue
+        # goes to Global/Continue.ogg for SfxName[Continue] at end-of-act.
         *_Continue)         echo Continue.ogg ;;
         # *_1up/*_ChaosEmerald/*_Event handled as SFX above.
         # Origins still lacks the _F speed-shoes variants (mobile-only remixes);
@@ -353,11 +342,10 @@ extract_music() {
     rm -f "$TMPDIR"/*.wav 2>/dev/null
 
     size=$(wc -c <"$MUSIC_AWB")
-    echo "Extracting STH2_music.awb ($((size / 1048576)) MB — larger Ultrafix variants can take several minutes)..."
-    # -S -1 forces vgmstream to enumerate every subsong. STH2_music.awb has
-    # 10 system tracks (ActComplete, GameOver, Titlescreen, etc.) that the
-    # ACB's primary cue sheet hides from -S 0 — we lose them without -1.
-    # Filenames come out as "<subsong>_<hex>_<name>.wav"; our *_Name globs
+    echo "Extracting STH2_music.awb ($((size / 1048576)) MB; larger Ultrafix variants can take several minutes)..."
+    # -S -1 makes vgmstream enumerate every subsong. The ACB's primary cue sheet
+    # hides the system tracks (ActComplete, GameOver, Titlescreen, etc.) from -S 0.
+    # Filenames come out as "<subsong>_<hex>_<name>.wav", which the *_Name globs
     # below still match.
     if ! "$VGMSTREAM" -S -1 -o "$TMPDIR/?s_?n.wav" "$MUSIC_AWB" >/dev/null; then
         emit_fail_msg "ERROR: vgmstream-cli failed on music."
@@ -374,10 +362,8 @@ extract_music() {
     for wav in "$TMPDIR"/*.wav; do
         [ -f "$wav" ] || continue
         base=$(basename "$wav" .wav)
-        # Several cues in STH2_music.awb are actually SFX in RSDKv4 — the
-        # 1up jingle, ChaosEmerald collect, continue-screen drone, and the
-        # generic Event sting. Route them to Data/SoundFX/ via place_sfx
-        # (which normalizes and emits .ogg for Global, .wav for Stage).
+        # The 1up jingle, ChaosEmerald collect and Event sting are SFX in RSDKv4.
+        # place_sfx normalizes them and writes .ogg for Global/, .wav for Stage/.
         case "$base" in
             *_1up|*1Up)
                 place_sfx "$wav" "Global/1Up.ogg" && count=$((count + 1))
@@ -396,12 +382,8 @@ extract_music() {
         fi
         if "$OGGENC" -Q -q 5 --discard-comments -o "$MUSICDIR/$target" "$wav"; then
             count=$((count + 1))
-            # Generate the speed-shoes variant alongside the base for zones
-            # that have one in mobile S2. Origins doesn't ship these, so we
-            # synthesize by claiming a higher source sample rate (the header
-            # trick effectively pitches + tempo-shifts the playback). Mobile's
-            # _F tracks are similarly 1.2x the base per the RSDK docs, so
-            # this matches the intended effect.
+            # Speed-shoes variants for the zones that have one in mobile S2.
+            # Origins doesn't ship these.
             case "$target" in
                 EmeraldHill.ogg|EmeraldHill2.ogg|ChemicalPlant.ogg|\
 AquaticRuin.ogg|CasinoNight.ogg|CasinoNight2.ogg|HillTop.ogg|\
@@ -428,9 +410,8 @@ WingFortress.ogg|Invincibility.ogg)
 }
 
 # gen_fast_track <in.wav> <out.ogg>
-# Emits a 1.2x-speed OGG variant. wav-speed resamples the PCM data to be
-# 1.2x shorter at the original sample rate, so playback preserves pitch but
-# moves 1.2x faster — the tempo-only effect mobile's _F tracks have.
+# wav-speed shortens the PCM 1.2x at the original sample rate. Pitch stays and
+# the tempo goes up, matching mobile's _F tracks.
 gen_fast_track() {
     in="$1"; out="$2"
     [ -f "$in" ] || return 1
@@ -447,9 +428,7 @@ gen_fast_track() {
 
 # place_sfx <tmp_wav> <relative_target>
 # Moves wav into SFXDIR/$target, normalizing to $SFX_TARGET_DBFS on the way.
-# Origins SFX peak anywhere from -2 to -20 dBFS; mobile is consistently loud.
-# For .ogg targets (Sonic 2 Global/) we normalize to a temp wav then oggenc.
-# Returns 0 on placement, 1 on failure.
+# .ogg targets (Sonic 2 Global/) go through a normalized temp wav, then oggenc.
 place_sfx() {
     src="$1"; rel="$2"
     dst="$SFXDIR/$rel"
@@ -556,7 +535,7 @@ extract_sth1_shared() {
 extract_sfx() {
     [ -f "$SFX_ACB" ] || return 0
 
-    # STH2_sfx.acb has audio embedded (AFS2 memory) — no sibling AWB.
+    # STH2_sfx.acb has audio embedded (AFS2 memory), with no sibling AWB.
     echo "$STH2_SFX_KEY" > "$GAMEDIR/STH2_sfx.hcakey"
     mkdir -p "$TMPDIR" "$SFXDIR/Global" "$SFXDIR/Stage"
     rm -f "$TMPDIR"/*.wav 2>/dev/null

@@ -11,7 +11,7 @@
  *      full 7-entry Plus roster so Plus-enabled rebuilds of RSDKv4 show Amy 
  *      correctly in the dev menu.
  *      With Plus-disabled (stock port), the extra entries are parsed but not
- *      spawnable — harmless, matches the Plus-ready wiki guidance.
+ *      spawnable. Harmless, and matches the Plus-ready wiki guidance.
  *
  * Usage: patch-gameconfig <GameConfig.bin>
  */

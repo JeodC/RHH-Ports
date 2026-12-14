@@ -17,7 +17,7 @@ Super Mario Bros. Remastered is built with [Godot 4.5-beta3](https://godotengine
 
 This port requires the following runtimes in `PortMaster/libs`:
 
-- **Westonpack** — [weston_pkg_0.2.squashfs](https://github.com/JeodC/RHH-Ports/raw/main/runtimes/weston_pkg_0.2.squashfs)
+- **Westonpack** -- [weston_pkg_0.2.squashfs](https://github.com/JeodC/RHH-Ports/raw/main/runtimes/weston_pkg_0.2.squashfs)
 
 [Pharos](https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pharos.zip) will fetch these automatically when installing the port. Otherwise download them manually from the [runtimes folder](https://github.com/JeodC/RHH-Ports/tree/main/runtimes) and drop them in `PortMaster/libs`.
 

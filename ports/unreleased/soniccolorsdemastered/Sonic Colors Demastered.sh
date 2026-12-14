@@ -64,7 +64,7 @@ $GPTOKEYB "gmloadernext.aarch64" -c "sonic.gptk" &
 pm_platform_helper "$GMLOADER/gmloadernext.aarch64" >/dev/null
 "$GMLOADER/gmloadernext.aarch64" -c gmloader.json
 
-# Kill processes
+# Cleanup
 # Unmount gmloadernext runtime
 $ESUDO umount "$GMLOADER" 2>/dev/null || true
 

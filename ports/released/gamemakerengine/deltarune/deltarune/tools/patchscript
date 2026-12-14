@@ -171,8 +171,7 @@ clean_assets() {
 }
 
 patch_datafile() {
-    # Chapters with per-chapter perf patches carry their own config
-    # everything else uses base config
+    # Chapters with perf patches have a $GAMEFILE.json; the rest use the base config
     local config="$GAMEDIR/tools/deltarune.json"
     if [ -f "$GAMEDIR/tools/$GAMEFILE.json" ]; then
         config="$GAMEDIR/tools/$GAMEFILE.json"

@@ -11,13 +11,9 @@ from typing import TypedDict
 
 # ----------------------------------------------------------------------
 # Runtime paths
-#   BASE_PATH    sys._MEIPASS - where bundled resources (fonts/) extract.
-#   DATA_DIR     XDG_DATA_HOME - writable state (manifest, logs, sources.json, settings.json,
-#                .pending_update.zip) beside the binary.
-#   INSTALL_DIR  where the binary lives; extract target for self-update.
 # ----------------------------------------------------------------------
 BASE_PATH = sys._MEIPASS
-DATA_DIR = os.environ["XDG_DATA_HOME"]
+DATA_DIR = os.environ["XDG_DATA_HOME"]  # The launcher points it at the port folder
 INSTALL_DIR = os.path.dirname(os.path.abspath(sys.executable))
 
 
@@ -180,9 +176,7 @@ class Port:
     arch: List[str] = field(default_factory=list)
     reqs: List[str] = field(default_factory=list)
     min_glibc: str = ""
-    # Stores selling the underlying game (name/gameurl/developerurl from
-    # port.json); display-only in the detail panel.
-    store: List[dict] = field(default_factory=list)
+    store: List[dict] = field(default_factory=list)  # Stores selling the game (name, gameurl, developerurl)
 
 
 @dataclass

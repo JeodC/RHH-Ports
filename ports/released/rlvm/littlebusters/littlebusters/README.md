@@ -22,7 +22,7 @@ This port has some graphical glitches and blank screens during CG events, but al
 
 This port requires the following runtimes in `PortMaster/libs`:
 
-- **RLVM** — [rlvm-sdl2.squashfs](https://github.com/JeodC/RHH-Ports/raw/main/runtimes/rlvm-sdl2.squashfs)
+- **RLVM** -- [rlvm-sdl2.squashfs](https://github.com/JeodC/RHH-Ports/raw/main/runtimes/rlvm-sdl2.squashfs)
 
 [Pharos](https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pharos.zip) will fetch these automatically when installing the port. Otherwise download them manually from the [runtimes folder](https://github.com/JeodC/RHH-Ports/tree/main/runtimes) and drop them in `PortMaster/libs`.
 

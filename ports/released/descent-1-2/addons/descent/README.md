@@ -32,7 +32,7 @@ Dimensions was an unauthorized distribution disc from Lasersoft that contains fa
 ## Other
 In the `other` folder you'll find the following:
 
-- `d1xr-hires.dxa` which adds upscaled (640×480) backgrounds, briefing images and fonts to D1X-Rebirth.
+- `d1xr-hires.dxa` which adds upscaled (640x480) backgrounds, briefing images and fonts to D1X-Rebirth.
 - `d1xr-ws-menus.dxa` which corrects the menu aspect ratios on widescreen devices, so the logos aren't stretched. You can use this instead of `d1xr-hires.dxa` if you prefer corrected logos.
 - A subfolder `mac` contains the `.dxa` files necessary if you're using the macintosh data files.
     - The `descent.pig` file in this folder is the mac version with 640x480 textures.

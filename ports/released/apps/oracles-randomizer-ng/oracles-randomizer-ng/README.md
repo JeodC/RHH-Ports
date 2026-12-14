@@ -4,11 +4,11 @@ This is a linux aarch64 build of Stewmath's [Oracles Randomizer NG](https://gith
 
 ## Sourcing ROMs
 
-To use the randomizer, you need clean ROM files—these are untrimmed, unmodified ROMs, roughly `2,048 KB` in size. If you can't source your own, you can build them from the [Oracles Disassembly](https://github.com/Stewmath/oracles-disasm).
+To use the randomizer, you need clean ROM files. These are untrimmed, unmodified ROMs, roughly `2,048 KB` in size. If you can't source your own, you can build them from the [Oracles Disassembly](https://github.com/Stewmath/oracles-disasm).
 
-If you already have clean ROM files stored in your `roms/gbc` folder, you’re ready to go.
+If you already have clean ROM files stored in your `roms/gbc` folder, you're ready to go.
 
-The randomizer looks for `ages.gbc` and `seasons.gbc` in the `oracles-randomizer-ng/randomizer` folder. If it doesn’t find them there, it will automatically search your `roms/gbc` folder and copy the ROMs into the randomizer folder for you.
+The randomizer looks for `ages.gbc` and `seasons.gbc` in the `oracles-randomizer-ng/randomizer` folder. If it doesn't find them there, it will automatically search your `roms/gbc` folder and copy the ROMs into the randomizer folder for you.
 
 ## Using the randomizer
 

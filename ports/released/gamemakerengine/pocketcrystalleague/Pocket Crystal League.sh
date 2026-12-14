@@ -23,7 +23,7 @@ BIG_DELAY=8
 SMALL_SCALE=6000
 SMALL_DELAY=16
 
-# CD and set permissions
+# CD and set logging
 cd $GAMEDIR
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
@@ -73,7 +73,7 @@ $GPTOKEYB "gmloadernext.aarch64" -c "pcl.gptk" &
 pm_platform_helper "$GMLOADER/gmloadernext.aarch64" >/dev/null
 "$GMLOADER/gmloadernext.aarch64" -c gmloader.json
 
-# Kill processes
+# Cleanup
 # Unmount gmloadernext runtime
 $ESUDO umount "$GMLOADER" 2>/dev/null || true
 

@@ -34,22 +34,17 @@ get_res() {
     BASE_WIDTH=424
     BASE_HEIGHT=240
 
-    # Calculate integer scale factor for height
     SCALE=$(( DISPLAY_HEIGHT / BASE_HEIGHT ))
 
-    # Calculate scaled width
     SCALED_WIDTH=$(( BASE_WIDTH * SCALE ))
 
-    # If scaled width is too big for screen, reduce until it fits
     while [ $SCALED_WIDTH -gt $DISPLAY_WIDTH ]; do
         BASE_WIDTH=$(( BASE_WIDTH - 1 ))
         SCALED_WIDTH=$(( BASE_WIDTH * SCALE ))
     done
 
-    # Final internal width is base width after adjustment
     WIDTH=$BASE_WIDTH
 
-    # Update settings.ini
     if grep -q "^ScreenWidth=[0-9]\+" "$GAMEDIR/settings.ini"; then
         sed -i "s/^ScreenWidth=[0-9]\+/ScreenWidth=$WIDTH/" "$GAMEDIR/settings.ini"
     else
@@ -113,18 +108,15 @@ elif [ ! -f "$GAMEDIR/Data.rsdk" ] && [ ! -f "$GAMEDIR/Data/Game/GameConfig.bin"
 fi
 
 # Binary selection:
-#   sonic2absolute — spec58's custom RSDKv4 build for the Sonic 2 Absolute
-#                    mod. Reads either a mobile Data.rsdk or a loose
-#                    Origins-extracted Data/ tree. Selected when the
-#                    Absolute mod flag is on.
-#   RSDKv4         — everything else (Absolute flag off).
+#   sonic2absolute: spec58's RSDKv4 build for the Sonic 2 Absolute mod, used when
+#                   its flag is on. Reads a mobile Data.rsdk or the loose Origins Data/.
+#   RSDKv4:         everything else.
 #
 # GameType must match the chosen binary + data:
-#   Absolute + mobile      -> GameType=0 (Standalone scripts), DataFile=Data.rsdk
-#   RSDKv4   + Origins data -> GameType=1 (activates USE_ORIGINS branches),
-#                              DataFile=Data.rsdk.disabled so the engine ignores
-#                              any leftover mobile rsdk and uses loose Data/.
-#   RSDKv4   + mobile only -> GameType=0, DataFile=Data.rsdk
+#   Absolute + mobile       -> GameType=0 (Standalone scripts), DataFile=Data.rsdk
+#   RSDKv4   + Origins data -> GameType=1 (USE_ORIGINS branches), DataFile=Data.rsdk.disabled
+#   RSDKv4   + mobile only  -> GameType=0, DataFile=Data.rsdk
+# Disabling Data.rsdk keeps the engine on the loose Data/.
 GAME=RSDKv4
 GAMETYPE=0
 DATAFILE=Data.rsdk
@@ -140,10 +132,9 @@ elif [ -f "$GAMEDIR/Data/Game/GameConfig.bin" ]; then
     [ -f "$GAMEDIR/Data.rsdk" ] && DATAFILE=Data.rsdk.disabled
 fi
 
-# Mutex the mod sets. Menu Recreation and Sonic 2 Absolute both provide a
-# menu system — they can't run together. Absolute strips `Menu Recreation=`
-# from modconfig.ini when it starts, so we have to handle both the replace
-# case and the re-insert case.
+# Mutex the mod sets. Menu Recreation and Sonic 2 Absolute both provide a menu
+# system and can't run together. Absolute deletes the `Menu Recreation=` line on
+# startup, so it may need re-inserting under [mods].
 MODCFG="$GAMEDIR/mods/modconfig.ini"
 if [ -f "$MODCFG" ]; then
     want="Menu Recreation=$MENU_RECREATION"
@@ -156,9 +147,7 @@ if [ -f "$MODCFG" ]; then
     fi
 fi
 
-# Sync settings.ini to match. The Absolute binary strips the GameType line
-# on startup, so we handle both "wrong value" (sed replace) and "line
-# missing" (re-insert under [Game]).
+# Sync settings.ini to match. The Absolute binary deletes the GameType line on startup.
 INI="$GAMEDIR/settings.ini"
 if [ -f "$INI" ]; then
     if ! grep -q "^GameType=$GAMETYPE" "$INI"; then

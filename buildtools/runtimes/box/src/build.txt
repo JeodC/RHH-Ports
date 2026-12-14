@@ -30,7 +30,7 @@ cd box64-src
 git fetch --tags --force
 
 if [[ "${FORCE_HEAD:-false}" == "true" ]]; then
-    echo "FORCE_HEAD=true — building box64 from main HEAD (nightly)"
+    echo "FORCE_HEAD=true, building box64 from main HEAD (nightly)"
 else
     BOX64_TAG=$(git describe --tags "$(git rev-list --tags --max-count=1)")
     [[ -z "$BOX64_TAG" ]] && { echo "ERROR: no box64 release tag found"; exit 1; }
@@ -88,8 +88,7 @@ else
     echo "ERROR: splash.c missing from recipe src/"; exit 1
 fi
 
-# Version print is best-effort: box64 self-executes fine on a native arm64
-# runner but may not under a qemu-emulated build, so never fail the build on it.
+# Best-effort, since box64 may not run under qemu.
 echo "box64: $(squashfs-stage/box64 --version 2>&1 | head -1 || echo '(version probe skipped)')"
 echo "squashfs tree:"; find squashfs-stage -maxdepth 2 -printf '  %p\n'
 

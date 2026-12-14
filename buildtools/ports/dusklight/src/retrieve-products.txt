@@ -6,31 +6,18 @@ DESTDIR=$2
 
 cd "$DESTDIR" || { echo "DESTDIR not found: $DESTDIR"; exit 1; }
 
-# build.txt stages each artifact as a SIBLING of the dusklight checkout —
-# the dusklight binary at $SRCDIR/dusklight, libs at $SRCDIR/libs/, res at
-# $SRCDIR/res/. This avoids colliding with directories of the same name
-# inside the upstream source tree (notably $SRCDIR/dusklight/libs/ which
-# contains JSystem/PPC EABI headers that aren't shipped).
-
-# Binary
+# build.txt stages these beside the checkout, since upstream's libs/ holds
+# JSystem/PPC EABI headers.
 cp "$SRCDIR/dusklight" "$DESTDIR/dusklight"
 chmod +x "$DESTDIR/dusklight"
 
-# Bundled libs (currently just libfreetype). Wipe and replace so a future
-# build that drops or adds a lib stays in sync with the staging dir.
+# Wipe and replace so a lib dropped upstream doesn't linger.
 rm -rf "$DESTDIR/libs"
 mkdir -p "$DESTDIR/libs"
 cp -a "$SRCDIR/libs/." "$DESTDIR/libs/"
 
-# Upstream res/ — fonts, icons, and RML stylesheets that Dusklight loads
-# via SDL_GetBasePath() + "res/". Wipe-and-replace so dropped/renamed
-# assets from upstream don't linger.
+# Dusklight loads res/ from SDL_GetBasePath().
 rm -rf "$DESTDIR/res"
 cp -a "$SRCDIR/res" "$DESTDIR/res"
-
-# Other files in the port dir (Zelda-Dusklight.sh, port.json, README.md,
-# BUILDING.md, zelda-dusklight.gptk, gameinfo.xml, baseroms/, config/) are
-# RHH packaging or runtime state and are intentionally NOT synced — the
-# workflow only touches paths listed in registry.json's `artifacts` field.
 
 echo "Packaging complete."

@@ -10,27 +10,20 @@ SRC_GAME="$SRCDIR/sonic3air/Oxygen/sonic3air"
 SRC_TEMPLATE="$SRC_GAME/_master_image_template"
 SRC_DATA="$SRC_GAME/data"
 
-# Binary
 cp "$SRC_GAME/sonic3air_linux" "$DESTDIR/sonic3air_linux"
 
-# Upstream config.json. The launcher sed-overrides RHH-specific values
-# (WindowSize, StartPhase, EnforceDebugMode) at runtime so new upstream
-# keys propagate automatically while our overrides stay in force.
+# The launcher sed-overrides WindowSize, StartPhase and EnforceDebugMode at
+# runtime.
 cp "$SRC_GAME/config.json" "$DESTDIR/config.json"
 
-# Upstream license texts. These track whatever deps upstream links against,
-# so we resync on every build — if they add a new dep the license file
-# comes along automatically.
+# Upstream license texts, resynced every build since they follow upstream's deps.
 mkdir -p "$DESTDIR/doc"
 cp "$SRC_TEMPLATE/doc/license.txt" "$DESTDIR/doc/license.txt"
 rm -rf "$DESTDIR/doc/license-thirdparty"
 cp -r "$SRC_TEMPLATE/doc/license-thirdparty" "$DESTDIR/doc/license-thirdparty"
 
-# Packaged data/ from the build's -pack step. Upstream's Linux release ships
-# this layout too. The small bins (~20MB total) are committed directly;
-# audioremaster.bin (~200MB of Ogg Vorbis) is too big for a single file
-# under GitHub's 100MB limit, so we split it into a multi-volume 7z
-# archive and extract on first launch.
+# audioremaster.bin goes in a split 7z below; the launcher extracts it on first
+# launch.
 rm -rf "$DESTDIR/data"
 mkdir -p "$DESTDIR/data"
 cp "$SRC_DATA/gamedata.bin"    "$DESTDIR/data/gamedata.bin"
@@ -39,27 +32,20 @@ cp "$SRC_DATA/enginedata.bin"  "$DESTDIR/data/enginedata.bin"
 cp "$SRC_DATA/scripts.bin"     "$DESTDIR/data/scripts.bin"
 cp "$SRC_DATA/metadata.json"   "$DESTDIR/data/metadata.json"
 
-# Split audioremaster.bin if present. Store-only (-mx=0) since the input is
-# pre-compressed Ogg; LZMA wouldn't help and takes much longer. 90MB volumes
-# stay safely under GitHub's 100MB per-file limit.
+# -mx=0 since the input is already Ogg. 90MB volumes stay under GitHub's 100MB
+# file limit.
 rm -f "$DESTDIR"/audioremaster.7z.*
 if [[ -f "$SRC_DATA/audioremaster.bin" ]]; then
     (cd "$SRC_DATA" && 7z a -t7z -mx=0 -v90m "$DESTDIR/audioremaster.7z" audioremaster.bin >/dev/null)
     echo "audioremaster.7z parts:"; ls -l "$DESTDIR"/audioremaster.7z.*
 else
-    echo "audioremaster.bin not produced by -pack — skipping split archive"
+    echo "audioremaster.bin not produced by -pack, skipping split archive"
 fi
 
-# sonic3air ships no bundled libs; `libs/` is intentionally absent from the
-# shipped payload. If the build.txt verification step starts failing because
-# a NEEDED dep isn't on the system allowlist, add a libs/ stage here and
-# update registry.json's artifacts list.
+# No libs/ stage. If build.txt warns about a NEEDED lib, add one here and to
+# registry.json's artifacts.
 #
-# Other files in the port dir (cover.png, gameinfo.xml, port.json,
-# sonic.gptk, README.md, saves/, doc/BUILDING.md, config/mods/) are RHH
-# packaging, runtime state, or locally-customized (config/mods/classic-mode
-# has 3:2 aspect ratio tweaks). They are intentionally NOT synced — the
-# sync step in build_ports.yml only touches paths listed in the registry's
-# `artifacts` field, so everything else is preserved as-is.
+# config/mods/classic-mode carries local 3:2 aspect tweaks, and stays out of
+# the registry's artifacts.
 
 echo "Packaging complete."

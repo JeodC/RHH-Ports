@@ -33,22 +33,17 @@ get_res() {
     BASE_WIDTH=424
     BASE_HEIGHT=240
 
-    # Calculate integer scale factor for height
     SCALE=$(( DISPLAY_HEIGHT / BASE_HEIGHT ))
 
-    # Calculate scaled width
     SCALED_WIDTH=$(( BASE_WIDTH * SCALE ))
 
-    # If scaled width is too big for screen, reduce until it fits
     while [ $SCALED_WIDTH -gt $DISPLAY_WIDTH ]; do
         BASE_WIDTH=$(( BASE_WIDTH - 1 ))
         SCALED_WIDTH=$(( BASE_WIDTH * SCALE ))
     done
 
-    # Final internal width is base width after adjustment
     WIDTH=$BASE_WIDTH
 
-    # Update settings.ini
     if grep -q "^ScreenWidth=[0-9]\+" "$GAMEDIR/settings.ini"; then
         sed -i "s/^ScreenWidth=[0-9]\+/ScreenWidth=$WIDTH/" "$GAMEDIR/settings.ini"
     else
@@ -80,9 +75,7 @@ if [ -f "$GAMEDIR/mods.7z" ] && [ ! -d "$GAMEDIR/Scripts" ]; then
     fi
 fi
 
-# Only run the patcher when there's actually Origins work to do. Mobile
-# Data.rsdk users never need the patcher — engine loads their packed file
-# directly.
+# Only run the patcher when there's actually Origins work to do
 needs_patching=false
 [ -f "$GAMEDIR/SonicCDu.rsdk" ]  && needs_patching=true
 [ -f "$GAMEDIR/SCD_music.awb" ]  && needs_patching=true
@@ -111,13 +104,9 @@ elif [ ! -f "$GAMEDIR/Data.rsdk" ] && [ ! -f "$GAMEDIR/Data/Game/GameConfig.bin"
 fi
 
 # GameType must match the data source:
-#   Origins-extracted (loose Data/) -> GameType=1 (activates USE_ORIGINS
-#                                       script branches, lets the v3 engine's
-#                                       auto-detect find game.playMode)
-#   mobile Data.rsdk                -> GameType=0
-#
-# If both sources are present (user dropped both), point DataFile away from
-# the mobile rsdk so the loose Origins data wins.
+#   loose Origins Data/ -> GameType=1 (USE_ORIGINS branches; v3's auto-detect finds game.playMode)
+#   mobile Data.rsdk    -> GameType=0
+# Disabling Data.rsdk keeps the engine on the loose Data/ when both are present.
 GAMETYPE=0
 DATAFILE=Data.rsdk
 if [ -f "$GAMEDIR/Data/Game/GameConfig.bin" ]; then

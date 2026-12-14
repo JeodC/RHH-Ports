@@ -1,18 +1,12 @@
 set -euo pipefail
 source /root/buildtools/ports/harbourmasters/lib_build.sh
 
-# Project clone — fail fast on bad REPO_URL/REF.
 project_clone https://github.com/HarbourMasters/Shipwright.git
 pin_submodule torch main
 
-# SDL2 from source so libzip/tinyxml2/opus/etc link against modern SDL2 at
-# build time. We do NOT ship libSDL2-2.0.so.0 — every supported device
-# already provides one, often with device-specific patches. Shipping ours
-# via LD_LIBRARY_PATH would override those patches.
 build_sdl2
 
-# SDL2_net is required by BUILD_REMOTE_CONTROL (anchor multiplayer). Devices
-# do NOT reliably provide libSDL2_net-2.0.so.0 so we ship our build.
+# BUILD_REMOTE_CONTROL (Anchor) needs SDL2_net, and devices don't reliably ship it.
 build_sdl2_net
 
 build_libzip

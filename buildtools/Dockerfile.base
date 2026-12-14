@@ -1,7 +1,5 @@
 # Shared base image for all RHH-Ports aarch64 builds. Each port's
-# src/Dockerfile does `FROM rhh-base` and adds its own game-specific deps.
-# This file is built by buildtools/build_port.sh before any port's own
-# image; Docker's layer cache makes subsequent port builds very fast.
+# src/Dockerfile does `FROM rhh-base` and adds the game's deps.
 
 FROM ubuntu:focal
 
@@ -17,11 +15,9 @@ RUN apt install -y --no-install-recommends \
         build-essential git make cmake \
         pkg-config ninja-build
 
-# SDL2 subsystem dev headers. Ports build SDL 2.32 from source (focal's
-# libsdl2-dev is too old for most of the decomps we target) so that other
-# libs can link against a modern SDL2 at build time. The built SDL2 is NOT
-# shipped in any port zip — devices provide libSDL2-2.0.so.0 at runtime,
-# often with device-specific patches we'd clobber by shipping ours.
+# SDL2 subsystem dev headers. Ports build SDL 2.32 from source, since focal's
+# libsdl2-dev is too old for most decomps. It's for linking only: devices
+# provide a patched libSDL2-2.0.so.0, and no port zip ships ours.
 RUN apt install -y --no-install-recommends \
         libasound2-dev libpulse-dev \
         libaudio-dev libjack-dev libsndio-dev libx11-dev libxext-dev \

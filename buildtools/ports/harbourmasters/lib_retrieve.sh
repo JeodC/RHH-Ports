@@ -5,15 +5,15 @@
 # cwd = RHH-Ports repo root.
 #
 # Provides:
-#   retrieve_init                — set up SRCDIR/DESTDIR/PROJECT_BUILD/PROJECT_SRC
-#   copy_binary                  — copy the main port binary from build dir
-#   copy_o2r                     — copy the generated .o2r (warn if missing)
-#   copy_extra                   — copy any extra build-dir file (e.g. gamecontrollerdb.txt)
-#   package_source_zip           — zip paths straight out of the project source tree
-#   package_build_zip            — zip paths from a directory inside the build tree
-#   replace_libs                 — replace DESTDIR/libs with PROJECT_BUILD/libs
-#   package_soh_extractor_zip    — SoH/2s2h-style assets/extractor.zip
-#   package_torch_assets         — Torch-style tools/torch + tools/assets.zip + tools/config.yml
+#   retrieve_init                set up SRCDIR/DESTDIR/PROJECT_BUILD/PROJECT_SRC
+#   copy_binary                  copy the main port binary from build dir
+#   copy_o2r                     copy the generated .o2r (warn if missing)
+#   copy_extra                   copy any extra build-dir file (e.g. gamecontrollerdb.txt)
+#   package_source_zip           zip paths straight out of the project source tree
+#   package_build_zip            zip paths from a directory inside the build tree
+#   replace_libs                 replace DESTDIR/libs with PROJECT_BUILD/libs
+#   package_soh_extractor_zip    SoH/2s2h-style assets/extractor.zip
+#   package_torch_assets         Torch-style tools/torch + tools/assets.zip + tools/config.yml
 
 set -e
 
@@ -47,9 +47,7 @@ copy_binary() {
 }
 
 # copy_binary_opt <build-relative-path>
-#   Same as copy_binary, but only warns if the file is missing (used for
-#   optional debug artifacts like Spaghettify.pdb that some upstream cmake
-#   configs may stop producing).
+#   Same as copy_binary, but skips a missing file (Spaghettify.pdb).
 copy_binary_opt() {
     local rel=$1
     local src="$PROJECT_BUILD/$rel"

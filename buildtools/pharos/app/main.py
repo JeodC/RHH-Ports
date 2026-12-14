@@ -9,9 +9,7 @@ import sys
 
 from config import DATA_DIR
 
-# Minimal CFWs (Knulli) ship Python without CA certs in OpenSSL's default
-# search path, so HTTPS requests fail with CERTIFICATE_VERIFY_FAILED. Point
-# urllib + ssl at our bundled certifi store before anything tries to fetch.
+# Minimal CFWs (Knulli) have no CA certs in OpenSSL's default path
 import certifi
 
 os.environ.setdefault("SSL_CERT_FILE", certifi.where())
@@ -103,7 +101,6 @@ def main() -> None:
         pharos = Pharos()
         pharos.start()
 
-        # Optional: memory leak debug
         check_leaks = _leak_checker() if os.getenv("DEBUG_MEMORY") else None
 
         while pharos.running:

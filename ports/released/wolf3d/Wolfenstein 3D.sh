@@ -55,7 +55,7 @@ $ESUDO chmod +xwr -R $GAMEDIR/*
 export LD_LIBRARY_PATH="$GAMEDIR/libs:$LD_LIBRARY_PATH"
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export TEXTINPUTINTERACTIVE="Y"        # enables interactive text input mode
-export TEXTINPUTNOAUTOCAPITALS="Y"     # disables automatic capitalisation of first letter of words in interactive text input mode
+export TEXTINPUTNOAUTOCAPITALS="Y"     # disables automatic capitalization of first letter of words in interactive text input mode
 export TEXTINPUTADDEXTRASYMBOLS="Y"    # enables additional symbols for interactive text input
 
 # Convert all files in iwads and mods folders to lowercase
@@ -100,7 +100,6 @@ else
     sed -i "s|^BaseDataPaths = .*|BaseDataPaths = \"$FOLDER;./data\";|" "$CONFIG"
 fi
 
-# Function to convert a string to lowercase
 to_lower() {
     echo "$1" | tr '[:upper:]' '[:lower:]'
 }

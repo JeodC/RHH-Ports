@@ -36,7 +36,7 @@ cd $GAMEDIR
 #   source "${controlfolder}/libgl_default.txt"
 # fi
 
-# Check for runtime, ask harbourmaster to fetch if missing
+# Check for runtime
 if [ ! -f "$solarus_file" ]; then
   if [ ! -f "$controlfolder/harbourmaster" ]; then
     pm_message "This port requires the latest version of PortMaster."
@@ -47,13 +47,13 @@ if [ ! -f "$solarus_file" ]; then
   $ESUDO $controlfolder/harbourmaster --quiet --no-check runtime_check "${runtime}.squashfs"
 fi
 
-# Mount Solarus runtime
+# Setup Solarus
 $ESUDO mkdir -p "$solarus_dir"
 $ESUDO umount "$solarus_file" 2>/dev/null || true
 $ESUDO mount "$solarus_file" "$solarus_dir"
 PATH="$solarus_dir:$PATH"
 
-# Run the game (the .solarus quest file ships alongside in $GAMEDIR)
+# Run the game
 $GPTOKEYB "$runtime" -c "game.gptk" &
 pm_platform_helper "$runtime" > /dev/null
 "$runtime" $GAMEDIR/*.solarus

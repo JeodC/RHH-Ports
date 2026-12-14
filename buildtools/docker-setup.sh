@@ -1,14 +1,11 @@
 #!/bin/bash
 set -e
 
-# Shared Docker setup driver used by buildtools/build_port.sh for every port.
-# Builds the port's per-port image (which extends rhh-base) and starts a
-# long-running container for `docker exec` to target.
+# Builds the port's image and starts a long-running container for build_port.sh
+# to `docker exec` into.
 #
 # Usage: docker-setup.sh <container-name>
-#   The current working directory must contain the port's src/ files already
-#   staged there by build_port.sh (Dockerfile, build.txt, retrieve-products.txt).
-#   The rhh-base image must already exist; build_port.sh ensures this.
+#   Run from the staging dir build_port.sh fills with the port's src/ files.
 
 NAME=$1
 ARCH=aarch64

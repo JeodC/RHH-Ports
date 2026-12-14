@@ -89,7 +89,6 @@ zip_archive() {
     fi
 }
 
-# Cleanup function
 cleanup() {
     rm -rf "$TMPDIR"
 }
@@ -104,7 +103,6 @@ process_game() {
     zip_archive || { cleanup; return 1; }
 }
 
-# Call the function
 if ! process_game; then
     [ -z "$FAIL_MSG_SET" ] && emit_fail_msg "Patching failed. Report on the RHH-Ports GitHub with patcherr.txt."
     echo "Patching process failed!"
@@ -113,5 +111,4 @@ else
     echo "Patching process complete!"
 fi
 
-# Always run cleanup at the end
 cleanup

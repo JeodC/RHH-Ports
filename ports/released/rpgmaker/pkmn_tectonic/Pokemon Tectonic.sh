@@ -41,14 +41,11 @@ fi
 # Make directories
 mkdir -p "$GAMEDIR/config"
 
-# stdlib lives inside the runtime. Drop any pre-runtime extracted copy
-# first so the bind mount lands cleanly, then bind into $GAMEDIR.
+# stdlib is in the runtime. Delete a copy extracted by older versions, then bind it.
 [ -e "$GAMEDIR/stdlib" ] && [ ! -L "$GAMEDIR/stdlib" ] && rm -rf "$GAMEDIR/stdlib"
 bind_directories "$GAMEDIR/stdlib" "$MKXPZ/stdlib"
 
-# Exports — LD_LIBRARY_PATH is deferred until just before mkxp-z runs.
-# Backgrounded gptokeyb inherits its env at fork time, and runtime libs
-# in its LD path confuse gptokeyb's dependency chain.
+# Exports
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export XDG_DATA_HOME="$GAMEDIR/config"
 export LC_ALL=C
@@ -130,8 +127,7 @@ if [ -e "$PM_PIPE" ] && command -v PortMasterDialogExit >/dev/null 2>&1; then
     PortMasterDialogExit
 fi
 
-# Gptk — launched with stock LD path so its hotkey/kill logic isn't
-# broken by our runtime libs
+# Start gptokeyb before the runtime libs go on LD_LIBRARY_PATH. They break its hotkey/kill logic.
 $GPTOKEYB "mkxp-z.aarch64" -c "$GAMEDIR/tectonic.gptk" &
 pm_platform_helper "$MKXPZ/mkxp-z.aarch64" >/dev/null
 

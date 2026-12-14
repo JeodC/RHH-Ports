@@ -41,12 +41,11 @@ fi
 # Make directories
 mkdir -p "$GAMEDIR/config"
 
-# stdlib lives inside the runtime. Drop any pre-runtime extracted copy
-# first so the bind mount lands cleanly, then bind into $GAMEDIR.
+# stdlib is in the runtime. Delete a copy extracted by older versions, then bind it.
 [ -e "$GAMEDIR/stdlib" ] && [ ! -L "$GAMEDIR/stdlib" ] && rm -rf "$GAMEDIR/stdlib"
 bind_directories "$GAMEDIR/stdlib" "$MKXPZ/stdlib"
 
-# Exports — LD_LIBRARY_PATH deferred until just before mkxp-z runs
+# Exports
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export XDG_DATA_HOME="$GAMEDIR/config"
 export LC_ALL=C
@@ -107,8 +106,7 @@ if ls "$GAMEDIR"/*.zip 1> /dev/null 2>&1; then
     fi
 fi
 
-# Gptk — launched with stock LD path so its hotkey/kill logic isn't
-# broken by our runtime libs
+# Start gptokeyb before the runtime libs go on LD_LIBRARY_PATH. They break its hotkey/kill logic.
 $GPTOKEYB "mkxp-z.aarch64" -c "./fireash.gptk" &
 pm_platform_helper "$MKXPZ/mkxp-z.aarch64" >/dev/null
 

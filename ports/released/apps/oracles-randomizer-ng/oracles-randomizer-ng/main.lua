@@ -23,7 +23,7 @@ local selectedOption = 1
 -- Font globals
 local referenceWidth = 1050
 local referenceHeight = 900
-local normalColor = {0.5, 0.5, 0.5, 1}  -- Grey for non-selected
+local normalColor = {0.5, 0.5, 0.5, 1}  -- Gray for non-selected
 local selectedColor = {1, 1, 1, 1}      -- White for selected
 local menuFont
 
@@ -81,7 +81,6 @@ local inputCooldown = 0.2
 local timeSinceLastInput = 0
 local isAPressed = false
 
--- Initialize display
 function setupWindow()
     love.window.setTitle("Minilauncher")
     love.window.setFullscreen(true, "desktop")
@@ -96,17 +95,13 @@ function love.draw()
     fadeScreen(fadeParams.fadeType)
 end
 
--- Load background music
 function loadMusic()
-    -- Stop the background music if it's playing
     if backgroundMusic and backgroundMusic:isPlaying() then
         love.audio.stop(backgroundMusic)
     end
 
-    -- Load a specific music file
     backgroundMusic = love.audio.newSource("launcher/assets/audio/music/menu.ogg", "stream")
 
-    -- Set the music to loop and play it if it is not nil
     if backgroundMusic then
         backgroundMusic:setLooping(true)
         love.audio.play(backgroundMusic)
@@ -119,7 +114,6 @@ function fadeOutBackgroundMusic()
     if backgroundMusic and backgroundMusic:isPlaying() then
         local initialVolume = backgroundMusic:getVolume()
 
-        -- Perform gradual volume reduction
         local startTime = love.timer.getTime()
         local elapsedTime = 0
 
@@ -136,7 +130,6 @@ function fadeOutBackgroundMusic()
     end
 end
 	
--- Play UI sounds
 function playUISound(actionType)
     local soundMapping = {
         toggle = "launcher/assets/audio/fx/toggle.ogg",
@@ -150,9 +143,7 @@ function playUISound(actionType)
     end
 end
 
--- Handle fade effect
 function fadeScreen(fadeDirection)
-    -- Handle fade effect
     fadeParams.fadeTimer = fadeParams.fadeTimer + 1
     local progress = fadeParams.fadeTimer / fadeParams.fadeDurationFrames
 
@@ -180,17 +171,14 @@ function fadeScreen(fadeDirection)
         love.event.quit()
     end
 
-    love.graphics.setColor(1, 1, 1, 1)  -- Reset color to white
+    love.graphics.setColor(1, 1, 1, 1)
 end
 
--- Draw background
 function loadBackground()
-    -- Release previously loaded images (if any)
     if bg then
         bg:release()
     end
 
-    -- Load the background image
     bg = love.graphics.newImage("launcher/assets/oraclesbg.png")
 end
 
@@ -201,7 +189,6 @@ function drawBackground()
 
     local windowWidth, windowHeight = love.graphics.getDimensions()
 
-    -- Stretch the background to fit the entire screen
     love.graphics.draw(bg, 0, 0, 0, windowWidth / bg:getWidth(), windowHeight / bg:getHeight())
 end
 
@@ -226,13 +213,11 @@ end
 -------------------------------------------------------------------------------------------
 -- INPUT HANDLING -------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------
--- Main input handler (default menu)
 function handleInput()
     local gamepad = love.joystick.getJoysticks()[1]
     handleDefaultMenuInput(gamepad)
 end
 
--- Default menu input handler
 function handleDefaultMenuInput(gamepad)
     if timeSinceLastInput >= inputCooldown then
         if love.keyboard.isDown("up") or (gamepad and gamepad:isGamepadDown("dpup")) then
@@ -286,7 +271,6 @@ function selectLeftColumnOption()
     elseif selectedOption == generateIndex then
         -- already leftmost, do nothing
     else
-        -- existing left column logic
         local itemsPerColumn = math.ceil((totalItems - 2) / 2)
         local leftColumnCount = itemsPerColumn
         local rightColumnCount = (totalItems - 2) - leftColumnCount
@@ -314,7 +298,6 @@ function selectRightColumnOption()
     elseif selectedOption == exitIndex then
         -- already rightmost, do nothing
     else
-        -- existing right column logic
         local itemsPerColumn = math.ceil((totalItems - 2) / 2)
         local leftColumnCount = itemsPerColumn
         local rightColumnCount = (totalItems - 2) - leftColumnCount
@@ -331,7 +314,6 @@ function selectRightColumnOption()
     timeSinceLastInput = 0
 end
 
--- Select previous option (upward movement)
 function selectPreviousOption()
     selectedOption = selectedOption - 1
     if selectedOption < 1 then
@@ -340,7 +322,6 @@ function selectPreviousOption()
     timeSinceLastInput = 0
 end
 
--- Select next option (downward movement)
 function selectNextOption()
     selectedOption = selectedOption + 1
     if selectedOption > #menus[selectedMenu] then
@@ -349,7 +330,6 @@ function selectNextOption()
     timeSinceLastInput = 0
 end
 
--- Select radio option
 function selectRadioOption()
     timeSinceLastInput = 0
 end
@@ -358,17 +338,15 @@ end
 -- DRAW MENU -------------------------------------------------------------------------
 --------------------------------------------------------------------------------------
 function drawMenu()
-    love.graphics.setColor(1, 1, 1, 1)  -- Reset color to white
+    love.graphics.setColor(1, 1, 1, 1)
     local windowHeight = love.graphics.getHeight()
     local windowWidth = love.graphics.getWidth()
     
-    -- Calculate scale factor based on reference resolution
     local scaleFactor = math.min(windowWidth / referenceWidth, windowHeight / referenceHeight)
     
-    -- Calculate positioning
     local optionYStart = windowHeight * menuPositionYPercentage
-    local optionSpacing = menuFont:getHeight() * 1.2 * scaleFactor  -- Keep reduced spacing
-    local radioButtonSize = 20 * scaleFactor  -- Scaled radio button size
+    local optionSpacing = menuFont:getHeight() * 1.2 * scaleFactor
+    local radioButtonSize = 20 * scaleFactor
     local radioButtonSpacing = 10 * scaleFactor  -- Space between circle and text
     
     -- Calculate items per column (exclude Generate and Exit)
@@ -388,7 +366,6 @@ function drawMenu()
     local leftColumnX = (windowWidth * menuPositionXPercentage - columnWidth) / 2
     local rightColumnX = leftColumnX + columnWidth + (20 * scaleFactor)
     
-    -- Define yellow color for toggled options
     local toggledColor = {1, 1, 0, 1}  -- Yellow for toggled-on options
     
     -- Draw menu options in two columns (exclude Generate and Exit)
@@ -415,12 +392,11 @@ function drawMenu()
             local y = optionY + i * optionSpacing
             local textH = menuFont:getHeight()
             
-            -- Set color: yellow if toggled, white if selected, grey otherwise
+            -- Set color: yellow if toggled, white if selected, gray otherwise
             local isSelected = (index == selectedOption)
             local isToggled = type(option) == "table" and ((option.label == "Music" and option.value ~= "off") or (option.label ~= "Music" and option.value == true))
             love.graphics.setColor(isSelected and selectedColor or (isToggled and toggledColor or normalColor))
             
-            -- Draw radio circle
             local circleX = leftColumnX + radioButtonSize / 2
             local circleY = y + textH / 2
             local radius = radioButtonSize / 2
@@ -430,7 +406,6 @@ function drawMenu()
                 love.graphics.circle("fill", circleX, circleY, radius * 0.6)
             end
             
-            -- Draw label
             love.graphics.print(displayLabel, leftColumnX + radioButtonSize + radioButtonSpacing, y)
         end
         
@@ -456,12 +431,11 @@ function drawMenu()
             local y = optionY + i * optionSpacing
             local textH = menuFont:getHeight()
             
-            -- Set color: yellow if toggled, white if selected, grey otherwise
+            -- Set color: yellow if toggled, white if selected, gray otherwise
             local isSelected = (rightIndex == selectedOption)
             local isToggled = type(option) == "table" and ((option.label == "Music" and option.value ~= "off") or (option.label ~= "Music" and option.value == true))
             love.graphics.setColor(isSelected and selectedColor or (isToggled and toggledColor or normalColor))
             
-            -- Draw radio circle
             local circleX = rightColumnX + radioButtonSize / 2
             local circleY = y + textH / 2
             local radius = radioButtonSize / 2
@@ -471,7 +445,6 @@ function drawMenu()
                 love.graphics.circle("fill", circleX, circleY, radius * 0.6)
             end
             
-            -- Draw label
             love.graphics.print(displayLabel, rightColumnX + radioButtonSize + radioButtonSpacing, y)
         end
     end
@@ -498,48 +471,38 @@ function drawMenu()
         love.graphics.print(exitOption.label, windowWidth / 1.25, y)
     end
 
-    love.graphics.setColor(1, 1, 1, 1)  -- Reset color
+    love.graphics.setColor(1, 1, 1, 1)
 end
 
--- Draw the radio buttons
 function drawRadioButtons()
     love.graphics.setColor(1, 1, 1, 1)
     local windowWidth, windowHeight = love.graphics.getDimensions()
 
-    -- Calculate scale factor based on current window size
     local scaleFactor = math.min(windowWidth / referenceWidth, windowHeight / referenceHeight)
 
-    -- Adjust button sizes and spacing using scale factor
     local radioButtonSize = radioButtonBaseSize * scaleFactor
     local radioButtonSpacing = radioButtonBaseSpacing * scaleFactor
     local radioButtonLabelOffset = radioButtonBaseLabelOffset * scaleFactor
 
-    -- Set font size dynamically
-    local fontSize = radioButtonSize * 0.8  -- Font size relative to button size
+    local fontSize = radioButtonSize * 0.8
     local radioFont = love.graphics.newFont(fontSize)
     love.graphics.setFont(radioFont)
 
-    -- Calculate the base X position for the first radio button
     local radioX = windowWidth * radioButtonXPercentage
     local radioY = windowHeight * radioButtonYPercentage
 
-    -- Draw each radio button and its label
     for i, label in ipairs({"Ages", "Seasons"}) do
         local buttonX = radioX + (i - 1) * (radioButtonSize + radioButtonSpacing)
 
-        -- Draw outer circle
         love.graphics.circle("line", buttonX, radioY, radioButtonSize / 2)
 
-        -- Draw filled inner circle if selected
         if selectedRadioOption == i then
             love.graphics.circle("fill", buttonX, radioY, radioButtonSize / 4)
         end
 
-        -- Draw the label next to the radio button
         love.graphics.print(label, buttonX + radioButtonLabelOffset, radioY - fontSize / 2)
     end
 
-    -- Draw the instruction text below the buttons
     local helpText = "Use L/R to select a game to randomize"
     local helpTextWidth = radioFont:getWidth(helpText)
     local buttonsWidth = #({"Ages", "Seasons"}) * (radioButtonSize + radioButtonSpacing) - radioButtonSpacing
@@ -650,7 +613,6 @@ function generateOptions()
     local musicOption = menus[selectedMenu][6]  -- Music index
     lines[#lines + 1] = 'music="' .. musicOption.value .. '"'
 
-    -- Write options.ini with newline at the end
     local file = io.open(selectedGameFile, "w")
     if file then
         file:write(table.concat(lines, "\n") .. "\n")
@@ -659,7 +621,6 @@ function generateOptions()
         print("Error: Cannot write to " .. selectedGameFile)
     end
 
-    -- Write selected radio option to radio.txt
     local fileRadio = io.open(radioFile, "w")
     if fileRadio then
         fileRadio:write(tostring(selectedRadioOption))
@@ -668,7 +629,6 @@ function generateOptions()
         print("Error: Cannot write to " .. radioFile)
     end
 
-    -- Fade out background music and start fade
     fadeOutBackgroundMusic()
     fadeParams.fadeTimer = 0
     fadeParams.fadeType = "out"
@@ -679,7 +639,6 @@ end
 -------------------------------------------------------------------------------------------
 -- UPDATE LOGIC ---------------------------------------------------------------------------
 -------------------------------------------------------------------------------------------
--- Main update function
 function love.update(dt)
     timeSinceLastInput = timeSinceLastInput + dt
     if timeSinceLastInput >= inputCooldown then

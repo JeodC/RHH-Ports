@@ -7,9 +7,8 @@ on:
       - 'runtimes/*.squashfs.md5'
   workflow_dispatch:
   workflow_run:
-    # The push trigger above doesn't fire for pushes made by the default
-    # GITHUB_TOKEN (GitHub suppresses this to prevent workflow recursion),
-    # so any workflow that commits runtime payloads must be chained here.
+    # Pushes made with GITHUB_TOKEN don't fire the push trigger, so workflows
+    # that commit runtimes chain in here.
     workflows: ["Build Runtimes"]
     types: [completed]
 
@@ -37,7 +36,7 @@ jobs:
               --title "Runtimes" \
               --notes "Squashfs runtimes for ports (auto-updated)"
 
-      - name: Sync runtimes/ ↔ release
+      - name: Sync runtimes/ with release
         run: |
           set -euo pipefail
 
@@ -78,7 +77,7 @@ jobs:
               continue
             fi
             if [ -n "$remote_digest" ]; then
-              echo "Replacing $name (remote: $remote_digest → local: $local_digest)"
+              echo "Replacing $name (remote: $remote_digest -> local: $local_digest)"
             else
               echo "Uploading new $name ($local_digest)"
             fi

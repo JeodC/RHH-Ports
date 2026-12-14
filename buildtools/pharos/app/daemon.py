@@ -1,23 +1,6 @@
 #!/usr/bin/env python3
 """
 pharos-daemon - background update-checker for Pharos.
-
-Event-driven: initial check on startup, then sleeps until SIGHUP (fired by
-the ES game-end script). On wake, re-checks Pharos's manifest against each
-repo's catalog and fires one ES notification for outdated ports.
-Dedup state is in /tmp, so a reboot re-shows the toast.
-
-Supported daemon hosts: the 'systemd' bucket (LibreELEC family - ROCKNIX,
-AmberELEC, JELOS, EmuELEC, UnofficialOS) and 'userland' bucket (Batocera
-family - Knulli, Batocera, REGLinux). MuOS is detected for logging but has
-no notification backend (MuOS users invoke Pharos directly).
-
-Usage (the Service installer handles this; direct invocation is for
-diagnostics):
-  pharos-daemon                   # daemon loop
-  pharos-daemon --once            # single check + exit
-  pharos-daemon --install-module  # restore the ES Tools entry + exit
-  pharos-daemon --verbose         # echo logs to stderr
 """
 
 from __future__ import annotations
@@ -44,15 +27,13 @@ from language import apply_language
 from sources import catalog_entries, catalog_urls, is_portmaster, read_sources
 from strings import UI_STRINGS
 
-# Minimal CFWs (Knulli) lack CA certs in OpenSSL's default path, so HTTPS
-# fails with CERTIFICATE_VERIFY_FAILED. Point ssl at our bundled certifi store.
+# Minimal CFWs (Knulli) have no CA certs in OpenSSL's default path
 import certifi
 
 os.environ.setdefault("SSL_CERT_FILE", certifi.where())
 os.environ.setdefault("REQUESTS_CA_BUNDLE", certifi.where())
 
-# Ignore SIGHUP at import time: the default SIG_DFL would terminate the
-# process if a game-end SIGHUP lands before daemon_loop installs its handler.
+# SIGHUP's default kills the process, and one can arrive before daemon_loop sets a handler
 signal.signal(signal.SIGHUP, signal.SIG_IGN)
 
 # ----------------------------------------------------------------------
@@ -69,8 +50,7 @@ LOG_FILE = INSTALL_DIR / "logs" / "daemon.log"
 PID_FILE.parent.mkdir(parents=True, exist_ok=True)
 LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-# Minimum gap between GitHub fetches; rate-limits SIGHUP storms (back-to-back
-# game-end events) from hammering the API.
+# Rate limit, since every game end sends a SIGHUP
 MIN_FETCH_INTERVAL_S = 300
 
 RETRY_BACKOFF_INITIAL = 5
@@ -82,14 +62,10 @@ GITHUB_HTTP_TIMEOUT = 10
 # ----------------------------------------------------------------------
 _verbose = False
 
-# Rotate daemon.log at this size, keeping a single .1 backup.
 LOG_MAX_BYTES = 256 * 1024
 
 
 def _rotate_log_if_needed() -> None:
-    """Roll LOG_FILE -> LOG_FILE.1 once it exceeds LOG_MAX_BYTES. Size-based
-    rotation (vs. truncate-on-every-start) keeps a restart storm visible instead
-    of each respawn erasing the prior crash."""
     try:
         if LOG_FILE.stat().st_size < LOG_MAX_BYTES:
             return
@@ -147,9 +123,7 @@ def notify(cfw: str, message: str) -> bool:
     return False
 
 
-# If there's a modules dir (used for Tools menu in ES),
-# add a Pharos launch script there if the daemon is in use.
-MODULES_DIR = Path("/storage/.config/modules")
+MODULES_DIR = Path("/storage/.config/modules")  # ES's Tools menu
 MODULE_SCRIPT = MODULES_DIR / "Start Pharos.sh"
 MODULE_GAMELIST = MODULES_DIR / "gamelist.xml"
 MODULE_IMAGE = MODULES_DIR / "images" / "pharos.svg"
@@ -183,8 +157,6 @@ _GAMELIST_ENTRY = """    <game>
 
 
 def ensure_es_module() -> None:
-    """Idempotently install 'Start Pharos.sh' + its gamelist.xml entry into
-    the ES modules dir. No-op on CFWs without /storage/.config/modules."""
     if not MODULES_DIR.is_dir():
         return
     try:
@@ -220,16 +192,11 @@ def ensure_es_module() -> None:
 # ----------------------------------------------------------------------
 # Update check
 # ----------------------------------------------------------------------
-# Transport-level failures (URLError/timeout/OSError) within one run_check
-# pass. HTTPError isn't counted - the network worked, the server said no. Lets
-# the caller distinguish "nothing changed" from "network was down".
+# HTTPErrors don't count, since the network worked
 _network_errors_this_pass = 0
 
 
 def _http_get(url: str, timeout: int = GITHUB_HTTP_TIMEOUT) -> bytes | None:
-    """Fetch a URL. 200 -> bytes; 404 -> silent None; other HTTP errors -> WARN
-    + None. Transport failures also bump _network_errors_this_pass so
-    daemon_loop schedules a retry."""
     global _network_errors_this_pass
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "PharosDaemon/1.0"})
@@ -246,9 +213,7 @@ def _http_get(url: str, timeout: int = GITHUB_HTTP_TIMEOUT) -> bytes | None:
 
 
 def load_local_manifest() -> tuple[dict[str, str], dict[str, str], dict[str, str], set[str]]:
-    """Returns ({name: md5}, {name: title}, {name: repo}, {muted_names}) for
-    Pharos-tracked ports. Names are extensionless; `repo` is empty for legacy
-    entries; `muted` defaults False."""
+    """Returns ({name: md5}, {name: title}, {name: repo}, {muted names}) of the installed ports"""
     if not MANIFEST_PATH.exists():
         log("INFO", f"manifest not found at {MANIFEST_PATH}")
         return {}, {}, {}, set()
@@ -285,7 +250,6 @@ def load_local_manifest() -> tuple[dict[str, str], dict[str, str], dict[str, str
 
 
 def parse_sources() -> list[str]:
-    """Returns the repo slugs in sources.json."""
     try:
         return read_sources(SOURCES_PATH, warn=lambda msg: log("WARN", msg))
     except (OSError, ValueError) as e:
@@ -294,9 +258,7 @@ def parse_sources() -> list[str]:
 
 
 def fetch_remote_md5s(slug: str) -> tuple[dict[str, str], dict[str, str]]:
-    """Returns ({name: md5}, {name: title}) from a repo's catalog.
-    Names stripped of .zip to match the local manifest. Wine bottle repos
-    (winecask.json) are out of scope - Pharos handles those itself."""
+    """Returns ({name: md5}, {name: title}) from a repo's ports.json"""
     for url in catalog_urls(slug):
         raw = _http_get(url)
         if raw is None:
@@ -321,15 +283,7 @@ def fetch_remote_md5s(slug: str) -> tuple[dict[str, str], dict[str, str]]:
 
 
 def find_outdated(local: dict[str, str], local_repos: dict[str, str]) -> tuple[list[str], dict[str, str]]:
-    """Returns (sorted outdated names, remote-title fallback dict).
-
-    Per-port:
-      - local_repos[name] set (a slug): authoritative, only that repo's
-        ports.json can mark it outdated.
-      - empty (legacy entry): match-any across every sources.json repo but
-        PortMaster's, which are newer than those entries; outdated only when no
-        repo publishes the local md5.
-    """
+    """Returns (sorted outdated names, {name: title} from the catalogs)"""
     repos_in_sources = parse_sources()
     fetched: dict[str, tuple[dict[str, str], dict[str, str]]] = {}
 
@@ -351,6 +305,7 @@ def find_outdated(local: dict[str, str], local_repos: dict[str, str]) -> tuple[l
             if titles.get(name):
                 remote_titles.setdefault(name, titles[name])
         else:
+            # Older entries have no repo, and PortMaster wasn't a source back then
             seen: set[str] = set()
             for slug in repos_in_sources:
                 if is_portmaster(slug):
@@ -374,8 +329,7 @@ def format_message(outdated: Iterable[str], titles: dict[str, str]) -> str:
 
 
 # ----------------------------------------------------------------------
-# Notify-state dedup (tmpfs-backed: survives in-session restarts, cleared
-# on reboot - so reboot re-shows the toast, mid-session respawns stay silent)
+# Notify dedup, kept across daemon restarts but not reboots
 # ----------------------------------------------------------------------
 def _outdated_hash(items: Iterable[str]) -> str:
     return hashlib.sha256(",".join(sorted(items)).encode("utf-8")).hexdigest()
@@ -405,8 +359,6 @@ _state_cache: dict = _load_state()
 # ----------------------------------------------------------------------
 # Memory trim
 # ----------------------------------------------------------------------
-# Resolve libc once; malloc_trim lets glibc hand freed arenas back to the OS.
-# None on musl / anywhere libc.so.6 isn't loadable - trim degrades to gc only.
 try:
     _libc = ctypes.CDLL("libc.so.6")
 except OSError:
@@ -414,9 +366,7 @@ except OSError:
 
 
 def _trim_memory() -> None:
-    """Return freed heap to the OS after a check. glibc holds run_check's
-    ports.json high-water mark reserved across the long idle that follows, so
-    gc.collect() drops the Python objects and malloc_trim releases the arenas."""
+    """Gives a check's memory back to the OS, which glibc would hold through the idle"""
     gc.collect()
     if _libc is not None:
         try:
@@ -454,13 +404,7 @@ def ensure_device_override(settings: dict) -> None:
 # Main check
 # ----------------------------------------------------------------------
 def run_check() -> tuple[bool, bool]:
-    """One check + notify pass. Returns (settled, network_failed).
-
-    settled        - False on notify failure (caller may retry), else True.
-    network_failed - True if any HTTP fetch hit a transport error. Independent
-                     of settled - caller schedules a retry alarm so updates
-                     aren't missed when the boot-time network was down.
-    """
+    """Returns (settled, network_failed), settled False if notifying failed"""
     global _network_errors_this_pass
     _network_errors_this_pass = 0
 
@@ -474,8 +418,7 @@ def run_check() -> tuple[bool, bool]:
         log("INFO", "manifest empty; nothing tracked")
         return True, False
 
-    # Strip muted ports up front - invisible to the rest of the pipeline,
-    # including dedup, so unmuting later genuinely re-fires.
+    # Before the dedup hash, so unmuting a port notifies again
     if muted:
         log("INFO", f"{len(muted)} port(s) muted: {sorted(muted)}")
         local_md5s = {n: m for n, m in local_md5s.items() if n not in muted}
@@ -515,31 +458,21 @@ def run_check() -> tuple[bool, bool]:
 # ----------------------------------------------------------------------
 # Daemon loop + signals
 # ----------------------------------------------------------------------
-_pending = False  # SIGHUP arrived inside rate-limit window; SIGALRM scheduled for window-end
-_retrying = False  # last check hit network errors; SIGALRM scheduled for ~60s retry
+_pending = False  # a SIGHUP came too soon, and SIGALRM will run the check
+_retrying = False  # the last check had network errors, and SIGALRM will retry
 
-# Network-retry interval. Shorter than MIN_FETCH_INTERVAL_S to recover quickly
-# from a boot-time network race rather than wait the full rate-limit window.
+# The boot check can run before the network is up
 NETWORK_RETRY_S = 60
 
-# Which primitive backs _wait_for_wake. signal.sigsuspend is absent in
-# python:3.11-slim-bullseye, the image the daemon is frozen in, so using it
-# raised AttributeError on the first wait and crash-looped. sigwaitinfo /
-# sigtimedwait are present and dequeue a blocked signal synchronously, with no
-# handler race. If neither exists we degrade to a periodic poll.
+# signal.sigsuspend is missing in python:3.11-slim-bullseye, the image the daemon is frozen in
 _HAVE_SIGWAITINFO = hasattr(signal, "sigwaitinfo")
 _HAVE_SIGTIMEDWAIT = hasattr(signal, "sigtimedwait")
 
-# sigtimedwait re-wait quantum / poll-fallback interval.
 _WAIT_POLL_S = 3600
 
 
 def _on_wake(_signum, _frame) -> None:
-    """No-op. Wake signals are blocked and consumed synchronously by
-    _wait_for_wake, so this never runs. It exists only to give them a
-    non-SIG_IGN disposition - a blocked signal set to 'ignore' is discarded
-    rather than made pending, so the wait would never see it."""
-    # Intentionally empty.
+    """Never runs. A blocked signal set to SIG_IGN is dropped instead of left pending"""
 
 
 def _on_sigterm(_signum, _frame) -> None:
@@ -548,33 +481,20 @@ def _on_sigterm(_signum, _frame) -> None:
 
 
 def _wait_for_wake(wake_signals: set[int]) -> None:
-    """Block until a wake signal (SIGHUP/SIGALRM) arrives, then consume it.
-
-    Blocked in daemon_loop, wake signals queue as pending and are dequeued here
-    without invoking a handler - closing the race where a signal lands between a
-    'did we wake?' check and the wait. SIGTERM/SIGINT stay unblocked and
-    interrupt this call (InterruptedError)."""
     try:
         if _HAVE_SIGWAITINFO:
             signal.sigwaitinfo(wake_signals)
         elif _HAVE_SIGTIMEDWAIT:
-            # Re-wait on timeout (None) so this blocks until a real signal.
             while signal.sigtimedwait(wake_signals, _WAIT_POLL_S) is None:
                 pass
         else:
-            # No synchronous signal-wait on this build. SIGHUP won't wake us
-            # promptly, but the loop's periodic re-check still catches updates.
             time.sleep(_WAIT_POLL_S)
     except InterruptedError:
         pass
 
 
 def _is_our_daemon(pid: int) -> bool:
-    """Cross-check that /proc/<pid> is actually a Pharos daemon, not an
-    unrelated process the kernel reassigned our old PID to (PID reuse).
-    Compares /proc/<pid>/comm against /proc/self/comm to cover renamed binaries
-    and PyInstaller temp prefixes. Returns True if /proc isn't usable - keeps
-    the conservative "don't start over a live PID" behavior."""
+    """False when another program has reused the PID, True if /proc can't tell"""
     comm_file = Path(f"/proc/{pid}/comm")
     if not comm_file.exists():
         return True
@@ -585,7 +505,6 @@ def _is_our_daemon(pid: int) -> bool:
     try:
         our_comm = Path("/proc/self/comm").read_text().strip()
     except OSError:
-        # Fall back to the literal binary name if /proc/self is unreadable.
         our_comm = "pharos-daemon"
     return their_comm == our_comm
 
@@ -595,8 +514,6 @@ def write_pidfile() -> None:
         try:
             old = int(PID_FILE.read_text().strip())
             os.kill(old, 0)
-            # Process exists; cross-check it's ours before refusing to start
-            # (PID reuse could otherwise lock us out forever).
             if _is_our_daemon(old):
                 log("ERROR", f"another instance running (pid {old}); exiting")
                 sys.exit(1)
@@ -623,27 +540,18 @@ def _check() -> bool:
 
 
 def daemon_loop() -> None:
-    """Initial check on startup, then idle until a wake signal. Each wake
-    re-runs the check, gated by MIN_FETCH_INTERVAL_S; _pending and _retrying
-    defer a check that would otherwise be dropped."""
     global _pending, _retrying
     write_pidfile()
     try:
-        # These handlers exist only so the wake signals aren't SIG_IGN (and can
-        # go pending while blocked); they never run - _wait_for_wake dequeues.
         signal.signal(signal.SIGHUP, _on_wake)
         signal.signal(signal.SIGALRM, _on_wake)
         signal.signal(signal.SIGTERM, _on_sigterm)
         signal.signal(signal.SIGINT, _on_sigterm)
 
-        # Block wake signals so _wait_for_wake can dequeue them synchronously.
-        # SIGTERM/SIGINT stay unblocked so they always interrupt promptly.
         wake_signals = {signal.SIGHUP, signal.SIGALRM}
         signal.pthread_sigmask(signal.SIG_BLOCK, wake_signals)
 
-        # Initial check: boot-time notification once ES is up. last_fetch stays
-        # 0.0 so the first post-boot SIGHUP isn't rate-limited against it - that
-        # SIGHUP is the user's first retry if the boot check ran pre-network.
+        # Not set by the boot check, since that can run before the network is up
         last_fetch = 0.0
         network_failed = _check()
         _trim_memory()
@@ -706,8 +614,7 @@ def main() -> int:
     args = p.parse_args()
     _verbose = args.verbose
 
-    # pharos-module.service runs this with ES ordered after it, so keep it to
-    # local file writes - boot must never wait on the network here.
+    # ES waits for this at boot, so no network here
     if args.install_module:
         log("INFO", f"pharos-daemon --install-module (pid {os.getpid()})")
         ensure_es_module()

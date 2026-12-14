@@ -12,7 +12,7 @@ The approach follows [JohnnyonFlame/FNAPatches](https://github.com/JohnnyonFlame
 
 ## Prerequisites
 
-- **Docker** with aarch64 emulation — for `libFNA3D` (native ARM64).
+- **Docker** with aarch64 emulation, for `libFNA3D` (native ARM64).
 - **A mono 6.12.x toolchain** for the managed builds. The official `mono:latest` container (6.12.0.182) works; the device runtime is 6.12.0.122. Either is fine because MonoMod reads the compiled IL - **but it must be `mcs`, not `csc`**. csc records the publicized reference with a different assembly identity and MonoMod then rejects it (`MapDependency` failure).
 - **Game reference assemblies**, from your own MCI copy:
   - `ParisEngine.dll`, `FNA.dll`, and `Game.exe` - these must come from the game installation.
@@ -30,7 +30,7 @@ Clones FNA3D 24.04, applies `fna3d-astc-r8.patch` (adds ASTC 4x4/5x5/6x6/8x8 + R
 
 ## 2. Mixins + MCIRepacker (managed, architecture-independent)
 
-Stage a work dir containing the game references, the port's MonoMod, and the four sources from this repo (`Publicize.cs`, the two `*.mm.cs`, `MCIRepacker.cs`), then run in a mono container (`docker run --rm -v "$PWD:/work" mono:latest bash …`):
+Stage a work dir containing the game references, the port's MonoMod, and the four sources from this repo (`Publicize.cs`, the two `*.mm.cs`, `MCIRepacker.cs`), then run in a mono container (`docker run --rm -v "$PWD:/work" mono:latest bash ...`):
 
 ```bash
 cd /work
@@ -87,5 +87,5 @@ the full game data, and UDP port 55123 open between them - discovery is subnet b
 
 ## Notes
 
-- **AOT `ParisEngine.dll.so` and `Game.exe.so` together.** MonoMod preserves the MVID, so mono can't tell a re-patched assembly from a stale AOT image, so a mismatched pair crashes at startup in seemingly random Renderer accessors.
+- **AOT `ParisEngine.dll.so` and `Game.exe.so` together.** MonoMod preserves the MVID, so mono can't tell a re-patched assembly from a stale AOT image. A mismatched pair crashes at startup in seemingly random Renderer accessors.
 - **`mcs`, never `csc`** (see Prerequisites).

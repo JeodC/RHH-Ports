@@ -14,9 +14,6 @@ from urllib.parse import quote
 import sdl2
 import sdl2.ext
 
-# ----------------------------------------------------------------------
-# Local imports
-# ----------------------------------------------------------------------
 import images
 import manifest
 from cfw import set_device_override
@@ -97,12 +94,9 @@ class Pharos:
         self.updater = Update(self.ui)
         self.self_update_available = False
 
-        # Pharos Service (background daemon) controller.
         self.service = Service()
 
-        # Live discount data, populated by a background thread once repos load.
-        # Shape: { steam_appid: { shop_name: cut_pct, ... }, ... }, replaced whole.
-        self.discounts_by_appid: dict = {}
+        self.discounts_by_appid: dict = {}  # {appid: {shop: cut}}, replaced whole
         self._discount_appids: set[str] = set()
         self._discount_lock = threading.Lock()
 
@@ -119,9 +113,6 @@ class Pharos:
         self._apply_device_override()
         self._views: List[View] = [RepoView(self)]
 
-        # Refresh + restart the service if the bundled daemon differs from the
-        # on-disk copy (avoids manual reinstall after a self-update). Backgrounded
-        # because systemctl restart can take a couple of seconds.
         _spawn("ServiceRefresh", self._refresh_service_if_stale)
         _spawn("GmtoolkitRefresh", self.downloader.refresh_gmtoolkit_if_installed)
 
@@ -258,7 +249,6 @@ class Pharos:
         if isinstance(runtime, str):
             runtime = [runtime]
         store = [s for s in _list(attr.get("store")) if isinstance(s, dict) and _text(s.get("name"))]
-        # Find the port's Steam appid (ITAD lookup key) from any Steam URL.
         appid = next((m.group(1) for s in store if (m := STEAM_APPID.search(_text(s.get("gameurl"))))), "")
         image_url = _text(src.get("screenshot_url"))
         image = attr.get("image")
@@ -301,15 +291,14 @@ class Pharos:
                 print(f"[Sources] No ports found in {repo.slug}")
         self._fetch_discounts(repo)
 
-    # Pulls ITAD-tracked discounts from the RHH-Ports Cloudflare Worker for every
-    # Steam appid in the repo into self.discounts_by_appid. Fails silently.
     def _fetch_discounts(self, repo: Repository) -> None:
+        """ITAD discounts for the repo's Steam appids"""
         WORKER = "https://rhh-ports-discounts.jeodc.workers.dev/"
         COUNTRY = "US"
         with self._discount_lock:
             appids = sorted({p.appid for p in repo.ports if p.appid} - self._discount_appids)
             self._discount_appids.update(appids)
-        # Worker returns { appid: { shop: {cut, url} } }. Flatten to { appid: { shop: cut } }.
+        # The worker sends {appid: {shop: {cut, url}}}
         flattened: dict = {}
         for i in range(0, len(appids), DISCOUNTS_PER_REQUEST):
             try:

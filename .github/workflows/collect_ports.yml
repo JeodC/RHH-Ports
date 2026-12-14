@@ -82,16 +82,8 @@ jobs:
             have_commit "$1"
           }
 
-          # Resolve the diff base. We need to find every port changed since
-          # this workflow last ran so we don't miss updates when multiple
-          # commits land between runs (e.g. a Build Ports run that updates
-          # several ports at once, each as its own commit).
-          #
-          # Strategy: diff HEAD against the commit that last modified
-          # docs/ports.json — that file is this workflow's output, so the
-          # commit that last touched it marks the previous successful run.
-          # For push events we can also trust github.event.before as a
-          # narrower and more accurate range.
+          # This workflow writes docs/ports.json, so the last commit to it marks
+          # the previous successful run. A push narrows it to github.event.before.
           resolve_base() {
             case "${{ github.event_name }}" in
               push)
@@ -103,14 +95,10 @@ jobs:
                 fi
                 ;;
             esac
-            # Fall back to the last commit that touched docs/ports.json.
-            # If the file has never been committed, fall back to HEAD~1.
             local last
             last=$(git log -1 --format=%H -- docs/ports.json 2>/dev/null || true)
             if [[ -n "$last" ]]; then
-              # We want the commit BEFORE that one so the diff includes the
-              # ports.json update itself (which matters for edge cases where
-              # a port dir was deleted alongside a ports.json update).
+              # Its parent, so a port deleted in that same commit still shows up.
               echo "${last}^"
             else
               echo "HEAD~1"
@@ -132,8 +120,7 @@ jobs:
               true
             } | while read -r file; do
               [[ "$file" == ports/released/* ]] || continue
-              # First: the file is somewhere inside the port_dir. Walk up
-              # until we hit a dir containing port.json.
+              # A file inside a port_dir: walk up to its port.json.
               dir="$(dirname "$file")"
               found=""
               while [[ "$dir" != "." && "$dir" != "/" ]]; do
@@ -146,11 +133,7 @@ jobs:
                 echo "$found"
                 continue
               fi
-              # Second: the file is a launcher (.sh) sitting in the staging
-              # dir as a sibling of the port_dir — e.g. zelda-dusklight/Zelda-Dusklight.sh
-              # next to zelda-dusklight/zelda-dusklight/port.json. Check immediate
-              # children of the file's parent for port.json. Category-level
-              # dirs (which contain staging dirs, not port_dirs) won't match.
+              # A launcher in the staging dir: port.json is one level down.
               parent="$(dirname "$file")"
               for child in "$parent"/*/; do
                 if [[ -f "${child}port.json" ]]; then
@@ -170,10 +153,7 @@ jobs:
             printf '%s\n' "${PORT_DIRS[@]}"
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
-          
-          
-      # lifetime_downloads is only updated when a port is re-uploaded (Process ports step).
-      # The frontend adds the live GitHub download_count on top for the current period.
+
 
       # ---------------------- PROCESS PORTS ----------------------
       - name: Process ports
@@ -227,8 +207,7 @@ jobs:
             [[ -n "$README" ]] && README_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/${README#"$GITHUB_WORKSPACE/"}"
             DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/ports-latest/${CANONICAL_NAME}"
             
-            # Last commit message — use STAGING_DIR so launcher (.sh) changes
-            # that live as siblings of the port_dir are also picked up.
+            # STAGING_DIR so a launcher change counts too.
             COMMIT_MSG=$(git log -1 --format=%s -- "$STAGING_DIR")
             
             # Check if entry already exists (match by canonical name)
@@ -239,22 +218,16 @@ jobs:
               OLD_SIZE=$(echo "$EXISTING" | jq -r '.source.size // empty')
               if [[ "$MD5" == "$OLD_MD5" && "$SIZE" == "$OLD_SIZE" ]]; then
                 DATE_UPDATED=$(echo "$EXISTING" | jq -r '.source.date_updated')
-                # Zip matches what's already on the release; drop it so the
-                # upload step doesn't re-clobber an identical asset.
-                echo "[$CANONICAL_NAME] md5 unchanged — skipping upload"
+                echo "[$CANONICAL_NAME] md5 unchanged, skipping upload"
                 rm -f "$ZIP_PATH"
               fi
               LIFE=$(jq -r '.source.lifetime_downloads // 0' <<< "$EXISTING")
 
-              # Only roll the live download_count into lifetime when the asset
-              # is about to be replaced (md5/size changed).  The frontend already
-              # shows lifetime + live count, so we must NOT accumulate on every run.
+              # Roll the live download_count into lifetime only when the asset gets
+              # replaced. The frontend shows lifetime plus the live count.
               if [[ "$MD5" != "$OLD_MD5" || "$SIZE" != "$OLD_SIZE" ]]; then
                 if [[ -n "$RELEASE_ID" ]]; then
-                  # --paginate is required: the assets endpoint defaults to 30
-                  # items per page, so without it any port past the first
-                  # alphabetical page silently returns 0 and lifetime never
-                  # accumulates.
+                  # Without --paginate, ports past the first 30 assets read as 0.
                   CURRENT_DL=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases/$RELEASE_ID/assets" \
                     --jq ".[] | select(.name==\"$CANONICAL_NAME\") | .download_count" 2>/dev/null || echo 0)
                   LIFE=$((LIFE + ${CURRENT_DL:-0}))
@@ -264,9 +237,7 @@ jobs:
               LIFE=0
             fi
 
-            # first_seen is set ONCE per port and preserved across runs. New
-            # ports get today's date. The "What's new" frontend carousel uses
-            # this to differentiate brand-new releases from routine updates.
+            # first_seen is set once per port. The What's new carousel uses it.
             FIRST_SEEN=""
             if [[ -n "$EXISTING" ]]; then
               FIRST_SEEN=$(echo "$EXISTING" | jq -r '.source.first_seen // empty')
@@ -331,7 +302,7 @@ jobs:
             [[ -n "$NAME" ]] && VALID_NAMES+=("$NAME")
           done < <(find ports/released -type f -name 'port.json')
 
-          # Nothing valid on disk → hard stop
+          # Nothing valid on disk: hard stop
           [[ "${#VALID_NAMES[@]}" -gt 0 ]] || {
             echo "No valid ports found on disk; refusing to purge"
             exit 0
@@ -355,9 +326,7 @@ jobs:
 
           echo "ports.json synced (Valid ports: ${#VALID_NAMES[@]})"
 
-          # Prune release assets (mirror ports.json logic).
-          # The release might not exist on the very first workflow run —
-          # don't fail in that case, just skip asset pruning.
+          # Prune release assets the same way. The first run has no release yet.
           RELEASE_ID=$(gh api repos/${GITHUB_REPOSITORY}/releases/tags/ports-latest --jq '.id' 2>/dev/null || true)
           if [[ -z "$RELEASE_ID" || "$RELEASE_ID" == "null" ]]; then
             echo "No ports-latest release yet; skipping asset pruning."
@@ -405,11 +374,8 @@ jobs:
           done
 
       # ---------------------- PORTMASTER CATALOG ----------------------
-      # Release Ports is the sole publisher of the PortMasterV3 catalog
-      # (ports.json + images.zip). buildtools/publish_pm_catalog.sh regenerates
-      # it from docs/ports.json + runtimes/ and uploads only what changed. It's
-      # chained after Release Runtimes (see the workflow_run trigger) so a
-      # runtime rebuild's new md5 gets republished once its asset is in place.
+      # Only this workflow publishes the PortMasterV3 catalog. It chains after
+      # Release Runtimes so a rebuilt runtime's md5 goes out once its asset is up.
       - name: Publish PortMaster catalog
         run: bash buildtools/publish_pm_catalog.sh
 

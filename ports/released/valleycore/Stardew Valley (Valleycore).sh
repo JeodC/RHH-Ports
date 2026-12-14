@@ -89,7 +89,6 @@ check_valleycore_update() {
 	repo="a9ix/ValleyCore"
 	version_file="$GAMEDIR/.install"
 
-	# Fetch latest release metadata
 	release_json=$(curl -s -H "Accept: application/vnd.github.v3+json" \
 		"https://api.github.com/repos/${repo}/releases/latest")
 	if [ -z "$release_json" ]; then
@@ -97,14 +96,12 @@ check_valleycore_update() {
 		return 1
 	fi
 
-	# Extract tag name
 	latest_tag=$(echo "$release_json" | grep -Po '"tag_name":\s*"\K[^"]+')
 	if [ -z "$latest_tag" ]; then
 		echo "Could not find tag_name in JSON"
 		return 1
 	fi
 
-	# Read current version if any
 	current_tag=""
 	[ -f "$version_file" ] && current_tag=$(<"$version_file")
 
@@ -113,7 +110,6 @@ check_valleycore_update() {
 		return 0
 	fi
 
-	# Find download URL for ValleyCore.tar.gz
 	download_url=$(echo "$release_json" \
 		| grep -iPo '"browser_download_url":\s*"\K[^"]*ValleyCore-SMAPI\.tar\.gz(?=")')
 	if [ -z "$download_url" ]; then
@@ -122,7 +118,6 @@ check_valleycore_update() {
 	fi
 
 	echo "New ValleyCore release detected: $latest_tag"
-	# Call download function
 	download_valleycore "$latest_tag" "$download_url"
 	return $?
 }

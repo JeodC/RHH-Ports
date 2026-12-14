@@ -97,6 +97,6 @@ $GPTOKEYB "FieldsOfMistria" xbox360 &
 pm_platform_helper "$GAME" > /dev/null
 $BOX64 "$GAME"
 
-# Clean up after ourselves
+# Cleanup
 $ESUDO umount "$BOX" 2>/dev/null
 pm_finish
