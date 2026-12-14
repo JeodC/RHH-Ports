@@ -1,5 +1,9 @@
 # Building Sonic Unleashed Recomp
-The following are build steps taken in a WSL2 chroot for debian bookworm, with a Windows 11 host. Your steps may be different depending on your build host. For example, you may not have to speficy clang-16. If in doubt, ask AI.
+The following are build steps taken in a WSL2 chroot for Debian bookworm (arm64), with a Windows 11 host. Your steps may be different depending on your build host. If in doubt, ask AI.
+
+Upstream added Linux ARM64 support in November 2026 ([#1796](https://github.com/hedge-dev/UnleashedRecomp/pull/1796)), so DXCompiler no longer has to be built by hand and the toolchain needs no overrides.
+
+Bookworm is the oldest Debian that works, because the prebuilt shader compiler needs glibc 2.34. Building on a newer distro raises the glibc version the binary needs, which can shut out older CFWs.
 
 #### Gather core game files
 You need some specific files to compile `UnleashedRecomp`. Use an existing release from [UnleashedRecomp Repo](https://github.com/hedge-dev/UnleashedRecomp/releases) and install the game. Go through the setup process and install Unleashed, the DLC, and all updates.
@@ -16,82 +20,60 @@ shader.ar
 Install dependencies and clone the UnleashedRecomp repository:
 
 ```
-apt-get update && sudo apt-get upgrade
-apt install autoconf automake libtool pkg-config curl cmake ninja-build clang-16 lld-16 clang-tools libgtk-3-dev
+apt update && apt upgrade
+apt install build-essential git curl zip unzip tar pkg-config ninja-build autoconf automake libtool \
+  clang-16 clang-tools-16 lld-16 llvm-16 \
+  libx11-dev libxext-dev libwayland-dev libxkbcommon-dev libegl-dev libdrm-dev libgbm-dev libdbus-1-dev \
+  libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev
 git clone --recurse-submodules https://github.com/hedge-dev/UnleashedRecomp.git
 cd UnleashedRecomp
 ```
+
+SDL is built from source and leaves out any backend whose headers are missing. Without the audio packages the port runs silent; without `libwayland-dev`, `libdrm-dev` and `libgbm-dev` it loses Wayland and KMSDRM.
 
 Copy the three files from the first step to `./UnleashedRecompLib/private/`:
 
 ```
 cp "/mnt/y/Sonic Unleashed Recomp/game/default.xex" ./UnleashedRecompLib/private/
 cp "/mnt/y/Sonic Unleashed Recomp/game/shader.ar" ./UnleashedRecompLib/private/
-cp "/mnt/y/Sonic Unleashed Recomp/update/default.xexp" ./UnleashedRecompLib/private
+cp "/mnt/y/Sonic Unleashed Recomp/update/default.xexp" ./UnleashedRecompLib/private/
 ```
 
 Change `/mnt/y/Sonic Unleashed Recomp` to the path to your UnleashedRecomp installation.
 
-#### Build DXCompiler
-Next you must build DXCompiler or it will be missing during the Recomp build.
-
-Build it using the below steps:
-
-```
-cd tools/XenosRecomp/thirdparty/dxc-bin
-
-VERSION="release-1.8.2502"
-BUILD_DIR_UNIVERSAL=$(mktemp -d)
-git clone -b ${VERSION} https://github.com/microsoft/DirectXShaderCompiler.git
-cd DirectXShaderCompiler
-git submodule update --init
-
-cmake -B $BUILD_DIR_UNIVERSAL \
-  -GNinja \
-  -C./cmake/caches/PredefinedParams.cmake \
-  -DSPIRV_BUILD_TESTS=ON \
-  -DCMAKE_BUILD_TYPE=Release
-
-ninja -C $BUILD_DIR_UNIVERSAL -j$(nproc)
-```
-
-This will take some time. Once the build is complete copy the final builds to the appropriate directories:
-
-```
-cp "$BUILD_DIR_UNIVERSAL/bin/dxc-3.7" ../bin/arm64/dxc-linux
-cp "$BUILD_DIR_UNIVERSAL/lib/libdxcompiler.so" ../lib/arm64/libdxcompiler.so
-```
-
-Verify these files copied successfully before moving on. If either are missing, use `ls $BUILD_DIR_UNIVERSAL/bin` and `ls $BUILD_DIR_UNIVERSAL/lib` to check the filenames are correct and they exist.
-
 #### Build UnleashedRecomp
-Now you can build the UnleashedRecomp binary:
+From the repository root:
 
 ```
-cd ../../../../../
-export VCPKG_FORCE_SYSTEM_BINARIES=1
-export CC=clang-16
-export CXX=clang++-16
-(cd thirdparty/vcpkg && [ -f ./vcpkg ] || ./bootstrap-vcpkg.sh)
+export PATH=/usr/lib/llvm-16/bin:$PATH
+export CC=clang CXX=clang++
+unset VCPKG_FORCE_SYSTEM_BINARIES
 
-cmake . --preset linux-release \
-  -DVCPKG_TARGET_TRIPLET=arm64-linux \
-  -DCMAKE_C_COMPILER=clang-16 \
-  -DCMAKE_CXX_COMPILER=clang++-16 \
-  -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld-16" \
-  -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=lld-16"
+./thirdparty/vcpkg/bootstrap-vcpkg.sh
+CMAKE=$(./thirdparty/vcpkg/vcpkg fetch cmake | tail -n1)
+export PATH="$(dirname "$CMAKE"):$PATH"
+cmake --version
 
+cmake . --preset linux-release -DNFD_PORTAL=ON -DCMAKE_EXE_LINKER_FLAGS="-Wl,--as-needed"
 cmake --build ./out/build/linux-release --target UnleashedRecomp --parallel $(nproc)
 ```
 
-Copy `out/build/linux-release/UnleashedRecomp` to the port folder `ports/unleashedrecomp`.
+The two extra flags keep the binary down to system libraries (`libdbus-1`, `libstdc++` and glibc), so the port ships no `libs/`. `NFD_PORTAL` makes the installer's file dialog use D-Bus instead of GTK3 and its whole library stack. `--as-needed` drops X11 libraries that upstream links but never calls.
 
-## Failure Points
-If you're building on WSL debian bookworm, or lld is older than lld-16, you may get a mismatch in linker vs. clang-16. Use the following commands to fix the issue.
+Upstream's toolchain file calls the unversioned `clang`, `clang++` and `ld.lld`. Putting `/usr/lib/llvm-16/bin` first in `PATH` points them at LLVM 16. Upstream CI uses LLVM 18, so if clang-16 fails to compile the source, install `clang-18` from [apt.llvm.org](https://apt.llvm.org) and use `/usr/lib/llvm-18/bin` instead.
+
+Bookworm's own CMake (3.25) is too old for the project's presets, so the build uses the CMake that vcpkg downloads. `cmake --version` should report 4.4.0. Leave `VCPKG_FORCE_SYSTEM_BINARIES` unset: vcpkg now ships native arm64 tools, and forcing system binaries makes it build dependencies with the old system CMake.
+
+Copy `out/build/linux-release/UnleashedRecomp/UnleashedRecomp` to the port folder `ports/unleashedrecomp`.
+
+## Updating a clone built with the old steps
+The old steps copied a hand-built `dxc-linux` and `libdxcompiler.so` into the XenosRecomp submodule. Upstream now tracks those paths, so `git submodule update` refuses to overwrite them. Clear them out first:
 
 ```
-update-alternatives --install /usr/bin/ld.lld ld.lld /usr/bin/ld.lld-16 100
-update-alternatives --install /usr/bin/lld lld /usr/bin/lld-16 100
+git -C tools/XenosRecomp/thirdparty/dxc-bin clean -ffdx
+git pull
+git submodule update --init --recursive
+rm -rf out/
 ```
 
-After this, `rm -rf out/` and restart from `cmake . --preset...`
+Then continue from "Build UnleashedRecomp".
