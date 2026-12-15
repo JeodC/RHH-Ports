@@ -20,6 +20,9 @@ cd RSDKv3-Decompilation
 # RSDKv3 has no release tags, so track master HEAD regardless of FORCE_HEAD.
 git log -1 --format='%H' > ../soniccd.sha
 
+# Reads the LOOPSTART tag the patchscript puts on Origins music.
+git apply ../loopstart.patch
+
 # -pthread for theoraplay's pthread_create, which upstream doesn't link.
 # Stricter linkers fail with "DSO missing from command line".
 # RETRO_USE_HW_RENDER=OFF drops GLEW, matching the original PortMaster binary.
@@ -32,14 +35,14 @@ cmake -B build \
 cmake --build build --config Release -j$(nproc)
 
 # Stage shipped libs. Names must match DT_NEEDED; cp -L dereferences the
-# SONAME symlink to a real file. libtheoradec.so.1 pulls in libtheora.so.0,
-# which most devices don't ship.
+# SONAME symlink to a real file. oggenc needs libvorbisenc and libFLAC.
 mkdir -p build/libs
+cp -L /usr/lib/aarch64-linux-gnu/libFLAC.so.8 ./build/libs/libFLAC.so.8
 cp -L /usr/lib/aarch64-linux-gnu/libogg.so.0 ./build/libs/libogg.so.0
-cp -L /usr/lib/aarch64-linux-gnu/libtheora.so.0 ./build/libs/libtheora.so.0
-cp -L /usr/lib/aarch64-linux-gnu/libtheoradec.so.1 ./build/libs/libtheoradec.so.1
 cp -L /usr/lib/aarch64-linux-gnu/libvorbis.so.0 ./build/libs/libvorbis.so.0
+cp -L /usr/lib/aarch64-linux-gnu/libvorbisenc.so.2 ./build/libs/libvorbisenc.so.2
 cp -L /usr/lib/aarch64-linux-gnu/libvorbisfile.so.3 ./build/libs/libvorbisfile.so.3
+build_theoradec build/libs
 
 # Verify every NEEDED entry is either staged or device-provided. The binary's
 # output path varies by generator; find it.
@@ -48,6 +51,7 @@ if [[ -z "$bin" ]]; then
     echo "ERROR: built RSDKv3 binary not found under build/"; exit 1
 fi
 echo "Binary: $bin"
-check_needed "$bin" build/libs libtheora.so.0
+port=/root/ports/released/sonic-collection/sonic.cd/sonic.cd
+check_needed "$bin" $port/tools/{oggenc,vgmstream-cli} build/libs
 
 cd ..

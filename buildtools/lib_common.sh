@@ -35,35 +35,52 @@ git_clone_retry() {
     return 1
 }
 
-# check_needed <binary> <libs_dir> [<libs staged for another staged lib>]
-#   Fails unless every DT_NEEDED entry of <binary> is in <libs_dir> or
-#   DEVICE_LIBS, and every lib in <libs_dir> is NEEDED by <binary> or named in
-#   the third argument.
+# check_needed <binary>... <libs_dir>
+#   Fails unless every DT_NEEDED entry of the binaries and staged libs is in
+#   <libs_dir> or DEVICE_LIBS, and every lib in <libs_dir> is NEEDED by one of them.
 check_needed() {
-    local bin=$1 libs_dir=$2 transitive=" ${3:-} " needed lib
-    if [[ ! -f "$bin" ]]; then
-        echo "ERROR: $bin not found"; return 1
-    fi
-    needed=$(readelf -d "$bin" | awk -F'[][]' '/NEEDED/ {print $2}')
-    echo "Binary NEEDED:"; echo "$needed"
-    echo "Staged:"; ls "$libs_dir"
-
-    for lib in "$libs_dir"/*; do
-        [[ -f "$lib" ]] || continue
-        lib=${lib##*/}
-        if ! grep -qx "$lib" <<< "$needed" && [[ "$transitive" != *" $lib "* ]]; then
-            echo "ERROR: staged $lib but binary does not NEED it"; return 1
+    local libs_dir=${!#} bins=("${@:1:$#-1}") staged=() needed bin lib
+    for bin in "${bins[@]}"; do
+        if [[ ! -f "$bin" ]]; then
+            echo "ERROR: $bin not found"; return 1
         fi
     done
-    for lib in ${3:-}; do
-        if [[ ! -f "$libs_dir/$lib" ]]; then
-            echo "ERROR: transitive $lib missing from $libs_dir/"; return 1
+    for lib in "$libs_dir"/*; do
+        if [[ -f "$lib" ]]; then staged+=("$lib"); fi
+    done
+    needed=$(readelf -d "${bins[@]}" "${staged[@]}" | awk -F'[][]' '/NEEDED/ {print $2}' | sort -u)
+    echo "NEEDED:"; echo "$needed"
+    echo "Staged:"; ls "$libs_dir"
+
+    for lib in "${staged[@]}"; do
+        lib=${lib##*/}
+        if ! grep -qx "$lib" <<< "$needed"; then
+            echo "ERROR: staged $lib but nothing NEEDs it"; return 1
         fi
     done
     while read -r lib; do
         [[ -z "$lib" ]] && continue
         if [[ ! -f "$libs_dir/$lib" && " $DEVICE_LIBS " != *" $lib "* ]]; then
-            echo "ERROR: binary NEEDs $lib but it is neither staged nor a device lib"; return 1
+            echo "ERROR: $lib is NEEDED but it is neither staged nor a device lib"; return 1
         fi
     done <<< "$needed"
+}
+
+# build_theoradec <libs_dir>
+#   Stages libtheoradec.so.1 built without telemetry. Ubuntu's needs libcairo.so.2,
+#   which most CFWs lack.
+build_theoradec() {
+    local libs_dir src=libtheora-1.1.1
+    libs_dir=$(realpath "$1")
+    curl -fsSLO --retry 5 https://downloads.xiph.org/releases/theora/$src.tar.bz2
+    echo "b6ae1ee2fa3d42ac489287d3ec34c5885730b1296f0801ae577a35193d3affbc  $src.tar.bz2" | sha256sum -c
+    tar xf $src.tar.bz2
+    cd $src
+    # The 2009 configure script doesn't know aarch64
+    ./configure --build=aarch64-unknown-linux-gnu --disable-static --disable-telemetry \
+        --disable-examples --disable-oggtest --disable-vorbistest --disable-sdltest \
+        --disable-spec CFLAGS="-O2 -g0"
+    make -j$(nproc) -C lib
+    strip --strip-unneeded -o "$libs_dir/libtheoradec.so.1" lib/.libs/libtheoradec.so.1
+    cd ..
 }

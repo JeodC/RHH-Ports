@@ -119,6 +119,12 @@ check_tools() {
     return 0
 }
 
+remove_sources() {
+    # Without this, a forced power-off can lose the source and its output
+    sync
+    rm -f "$@"
+}
+
 extract_rsdk() {
     [ -f "$ORIGINS" ] || return 0
 
@@ -131,7 +137,7 @@ extract_rsdk() {
         emit_fail_msg "ERROR: extraction produced no GameConfig.bin."
         return 1
     fi
-    rm -f "$ORIGINS" "$TARGET"
+    remove_sources "$ORIGINS" "$TARGET"
     echo "Origins data extracted to Data/."
 }
 
@@ -285,9 +291,10 @@ map_music_name() {
         *_Invincibility_J)        echo JP/Invincibility.ogg ;;
         *_GameOver_J)             echo JP/GameOver.ogg ;;
         # TitleScreen is a compound cue (DA26 + DA27 in one stream) for US,
-        # and a single DA32 in JP. Route both to {region}/TitleScreen.ogg.
+        # and two streams with the same audio in JP. Route both to
+        # {region}/TitleScreen.ogg.
         *_TitleScreen_J)          echo JP/TitleScreen.ogg ;;
-        RSDK_SCD_J*TimeAttack)    echo JP/TimeAttack.ogg ;;
+        *RSDK_SCD_J*TimeAttack)   echo JP/TimeAttack.ogg ;;
         # US/EU zone tracks
         *_R1A_E)                  echo US/R1A.ogg ;;
         *_R1C_E)                  echo US/R1C.ogg ;;
@@ -312,6 +319,7 @@ map_music_name() {
         *_R8D_E)                  echo US/R8D.ogg ;;
         *_Boss_E)                 echo US/Boss.ogg ;;
         *_FinalBoss_E)            echo US/FinalBoss.ogg ;;
+        *_SpecialStage_E)         echo US/SpecialStage.ogg ;;
         *_DAGarden_E)             echo US/DAGarden.ogg ;;
         *_ZoneComplete_E)         echo US/ZoneComplete.ogg ;;
         *_SpeedShoes_E)           echo US/SpeedShoes.ogg ;;
@@ -319,7 +327,7 @@ map_music_name() {
         *_GameOver_E)             echo US/GameOver.ogg ;;
         *_TitleScreen_E*)         echo US/TitleScreen.ogg ;;
         # Origins only ships the JP TimeAttack (RSDK_SCD_J prefix, routed above). The
-        # US engine falls back to it; mobile ships both with identical content.
+        # US soundtrack uses US/DAGarden.ogg in its place.
         # theoraplay plays the Opening/Ending FMV tracks from the video path.
         *_Opening*|*_Ending*)     echo "" ;;
         *) echo "" ;;
@@ -345,23 +353,31 @@ extract_music() {
 
     echo "$SCD_MUSIC_KEY" > "$GAMEDIR/SCD_music.hcakey"
     mkdir -p "$TMPDIR" "$MUSICDIR/JP" "$MUSICDIR/US"
-    rm -f "$TMPDIR"/*.wav 2>/dev/null
 
     size=$(wc -c <"$MUSIC_AWB")
     echo "Extracting SCD_music.awb ($((size / 1048576)) MB; larger Remastered/Hardware variants can take several minutes)..."
-    if ! "$VGMSTREAM" -S -1 -o "$TMPDIR/?s_?n.wav" "$MUSIC_AWB" >/dev/null; then
-        emit_fail_msg "ERROR: vgmstream-cli failed on music."
-        rm -f "$GAMEDIR/SCD_music.hcakey"
-        return 1
-    fi
-    rm -f "$GAMEDIR/SCD_music.hcakey"
-
-    total=$(ls "$TMPDIR"/*.wav 2>/dev/null | wc -l)
+    total=$("$VGMSTREAM" -m "$MUSIC_AWB" | sed -n 's/^stream count: //p')
+    total=${total:-1}   # vgmstream prints no count for a single track
     echo "Encoding $total tracks to OGG and placing in Music/..."
     count=0
     skipped=0
-    for wav in "$TMPDIR"/*.wav; do
-        [ -f "$wav" ] || continue
+    # One at a time, since the WAVs total about 1 GB
+    for i in $(seq 1 "$total"); do
+        rm -f "$TMPDIR"/*.wav
+        # The engine loops from the end of the file. Most loop points in the scripts
+        # don't fit Origins music, so loopstart.patch has RSDKv3 read this tag.
+        loops=(); tags=()
+        loop_start=$("$VGMSTREAM" -m -s "$i" "$MUSIC_AWB" | sed -n 's/^loop start: \([0-9]*\).*/\1/p')
+        if [ -n "$loop_start" ]; then
+            loops=(-l 1 -f 0)
+            tags=(-c "LOOPSTART=$loop_start")
+        fi
+        if ! "$VGMSTREAM" "${loops[@]}" -s "$i" -o "$TMPDIR/?s_?n.wav" "$MUSIC_AWB" >/dev/null; then
+            emit_fail_msg "ERROR: vgmstream-cli failed on music."
+            rm -f "$GAMEDIR/SCD_music.hcakey"
+            return 1
+        fi
+        wav=$(ls "$TMPDIR"/*.wav)
         base=$(basename "$wav" .wav)
         target=$(map_music_name "$base")
         if [ -z "$target" ]; then
@@ -369,7 +385,7 @@ extract_music() {
             continue
         fi
         mkdir -p "$MUSICDIR/$(dirname "$target")"
-        if "$OGGENC" -Q -q 5 --discard-comments -o "$MUSICDIR/$target" "$wav" 2>/dev/null; then
+        if "$OGGENC" -Q -q 5 --discard-comments "${tags[@]}" -o "$MUSICDIR/$target" "$wav" 2>/dev/null; then
             count=$((count + 1))
             [ $((count % 5)) -eq 0 ] && printf "."
         else
@@ -378,7 +394,8 @@ extract_music() {
     done
     echo "Encoded $count tracks ($skipped unmapped)."
 
-    rm -f "$MUSIC_AWB" "$MUSIC_ACB"
+    rm -f "$GAMEDIR/SCD_music.hcakey"
+    remove_sources "$MUSIC_AWB" "$MUSIC_ACB"
     rm -f "$TMPDIR"/*.wav
 }
 
@@ -452,7 +469,7 @@ extract_sfx() {
     done
     echo "Placed $count SFX ($skipped unmapped)."
 
-    rm -f "$SFX_ACB"
+    remove_sources "$SFX_ACB"
     rm -f "$TMPDIR"/*.wav
 }
 
@@ -481,7 +498,7 @@ extract_hite() {
         echo "WARNING: failed to place Sega.wav"
     fi
 
-    rm -f "$HITE_ACB"
+    remove_sources "$HITE_ACB"
     rm -f "$TMPDIR"/*.wav
 }
 

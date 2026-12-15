@@ -1,0 +1,14 @@
+diff --git a/RSDKv3/Audio.cpp b/RSDKv3/Audio.cpp
+index a91d8e9..35e05e6 100644
+--- a/RSDKv3/Audio.cpp
++++ b/RSDKv3/Audio.cpp
+@@ -604,6 +604,9 @@ void LoadMusic()
+             trackID             = currentMusicTrack;
+             strmInfo->trackLoop = musicTracks[currentMusicTrack].trackLoop;
+             strmInfo->loopPoint = musicTracks[currentMusicTrack].loopPoint;
++            // Origins music loops at other points than the scripts
++            if (const char *loopStart = vorbis_comment_query(ov_comment(&strmInfo->vorbisFile, -1), (char *)"LOOPSTART", 0))
++                strmInfo->loopPoint = atoi(loopStart);
+             strmInfo->loaded    = true;
+             streamFilePtr       = &streamFile[currentStreamIndex];
+             streamInfoPtr       = &streamInfo[currentStreamIndex];

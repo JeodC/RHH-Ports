@@ -20,6 +20,8 @@ Origins SCD ships with Amy and Knuckles as Plus-DLC characters. Even with the co
    git clone --recursive https://github.com/RSDKModding/RSDKv3-Decompilation.git
    cd RSDKv3-Decompilation
    ```
+   For Origins music to loop correctly, also apply `loopstart.patch` from the
+   build automation folder above with `git apply`.
 2. Configure with Plus enabled:
    ```
    cmake -B build \

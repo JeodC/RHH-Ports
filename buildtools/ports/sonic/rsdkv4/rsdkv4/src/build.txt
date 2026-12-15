@@ -39,9 +39,15 @@ cmake -B build \
 cmake --build build --config Release -j$(nproc)
 
 # Stage shipped libs. Names must match DT_NEEDED; cp -L dereferences the
-# SONAME symlink to a real file.
+# SONAME symlink to a real file. oggenc needs libvorbisenc and libFLAC, and
+# sonicforever and sonic2absolute need libtheoradec.
 mkdir -p build/libs
+cp -L /usr/lib/aarch64-linux-gnu/libFLAC.so.8 ./build/libs/libFLAC.so.8
+cp -L /usr/lib/aarch64-linux-gnu/libogg.so.0 ./build/libs/libogg.so.0
+cp -L /usr/lib/aarch64-linux-gnu/libvorbis.so.0 ./build/libs/libvorbis.so.0
+cp -L /usr/lib/aarch64-linux-gnu/libvorbisenc.so.2 ./build/libs/libvorbisenc.so.2
 cp -L /usr/lib/aarch64-linux-gnu/libvorbisfile.so.3 ./build/libs/libvorbisfile.so.3
+build_theoradec build/libs
 
 # Verify every NEEDED entry is either staged or device-provided.
 bin=$(find build -maxdepth 3 -name RSDKv4 -type f | head -n1)
@@ -49,6 +55,10 @@ if [[ -z "$bin" ]]; then
     echo "ERROR: built RSDKv4 binary not found under build/"; exit 1
 fi
 echo "Binary: $bin"
-check_needed "$bin" build/libs
+ports=/root/ports/released/sonic-collection
+check_needed "$bin" \
+    $ports/sonic.1/sonic.1/{sonicforever,tools/oggenc,tools/vgmstream-cli} \
+    $ports/sonic.2/sonic.2/{sonic2absolute,tools/oggenc,tools/vgmstream-cli} \
+    build/libs
 
 cd ..

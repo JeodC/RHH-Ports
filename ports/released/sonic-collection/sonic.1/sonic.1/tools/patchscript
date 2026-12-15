@@ -126,6 +126,12 @@ check_tools() {
     return 0
 }
 
+remove_sources() {
+    # Without this, a forced power-off can lose the source and its output
+    sync
+    rm -f "$@"
+}
+
 extract_rsdk() {
     [ -f "$ORIGINS" ] || return 0   # pass-through already validated in check_inputs
 
@@ -138,7 +144,7 @@ extract_rsdk() {
         emit_fail_msg "ERROR: extraction produced no GameConfig.bin."
         return 1
     fi
-    rm -f "$ORIGINS" "$TARGET"
+    remove_sources "$ORIGINS" "$TARGET"
     patch_gameconfig "$DATADIR/Game/GameConfig.bin"
     echo "Origins data extracted to Data/ and Bytecode/."
 }
@@ -263,30 +269,64 @@ map_music_name() {
     esac
 }
 
+# Loop points from the scripts, in 44.1kHz samples, then the speed shoes track's
+# loop point and speed if there is one.
+map_loop_points() {
+    case "$1" in
+        GreenHill.ogg)     echo 635050 502294 1.265 ;;
+        Marble.ogg)        echo 99380 79537 1.25 ;;
+        SpringYard.ogg)    echo 101364 81128 1.25 ;;
+        Labyrinth.ogg)     echo 84444 67538 1.25 ;;
+        Starlight.ogg)     echo 84364 67640 1.25 ;;
+        ScrapBrain.ogg)    echo 1 1 1.25 ;;
+        Final.ogg)         echo 84680 ;;
+        Invincibility.ogg) echo 39528 30436 1.25 ;;
+        SpecialStage.ogg|Boss.ogg) echo 1 ;;
+    esac
+}
+
+# decode_music <track> <loop point> <speed> <out.wav>
+# The engine loops from the end of the file back to the loop point, so a looping
+# track has to end exactly one loop after it.
+decode_music() {
+    loops=()
+    if [ -n "$2" ] && [ -n "$loop_start" ]; then
+        # LC_ALL=C, since mawk writes a decimal comma in some locales
+        loops=(-f 0 -l "$(LC_ALL=C awk "BEGIN { printf \"%.9f\", 1 + ($2 * $3 * $rate / 44100 - $loop_start) / ($loop_end - $loop_start) }")")
+    fi
+    "$VGMSTREAM" "${loops[@]}" -s "$1" -o "$4" "$MUSIC_AWB" >/dev/null
+}
+
 extract_music() {
     [ -f "$MUSIC_AWB" ] || return 0   # already processed or mobile pathway
 
     echo "$STH1_MUSIC_KEY" > "$GAMEDIR/STH1_music.hcakey"
     mkdir -p "$TMPDIR" "$MUSICDIR"
-    rm -f "$TMPDIR"/*.wav 2>/dev/null
 
     size=$(wc -c <"$MUSIC_AWB")
     echo "Extracting STH1_music.awb ($((size / 1048576)) MB; larger Ultrafix variants can take several minutes)..."
-    if ! "$VGMSTREAM" -S 0 -o "$TMPDIR/?n.wav" "$MUSIC_AWB" >/dev/null; then
-        emit_fail_msg "ERROR: vgmstream-cli failed on music."
-        rm -f "$GAMEDIR/STH1_music.hcakey"
-        return 1
-    fi
-    rm -f "$GAMEDIR/STH1_music.hcakey"
-
-    total=$(ls "$TMPDIR"/*.wav 2>/dev/null | wc -l)
+    total=$("$VGMSTREAM" -m "$MUSIC_AWB" | sed -n 's/^stream count: //p')
+    total=${total:-1}   # vgmstream prints no count for a single track
     echo "Encoding $total tracks to OGG and placing in Music/..."
     count=0
     skipped=0
     mkdir -p "$SFXDIR/Global" "$SFXDIR/Stage"
-    for wav in "$TMPDIR"/*.wav; do
-        [ -f "$wav" ] || continue
-        base=$(basename "$wav" .wav)
+    # One at a time, since the WAVs total over 100 MB
+    for i in $(seq 1 "$total"); do
+        rm -f "$TMPDIR"/*.wav
+        info=$("$VGMSTREAM" -m -s "$i" "$MUSIC_AWB")
+        base=$(echo "$info" | sed -n 's/^stream name: //p')
+        rate=$(echo "$info" | sed -n 's/^sample rate: \([0-9]*\).*/\1/p')
+        loop_start=$(echo "$info" | sed -n 's/^loop start: \([0-9]*\).*/\1/p')
+        loop_end=$(echo "$info" | sed -n 's/^loop end: \([0-9]*\).*/\1/p')
+        target=$(map_music_name "$base")
+        read -r point fast_point speed <<< "$(map_loop_points "$target")"
+        wav="$TMPDIR/$i.wav"
+        if ! decode_music "$i" "$point" 1 "$wav"; then
+            emit_fail_msg "ERROR: vgmstream-cli failed on music."
+            rm -f "$GAMEDIR/STH1_music.hcakey"
+            return 1
+        fi
         # The 1up jingle and ChaosEmerald collect cues are SFX in RSDKv4, placed
         # in Data/SoundFX/ as WAVs.
         case "$base" in
@@ -297,26 +337,22 @@ extract_music() {
                 place_sfx "$wav" "Stage/Emerald.wav" && count=$((count + 1))
                 continue ;;
         esac
-        target=$(map_music_name "$base")
         if [ -z "$target" ]; then
             skipped=$((skipped + 1))
             continue
         fi
-        if "$OGGENC" -Q -q 5 --discard-comments -o "$MUSICDIR/$target" "$wav"; then
+        if "$OGGENC" -Q -q 5 --discard-comments ${point:+--resample 44100} -o "$MUSICDIR/$target" "$wav"; then
             count=$((count + 1))
             # Speed-shoes variants for the zones that have one in mobile S1.
             # Origins doesn't ship these.
-            case "$target" in
-                GreenHill.ogg|Marble.ogg|SpringYard.ogg|Labyrinth.ogg|\
-Starlight.ogg|ScrapBrain.ogg|Invincibility.ogg)
-                    f_target="${target%.ogg}_F.ogg"
-                    if gen_fast_track "$wav" "$MUSICDIR/$f_target"; then
-                        count=$((count + 1))
-                    else
-                        echo "WARNING: failed to generate $f_target"
-                    fi
-                    ;;
-            esac
+            if [ -n "$fast_point" ]; then
+                f_target="${target%.ogg}_F.ogg"
+                if gen_fast_track "$i" "$MUSICDIR/$f_target"; then
+                    count=$((count + 1))
+                else
+                    echo "WARNING: failed to generate $f_target"
+                fi
+            fi
             [ $((count % 5)) -eq 0 ] && printf "."
         else
             echo "WARNING: failed to encode $base -> $target"
@@ -325,24 +361,22 @@ Starlight.ogg|ScrapBrain.ogg|Invincibility.ogg)
     echo ""
     echo "Encoded $count tracks ($skipped unmapped)."
 
-    rm -f "$MUSIC_AWB" "$MUSIC_ACB"
+    rm -f "$GAMEDIR/STH1_music.hcakey"
+    remove_sources "$MUSIC_AWB" "$MUSIC_ACB"
     rm -f "$TMPDIR"/*.wav
 }
 
-# gen_fast_track <in.wav> <out.ogg>
-# Stands in for mobile's _F tracks. wav-speed shortens the PCM 1.2x at the
-# original sample rate, so the pitch rises with the tempo.
+# gen_fast_track <track> <out.ogg>
+# Stands in for mobile's _F tracks. wav-speed shortens the PCM at the original
+# sample rate, so the pitch rises with the tempo.
 gen_fast_track() {
-    in="$1"; out="$2"
-    [ -f "$in" ] || return 1
-    tmp="${in}.fast.wav"
-    if ! "$SPEED" 1.2 "$in" "$tmp" 2>/dev/null; then
-        rm -f "$tmp"
-        return 1
-    fi
-    "$OGGENC" -Q -q 5 --discard-comments -o "$out" "$tmp" 2>/dev/null
+    in="$TMPDIR/$1.slow.wav"; out="$2"
+    tmp="$TMPDIR/$1.fast.wav"
+    decode_music "$1" "$fast_point" "$speed" "$in" || return 1
+    "$SPEED" "$speed" "$in" "$tmp" 2>/dev/null || return 1
+    "$OGGENC" -Q -q 5 --discard-comments --resample 44100 -o "$out" "$tmp" 2>/dev/null
     rv=$?
-    rm -f "$tmp"
+    rm -f "$in" "$tmp"
     return $rv
 }
 
@@ -397,7 +431,7 @@ extract_sfx() {
     done
     echo "Placed $count SFX ($skipped unmapped)."
 
-    rm -f "$SFX_ACB"
+    remove_sources "$SFX_ACB"
     rm -f "$TMPDIR"/*.wav
 }
 
@@ -436,7 +470,7 @@ extract_hite() {
         fi
     done
 
-    rm -f "$HITE_ACB"
+    remove_sources "$HITE_ACB"
     rm -f "$TMPDIR"/*.wav
 }
 

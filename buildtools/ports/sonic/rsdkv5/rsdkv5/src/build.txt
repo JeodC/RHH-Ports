@@ -33,7 +33,7 @@ cmake --build build --config release -j$(nproc)
 # SONAME symlink to a real file.
 mkdir -p build/libs
 cp -L /usr/lib/aarch64-linux-gnu/libogg.so.0 ./build/libs/libogg.so.0
-cp -L /usr/lib/aarch64-linux-gnu/libtheoradec.so.1 ./build/libs/libtheoradec.so.1
+build_theoradec build/libs
 
 # Verify every NEEDED entry is either staged or device-provided.
 check_needed build/dependencies/RSDKv5/RSDKv5 build/libs

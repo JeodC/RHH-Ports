@@ -24,7 +24,7 @@ On first launch the patcher will:
 - Pull shared cues from the STH1 packs (Drowning music, 1Up jingle,
   Score Add / Event SFX)
 - Synthesize the `_F` speed-shoes music variants by resampling zone
-  tracks to 1.2x tempo (Origins doesn't ship these)
+  tracks to 1.25x tempo (Origins doesn't ship these)
 - Flip the GameConfig into Anniversary mode + unlock the full 7-slot
   Plus roster (Amy, Knuckles & Tails, etc.). Playing as them requires
   a Plus-enabled RSDKv4 rebuild; see BUILDING.md
