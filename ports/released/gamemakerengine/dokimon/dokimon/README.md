@@ -3,7 +3,9 @@
 ## Installation
 This port comes with the demo! You can try the game and play up until you're required to leave the first town.
 
-To use the full version, buy the game on Steam or Itch.io and copy all the data to `ports/dokimon/assets`. On first run the game will be patched. If there is an update to the game simply copy the new data to `ports/dokimon/assets` and the patcher will run again.
+To use the full version, buy the game on Steam or Itch.io and copy all the data from the Steam version to `ports/dokimon/assets`. On first run the game will be patched. If there is an update to the game simply copy the new data to `ports/dokimon/assets` and the patcher will run again.
+
+The port needs the current Steam version, as maps won't display correctly with older ones. Buying on Itch.io gets you a Steam key, so use that to download the game instead of the PORTMASTER files listed there.
 
 https://store.steampowered.com/app/2019300/Dokimon_Quest/
 
