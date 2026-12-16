@@ -991,6 +991,59 @@
   },
   {
     "version": 4,
+    "name": "dokimonfrontier.zip",
+    "items": [
+      "Dokimon Frontier.sh",
+      "dokimonfrontier"
+    ],
+    "items_opt": [],
+    "attr": {
+      "title": "Dokimon Frontier",
+      "porter": [
+        "Jeod"
+      ],
+      "desc": "A free monster-taming roguelike from the makers of Dokimon Quest. Discover up to 100 Dokimon, find rare items, and unlock Character Classes from your Ranger Skill Tree.",
+      "desc_md": null,
+      "inst": "The game is free on Steam. Copy all the data to `ports/dokimonfrontier/assets`. The patcher will run whenever it finds new files in the assets folder.",
+      "inst_md": null,
+      "genres": [
+        "rpg",
+        "strategy"
+      ],
+      "image": null,
+      "rtr": false,
+      "exp": false,
+      "runtime": [
+        "gmloadernext.squashfs"
+      ],
+      "store": [
+        {
+          "name": "Steam",
+          "gameurl": "https://store.steampowered.com/app/5589330",
+          "developerurl": ""
+        }
+      ],
+      "availability": "free",
+      "reqs": [],
+      "arch": [
+        "aarch64"
+      ],
+      "min_glibc": ""
+    },
+    "source": {
+      "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/dokimonfrontier/dokimonfrontier/screenshot.png",
+      "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/dokimonfrontier/dokimonfrontier/README.md",
+      "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/dokimonfrontier.zip",
+      "date_updated": "2026-12-16T11:54",
+      "first_seen": "2026-12-16",
+      "md5": "1034ab486f2865170785a04e71ab36d2",
+      "size": 5821302,
+      "lifetime_downloads": 0,
+      "last_commit": "[DOKIMONFRONTIER] Add port"
+    }
+  },
+  {
+    "version": 4,
     "name": "dokimon.zip",
     "items": [
       "Dokimon Quest.sh",
