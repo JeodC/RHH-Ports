@@ -1058,7 +1058,7 @@
       ],
       "desc": "Dokimon: Quest is a game where you capture monsters to battle alongside and push through the dangerous open world. In advances to uncover the the mystery about your missing friend, you must become stronger, allowing you to venture on into increasingly dangerous areas. Battle against fellow Dokimon battlers who are also on the quest to get stronger, and take down evil corporations that stand in your way and disrupt the peace.",
       "desc_md": null,
-      "inst": "Includes the demo! To use the full game, buy it on Steam or Itch.io and copy all the data to `ports/dokimon/assets`. The patcher will run whenever it finds new files in the assets folder.",
+      "inst": "Includes the demo! To use the full game, buy it on Steam or Itch.io (includes a Steam key) and copy all the data from the current Steam version to `ports/dokimon/assets`. Older versions won't display correctly. The patcher will run whenever it finds new files in the assets folder.",
       "inst_md": null,
       "genres": [
         "rpg"
@@ -1092,12 +1092,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/dokimon/dokimon/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/dokimon/dokimon/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/dokimon.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2026-12-16T11:59",
       "first_seen": "2025-11-11",
-      "md5": "7ea478005bcabccc75307ea451efa086",
-      "size": 56252009,
-      "lifetime_downloads": 131,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "0d3352de13ed4124ef68ada2292e6eb7",
+      "size": 56353048,
+      "lifetime_downloads": 133,
+      "last_commit": "[DOKIMON] Update for latest Steam release"
     }
   },
   {
