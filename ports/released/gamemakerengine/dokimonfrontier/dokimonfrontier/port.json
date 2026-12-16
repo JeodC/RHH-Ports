@@ -1,0 +1,42 @@
+{
+  "version": 4,
+  "name": "dokimonfrontier.zip",
+  "items": [
+    "Dokimon Frontier.sh",
+    "dokimonfrontier"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Dokimon Frontier",
+    "porter": [
+      "Jeod"
+    ],
+    "desc": "A free monster-taming roguelike from the makers of Dokimon Quest. Discover up to 100 Dokimon, find rare items, and unlock Character Classes from your Ranger Skill Tree.",
+    "desc_md": null,
+    "inst": "The game is free on Steam. Copy all the data to `ports/dokimonfrontier/assets`. The patcher will run whenever it finds new files in the assets folder.",
+    "inst_md": null,
+    "genres": [
+      "rpg",
+      "strategy"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [
+      "gmloadernext.squashfs"
+    ],
+    "store": [
+      {
+        "name": "Steam",
+        "gameurl": "https://store.steampowered.com/app/5589330",
+        "developerurl": ""
+      }
+    ],
+    "availability": "free",
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

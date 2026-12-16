@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gamelist>
+	<game>
+		<path>./Dokimon Frontier.sh</path>
+		<name>Dokimon Frontier</name>
+		<desc>A free monster-taming roguelike from the makers of Dokimon Quest. Discover up to 100 Dokimon, find rare items, and unlock Character Classes from your Ranger Skill Tree.</desc>
+		<image>./dokimonfrontier/cover.png</image>
+		<thumbnail>./dokimonfrontier/thumb.png</thumbnail>
+		<releasedate>20261215</releasedate>
+		<developer>Yanako RPGs</developer>
+		<genre>RPG, Strategy</genre>
+	</game>
+</gamelist>
