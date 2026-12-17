@@ -4090,12 +4090,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/spaghettikart/spaghettikart/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/spaghettikart/spaghettikart/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/spaghettikart.zip",
-      "date_updated": "2026-12-17T22:39",
+      "date_updated": "2026-12-17T23:56",
       "first_seen": "2026-01-25",
-      "md5": "ebef4f271c49c00a3e50d7df3690add6",
-      "size": 13634396,
+      "md5": "32c88baaf62b52d0456e952badeab71a",
+      "size": 13634382,
       "lifetime_downloads": 585,
-      "last_commit": "[SPAGHETTIKART] Rebuild nightly ce0f935 with a Release Torch"
+      "last_commit": "[SPAGHETTIKART] Regenerate mk64.o2r whenever Spaghettify or spaghetti.o2r is newer"
     }
   },
   {
