@@ -3512,12 +3512,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh/soh/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh/soh/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/soh.zip",
-      "date_updated": "2026-12-07T16:29",
+      "date_updated": "2026-12-17T16:14",
       "first_seen": "2025-11-11",
-      "md5": "792bce4889eaa2f01f07ab1e3243c331",
-      "size": 60649730,
-      "lifetime_downloads": 860,
-      "last_commit": "[SOH] Update to 9.3.2"
+      "md5": "dead8c481197ce657c136496ce1f0c0f",
+      "size": 60649710,
+      "lifetime_downloads": 909,
+      "last_commit": "[SOH] Stop Anchor from connecting on launch"
     }
   },
   {
