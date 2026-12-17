@@ -3683,12 +3683,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.1/sonic.1/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.1/sonic.1/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonic.1.zip",
-      "date_updated": "2026-12-15T17:06",
+      "date_updated": "2026-12-17T14:12",
       "first_seen": "2025-11-10",
-      "md5": "ec4a65b1870739b426b3547c4934c458",
-      "size": 3586600,
-      "lifetime_downloads": 254,
-      "last_commit": "[SONIC] Fix Origins music loops and missing tracks, cut patcher writes and bundle needed libs"
+      "md5": "3de6a8f45c02aa5b60891648785e1ae5",
+      "size": 3108399,
+      "lifetime_downloads": 259,
+      "last_commit": "[SONIC] Run Sonic Forever and Sonic 2 Absolute on RSDKv4-Plus"
     }
   },
   {
@@ -3734,12 +3734,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.2/sonic.2/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic.2/sonic.2/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonic.2.zip",
-      "date_updated": "2026-12-15T17:06",
+      "date_updated": "2026-12-17T14:12",
       "first_seen": "2025-11-10",
-      "md5": "281066e615447085cca6204fd956ee74",
-      "size": 3669553,
-      "lifetime_downloads": 211,
-      "last_commit": "[SONIC] Fix Origins music loops and missing tracks, cut patcher writes and bundle needed libs"
+      "md5": "62cf18d0bb4747c1d4c33708e5f108d1",
+      "size": 3191344,
+      "lifetime_downloads": 218,
+      "last_commit": "[SONIC] Run Sonic Forever and Sonic 2 Absolute on RSDKv4-Plus"
     }
   },
   {
