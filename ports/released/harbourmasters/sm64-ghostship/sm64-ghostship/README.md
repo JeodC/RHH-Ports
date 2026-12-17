@@ -1,5 +1,5 @@
 ## Information
-Ghostship binaries were built from GitHub Actions at the [HarbourMasters Autobuild Factory](https://github.com/JeodC/hm64-builder).
+Ghostship binaries were built from GitHub Actions at the [RHH-Ports Autobuilder](https://github.com/JeodC/RHH-Ports).
 
 ## Installation
 You must generate your `sm64.o2r` file with a rom that has one of the following SHAs:

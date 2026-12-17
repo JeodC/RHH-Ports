@@ -9,6 +9,8 @@
 #   copy_binary                  copy the main port binary from build dir
 #   copy_o2r                     copy the generated .o2r (warn if missing)
 #   copy_extra                   copy any extra build-dir file (e.g. gamecontrollerdb.txt)
+#   copy_torch                   copy the TorchExternal torch binary to tools/torch
+#   stamp_project_version        copy a recipe file with upstream's project() VERSION filled in
 #   package_source_zip           zip paths straight out of the project source tree
 #   package_build_zip            zip paths from a directory inside the build tree
 #   replace_libs                 replace DESTDIR/libs with PROJECT_BUILD/libs
@@ -80,6 +82,32 @@ copy_extra() {
         exit 1
     fi
     cp "$src" "$DESTDIR/$dest"
+}
+
+copy_torch() {
+    local src="$PROJECT_BUILD/TorchExternal/src/TorchExternal-build/torch"
+    if [[ ! -f "$src" ]]; then
+        echo "copy_torch: ERROR: $src not found"
+        exit 1
+    fi
+    mkdir -p "$DESTDIR/tools"
+    cp "$src" "$DESTDIR/tools/torch"
+}
+
+stamp_project_version() {
+    local src="$SRCDIR/$1" dest="$DESTDIR/$2" version
+    if ! grep -qF '@PROJECT_VERSION@' "$src" 2>/dev/null; then
+        echo "stamp_project_version: ERROR: no @PROJECT_VERSION@ in $src"
+        exit 1
+    fi
+    version=$(sed -nE 's/^project\([^ ]+ VERSION ([0-9]+\.[0-9]+\.[0-9]+).*/\1/p' "$PROJECT_SRC/CMakeLists.txt" | head -n 1)
+    if [[ -z "$version" ]]; then
+        echo "stamp_project_version: ERROR: no project() VERSION in $PROJECT_SRC/CMakeLists.txt"
+        exit 1
+    fi
+    mkdir -p "$(dirname "$dest")"
+    sed "s/@PROJECT_VERSION@/$version/g" "$src" > "$dest"
+    chmod +x "$dest"
 }
 
 package_source_zip() {
@@ -168,14 +196,7 @@ package_soh_extractor_zip() {
 #   dirs into tools/assets.zip. Preserves any non-staged files already in
 #   DESTDIR/tools (otrgen, portVersion, etc.).
 package_torch_assets() {
-    mkdir -p "$DESTDIR/tools"
-
-    local torch_bin="$PROJECT_BUILD/TorchExternal/src/TorchExternal-build/torch"
-    if [[ -f "$torch_bin" ]]; then
-        cp "$torch_bin" "$DESTDIR/tools/torch"
-    else
-        echo "package_torch_assets: WARNING: torch binary not found at $torch_bin"
-    fi
+    copy_torch
 
     rm -f "$DESTDIR/tools/assets.zip" "$DESTDIR/tools/config.yml"
 

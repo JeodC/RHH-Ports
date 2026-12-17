@@ -30,6 +30,8 @@ cd $GAMEDIR
 
 # Permissions
 $ESUDO chmod +x "$GAMEDIR/Ghostship"
+$ESUDO chmod +x "$GAMEDIR/tools/otrgen"
+$ESUDO chmod +x "$GAMEDIR/tools/torch"
 
 # -------------------- BEGIN FUNCTIONS --------------------
 
@@ -50,28 +52,6 @@ unzip_assets() {
         pm_show_error "Unable to unpack assets.zip."
         return 1
     fi
-}
-
-# Bridge baseroms/ into the game directory.
-STAGED_ROMS=""
-
-stage_baseroms() {
-    for rom in "$GAMEDIR/baseroms/"*.*64; do
-        [ -f "$rom" ] || continue
-        name=$(basename "$rom")
-        # Never clobber a rom the user already put in the game directory.
-        [ -e "$GAMEDIR/$name" ] && continue
-        if mv "$rom" "$GAMEDIR/$name"; then
-            STAGED_ROMS="$STAGED_ROMS$name
-"
-        fi
-    done
-}
-
-unstage_baseroms() {
-    printf "%s" "$STAGED_ROMS" | while IFS= read -r name; do
-        [ -f "$GAMEDIR/$name" ] && mv "$GAMEDIR/$name" "$GAMEDIR/baseroms/$name"
-    done
 }
 
 edit_json() {
@@ -96,21 +76,41 @@ unzip_assets || exit 1
 # Edit json
 edit_json
 
-# Make baseroms visible to the extractor if we still need to generate sm64.o2r
+# Regenerate sm64.o2r if it is older than Ghostship
+if [ -f "$GAMEDIR/sm64.o2r" ] && [ "$GAMEDIR/Ghostship" -nt "$GAMEDIR/sm64.o2r" ]; then
+    echo "Notice: sm64.o2r is older than Ghostship. Forcing regeneration."
+    rm -f "$GAMEDIR/sm64.o2r"
+fi
+
+# Generate sm64.o2r with Torch
 if [ ! -f "$GAMEDIR/sm64.o2r" ]; then
-    stage_baseroms
+    if find "$GAMEDIR/baseroms" "$GAMEDIR" -maxdepth 1 -type f -name "*.z64" | grep -q .; then
+        if [ -f "$controlfolder/utils/patcher.txt" ]; then
+            export PATCHER_FILE="$GAMEDIR/tools/otrgen"
+            export PATCHER_GAME="$(basename "${0%.*}")"
+            export PATCHER_TIME="under a minute"
+            export controlfolder
+            source "$controlfolder/utils/patcher.txt"
+            pid=$(pidof gptokeyb) && [ -n "$pid" ] && $ESUDO kill -9 $pid
+        else
+            pm_message "This port requires the latest version of PortMaster."
+        fi
+    else
+        pm_message "Missing ROM files! Can't generate o2r!"
+    fi
+fi
+
+if [ ! -f "$GAMEDIR/sm64.o2r" ]; then
+    echo "No o2r found, can't run the game!"
+    pm_finish
+    exit 1
 fi
 
 # Run the game
 $GPTOKEYB "Ghostship" -c "ghostship.gptk" &
 pm_platform_helper "$GAMEDIR/Ghostship" > /dev/null
 ./Ghostship
-rc=$?
 
 # Cleanup
-unstage_baseroms
-if [ $rc -eq 137 ] && [ ! -f "$GAMEDIR/sm64.o2r" ]; then
-    pm_message "Ran out of memory generating sm64.o2r. Generate it on a PC and copy it to ports/sm64-ghostship."
-fi
 rm -rf "$GAMEDIR/logs/"
 pm_finish

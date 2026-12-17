@@ -11,6 +11,8 @@ copy_o2r ghostship.o2r
 copy_extra gamecontrollerdb.txt
 replace_libs
 copy_extra config.yml
+copy_torch
+stamp_project_version otrgen tools/otrgen
 package_source_zip assets.zip assets
 
 echo "Packaging complete."

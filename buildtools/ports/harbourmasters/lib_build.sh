@@ -267,6 +267,28 @@ fix_upstream_ucustom_precision() {
     done
 }
 
+release_upstream_torch_external() {
+    local cml="$PROJECT_DIR/CMakeLists.txt"
+    local block='/ExternalProject_Add(TorchExternal/,/^[[:space:]]*)/'
+
+    if [[ ! -f "$cml" ]]; then
+        echo "release_upstream_torch_external: ERROR: $cml not found" >&2
+        return 1
+    fi
+
+    if sed -n "${block}p" "$cml" | grep -q 'CMAKE_BUILD_TYPE'; then
+        echo ">>> release_upstream_torch_external: already sets a build type"
+        return 0
+    fi
+
+    sed -i "${block}s/CMAKE_ARGS /CMAKE_ARGS -DCMAKE_BUILD_TYPE=Release /" "$cml"
+    if ! sed -n "${block}p" "$cml" | grep -qF -- '-DCMAKE_BUILD_TYPE=Release'; then
+        echo "release_upstream_torch_external: ERROR: no TorchExternal CMAKE_ARGS in $cml" >&2
+        return 1
+    fi
+    echo ">>> release_upstream_torch_external: TorchExternal builds Release"
+}
+
 # project_configure_and_build <generate-target> [extra cmake -D args...]
 #   <generate-target>  name of the asset-generation target (e.g. GenerateSohOtr,
 #                      GeneratePortO2R), or "" to skip

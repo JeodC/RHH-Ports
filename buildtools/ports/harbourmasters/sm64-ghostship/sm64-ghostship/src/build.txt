@@ -6,6 +6,7 @@ pin_submodule Torch main
 strip_upstream_cpu_option
 disable_upstream_scripting
 fix_upstream_ucustom_precision
+release_upstream_torch_external
 
 build_sdl2
 build_libzip
