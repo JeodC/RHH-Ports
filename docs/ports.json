@@ -3778,12 +3778,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic3air/sonic3air/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/sonic-collection/sonic3air/sonic3air/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sonic3air.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-17T02:00",
       "first_seen": "2025-05-18",
-      "md5": "2207cd91353d10710b748d89dbb0c75e",
-      "size": 139476909,
-      "lifetime_downloads": 203,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "a205d11e58ff8dd87617f34698ad8f5d",
+      "size": 138596219,
+      "lifetime_downloads": 211,
+      "last_commit": "[SONIC3AIR] Update to v26.03.28.0-stable"
     }
   },
   {
