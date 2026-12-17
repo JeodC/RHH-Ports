@@ -49,7 +49,8 @@ mkdir -p Oxygen/sonic3air/build/_cmake/build
 cd Oxygen/sonic3air/build/_cmake/build
 # USE_GLES=ON links GLESv2, not libglvnd's desktop GL, which devices don't
 # ship. It also defines RMX_LINUX_ENFORCE_GLES2 for rmxmedia's GL calls.
-cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_GLES=ON
+# BUILD_SDL_STATIC defaults to ON, which bypasses the device's patched SDL2.
+cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_GLES=ON -DBUILD_SDL_STATIC=OFF
 make -j$(nproc)
 cd ../../../../..
 
