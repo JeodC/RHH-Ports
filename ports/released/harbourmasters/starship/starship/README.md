@@ -1,5 +1,5 @@
 ## Information
-Starship was built from GitHub Actions at the [HarbourMasters Autobuild Factory](https://github.com/JeodC/hm64-builder).
+Starship was built from GitHub Actions at the [RHH-Ports Autobuilder](https://github.com/JeodC/RHH-Ports).
 
 ## Installation
 The supported ROMs are:

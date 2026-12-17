@@ -3,6 +3,7 @@ source /root/buildtools/ports/harbourmasters/lib_build.sh
 
 project_clone https://github.com/HarbourMasters/starship.git --recursive
 strip_upstream_cpu_option
+release_upstream_torch_external
 
 build_sdl2
 build_libzip
