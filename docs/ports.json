@@ -3558,12 +3558,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh2/soh2/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/soh2/soh2/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/soh2.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2026-12-17T19:04",
       "first_seen": "2025-11-11",
-      "md5": "639a415daf6e19481fb17ceca4f84cfb",
-      "size": 15523003,
-      "lifetime_downloads": 643,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "2d74f2be8f4823b8166827e54521c23e",
+      "size": 15522995,
+      "lifetime_downloads": 647,
+      "last_commit": "[SOH2] Point the README at the RHH-Ports autobuilder"
     }
   },
   {
