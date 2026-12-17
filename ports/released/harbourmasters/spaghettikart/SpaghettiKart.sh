@@ -60,7 +60,7 @@ if [ ! -f "$GAMEDIR/mk64.o2r" ]; then
         if [ -f "$controlfolder/utils/patcher.txt" ]; then
             export PATCHER_FILE="$GAMEDIR/tools/otrgen"
             export PATCHER_GAME="$(basename "${0%.*}")"
-            export PATCHER_TIME="5 to 10 minutes"
+            export PATCHER_TIME="under a minute"
             export controlfolder
             source "$controlfolder/utils/patcher.txt"
             pid=$(pidof gptokeyb) && [ -n "$pid" ] && $ESUDO kill -9 $pid
