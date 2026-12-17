@@ -4090,12 +4090,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/spaghettikart/spaghettikart/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/spaghettikart/spaghettikart/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/spaghettikart.zip",
-      "date_updated": "2026-12-17T19:02",
+      "date_updated": "2026-12-17T22:39",
       "first_seen": "2026-01-25",
-      "md5": "fd01d494101a8f9cfa450e60114b93c2",
-      "size": 12875277,
-      "lifetime_downloads": 582,
-      "last_commit": "[SPAGHETTIKART] Build Torch as Release and fix .v64 and .n64 conversion in otrgen"
+      "md5": "ebef4f271c49c00a3e50d7df3690add6",
+      "size": 13634396,
+      "lifetime_downloads": 585,
+      "last_commit": "[SPAGHETTIKART] Rebuild nightly ce0f935 with a Release Torch"
     }
   },
   {
