@@ -23,7 +23,7 @@ GAMEDIR="/$directory/ports/sonic.1"
 cd $GAMEDIR
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 $ESUDO chmod +x "$GAMEDIR/RSDKv4" 2>/dev/null
-$ESUDO chmod +x "$GAMEDIR/sonicforever" 2>/dev/null
+$ESUDO chmod +x "$GAMEDIR/RSDKv4Plus" 2>/dev/null
 
 # Exports
 export LD_LIBRARY_PATH="/usr/lib:$GAMEDIR/libs":$LD_LIBRARY_PATH
@@ -105,9 +105,9 @@ elif [ ! -f "$GAMEDIR/Data.rsdk" ] && [ ! -f "$GAMEDIR/Data/Game/GameConfig.bin"
 fi
 
 # Binary selection:
-#   sonicforever: spec58's RSDKv4 build for the Sonic Forever mod, used when its
-#                 flag is on. Reads a mobile Data.rsdk or the loose Origins Data/.
-#   RSDKv4:       everything else.
+#   RSDKv4Plus: RSDKv4-Plus, the engine the Sonic Forever mod is made for, used
+#               when its flag is on. Reads a mobile Data.rsdk or the loose Origins Data/.
+#   RSDKv4:     everything else.
 #
 # GameType must match the chosen binary + data:
 #   Forever + mobile       -> GameType=0 (Standalone scripts), DataFile=Data.rsdk
@@ -119,9 +119,9 @@ GAME=RSDKv4
 GAMETYPE=0
 DATAFILE=Data.rsdk
 MENU_RECREATION=true   # default: on
-if [ -f "$GAMEDIR/sonicforever" ] \
-   && grep -q "^SonicForeverMod=true" "$GAMEDIR/mods/modconfig.ini" 2>/dev/null; then
-    GAME=sonicforever
+if [ -f "$GAMEDIR/RSDKv4Plus" ] \
+   && grep -q "^Sonic Forever=true" "$GAMEDIR/mods/modconfig.ini" 2>/dev/null; then
+    GAME=RSDKv4Plus
     GAMETYPE=0
     DATAFILE=Data.rsdk
     MENU_RECREATION=false
@@ -131,8 +131,7 @@ elif [ -f "$GAMEDIR/Data/Game/GameConfig.bin" ]; then
 fi
 
 # Mutex the mod sets. Menu Recreation and Sonic Forever both provide a menu
-# system, and running both confuses the engine's start menu. Forever deletes the
-# `Menu Recreation=` line on startup, so it may need re-inserting under [mods].
+# system, and running both confuses the engine's start menu.
 MODCFG="$GAMEDIR/mods/modconfig.ini"
 if [ -f "$MODCFG" ]; then
     want="Menu Recreation=$MENU_RECREATION"
@@ -145,7 +144,7 @@ if [ -f "$MODCFG" ]; then
     fi
 fi
 
-# Sync settings.ini to match. The Forever binary deletes the GameType line on startup.
+# Sync settings.ini to match.
 INI="$GAMEDIR/settings.ini"
 if [ -f "$INI" ]; then
     if ! grep -q "^GameType=$GAMETYPE" "$INI"; then

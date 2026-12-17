@@ -1,0 +1,66 @@
+diff --git a/RSDKv4/Audio.cpp b/RSDKv4/Audio.cpp
+index d25d372..19260fd 100644
+--- a/RSDKv4/Audio.cpp
++++ b/RSDKv4/Audio.cpp
+@@ -759,6 +759,7 @@ bool PlayMusic(int track, int musStartPos)
+             if (track < 0 || track >= TRACK_COUNT) {
+                 StopMusic(true);
+                 currentMusicTrack = -1;
++                UnlockAudioDevice();
+                 return false;
+             }
+             musicStartPos     = musStartPos;
+@@ -1261,8 +1262,10 @@ void SetMusicMuffle(int effect, float volumeMultiplier)
+     if (newEffect > ACCUMULATION_BUFFER_SIZE)
+         newEffect = ACCUMULATION_BUFFER_SIZE;
+ 
+-    if (newEffect == mUnderwaterEffect)
++    if (newEffect == mUnderwaterEffect) {
++        UnlockAudioDevice();
+         return;
++    }
+ 
+     if (newEffect <= 0) {
+         // Effect gets switched off, nothing to do
+diff --git a/RSDKv4/Audio.hpp b/RSDKv4/Audio.hpp
+index 0e534a4..1875118 100644
+--- a/RSDKv4/Audio.hpp
++++ b/RSDKv4/Audio.hpp
+@@ -27,7 +27,14 @@
+ #define STREAMFILE_COUNT (2)
+ #define MIX_BUFFER_SAMPLES (256)
+ 
+-#if RETRO_USING_SDL1 || RETRO_USING_SDL2
++#if RETRO_USING_SDL2
++
++// SDL_LockAudio only locks devices opened with SDL_OpenAudio
++extern SDL_AudioDeviceID audioDevice;
++#define LockAudioDevice()   SDL_LockAudioDevice(audioDevice)
++#define UnlockAudioDevice() SDL_UnlockAudioDevice(audioDevice)
++
++#elif RETRO_USING_SDL1
+ 
+ #define LockAudioDevice()   SDL_LockAudio()
+ #define UnlockAudioDevice() SDL_UnlockAudio()
+diff --git a/RSDKv4/Video.cpp b/RSDKv4/Video.cpp
+index 08113cc..cc09ed1 100644
+--- a/RSDKv4/Video.cpp
++++ b/RSDKv4/Video.cpp
+@@ -321,7 +321,7 @@ void StopVideoPlayback()
+         // `videoPlaying` and `videoDecoder` are read by
+         // the audio thread, so lock it to prevent a race
+         // condition that results in invalid memory accesses.
+-        SDL_LockAudio();
++        LockAudioDevice();
+ 
+         if (videoSkipped && fadeMode >= 0xFF)
+             fadeMode = 0;
+@@ -338,7 +338,7 @@ void StopVideoPlayback()
+         CloseVideoBuffer();
+         videoPlaying = VIDEOSTATUS_NOTPLAYING;
+ 
+-        SDL_UnlockAudio();
++        UnlockAudioDevice();
+     }
+ }
+ 

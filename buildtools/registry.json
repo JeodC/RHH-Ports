@@ -17,7 +17,7 @@
       "upstream_repo": "RSDKModding/RSDKv4-Decompilation",
       "track": "release",
       "commit_prefix": "RSDKV4",
-      "artifacts": ["RSDKv4", "libs"]
+      "artifacts": ["RSDKv4", "RSDKv4Plus", "libs"]
     },
     "rsdkv5": {
       "port_dir": "buildtools/ports/sonic/rsdkv5/rsdkv5",

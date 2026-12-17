@@ -7,6 +7,7 @@ DESTDIR=$2
 cd "$DESTDIR" || { echo "DESTDIR not found: $DESTDIR"; exit 1; }
 
 cp "$SRCDIR/RSDKv4-Decompilation/build/RSDKv4" "$DESTDIR/RSDKv4"
+cp "$SRCDIR/RSDKv4-Decompilation/rsdkv4-plus/build/RSDKv4Plus" "$DESTDIR/RSDKv4Plus"
 
 rm -rf ./libs
 cp -r "$SRCDIR/RSDKv4-Decompilation/build/libs" .

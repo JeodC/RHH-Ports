@@ -65,17 +65,17 @@ To add more mods, drop them into the `mods/` folder. Enable/disable from the dev
 
 ### Sonic 2 Absolute
 
-The port ships a `sonic2absolute` binary, a custom RSDKv4 build by spec58 for the [Sonic 2 Absolute](https://teamforeveronline.wixsite.com/home/sonic-2-absolute) mod. The mod is **not** included. To use it:
+The port ships `RSDKv4Plus`, a build of [RSDKv4-Plus](https://github.com/prodnw/rsdkv4-plus), for the [Sonic 2 Absolute](https://teamforeverdev.github.io/) mod. The mod is **not** included. To use it:
 
-1. Download the Sonic 2 Absolute `Mod Only` release from the project site above and drop the folder into `mods/`.
-2. Set `Sonic2Absolute=true` under `[mods]` in `mods/modconfig.ini`.
-3. Launch. The port automatically switches to the `sonic2absolute` binary when both conditions are met, disables the Menu Recreation mod (Absolute brings its own menu), and sets `GameType=0` in settings.ini.
+1. Download the latest `ModOnly` zip from [TeamForeverDev/Sonic2Absolute](https://github.com/TeamForeverDev/Sonic2Absolute) and copy the `Sonic 2 Absolute` folder from its `Mods` folder into `mods/`.
+2. Set `Sonic 2 Absolute=true` under `[mods]` in `mods/modconfig.ini`.
+3. Launch. The port automatically switches to `RSDKv4Plus` when both conditions are met, disables the Menu Recreation mod (Absolute brings its own menu), and sets `GameType=0` in settings.ini.
 
 Works on either mobile `Data.rsdk` or loose Origins-extracted data. Turning the flag back off returns to the standard `RSDKv4` binary + Menu Recreation automatically.
 
 ## Rebuilding
 
-See [BUILDING.md](BUILDING.md) if you want to rebuild RSDKv4 with Plus-roster characters unlocked (Amy, Knuckles & Tails, etc.).
+See [BUILDING.md](BUILDING.md) if you want to rebuild RSDKv4 or RSDKv4Plus with Plus-roster characters unlocked (Amy, Knuckles & Tails, etc.).
 
 ## Thanks
 
@@ -83,4 +83,5 @@ See [BUILDING.md](BUILDING.md) if you want to rebuild RSDKv4 with Plus-roster ch
 - [Rubberduckycooly](https://github.com/Rubberduckycooly/Sonic-1-2-2013-Decompilation)
   for the decompilation work that makes this possible
 - Leonx254 — Menu Recreation mod
+- [ProdNW](https://github.com/prodnw/rsdkv4-plus) and Team Forever — RSDKv4-Plus
 - Testers and Devs from the PortMaster Discord

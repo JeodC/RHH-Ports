@@ -49,17 +49,17 @@ To add more mods, drop them into the `mods/` folder. Enable/disable from the dev
 
 ### Sonic Forever
 
-The port ships a `sonicforever` binary, a custom RSDKv4 build by spec58 for the [Sonic Forever](https://teamforeveronline.wixsite.com/home) mod. The mod is **not** included. To use it:
+The port ships `RSDKv4Plus`, a build of [RSDKv4-Plus](https://github.com/prodnw/rsdkv4-plus), for the [Sonic Forever](https://teamforeverdev.github.io/) mod. The mod is **not** included. To use it:
 
-1. Download the Sonic Forever `Mod Only` release from the project site above and drop the folder into `mods/`.
-2. Set `SonicForeverMod=true` under `[mods]` in `mods/modconfig.ini`.
-3. Launch. The port automatically switches to the `sonicforever` binary when both conditions are met, disables the Menu Recreation mod (Forever brings its own menu), and sets `GameType=0` in settings.ini.
+1. Download the latest `ModOnly` zip from [TeamForeverDev/Sonic1Forever](https://github.com/TeamForeverDev/Sonic1Forever) and copy the `Sonic Forever` folder from its `Mods` folder into `mods/`.
+2. Set `Sonic Forever=true` under `[mods]` in `mods/modconfig.ini`.
+3. Launch. The port automatically switches to `RSDKv4Plus` when both conditions are met, disables the Menu Recreation mod (Forever brings its own menu), and sets `GameType=0` in settings.ini.
 
 Works on either mobile `Data.rsdk` or loose Origins-extracted data. Turning the flag back off returns to the standard `RSDKv4` binary + Menu Recreation automatically.
 
 ## Rebuilding
 
-See [BUILDING.md](BUILDING.md) if you want to rebuild RSDKv4 with Plus-roster characters unlocked (Amy, Knuckles & Tails, etc.).
+See [BUILDING.md](BUILDING.md) if you want to rebuild RSDKv4 or RSDKv4Plus with Plus-roster characters unlocked (Amy, Knuckles & Tails, etc.).
 
 ## Thanks
 
@@ -67,5 +67,5 @@ See [BUILDING.md](BUILDING.md) if you want to rebuild RSDKv4 with Plus-roster ch
 - [Rubberduckycooly](https://github.com/Rubberduckycooly/Sonic-1-2-2013-Decompilation)
   for the decompilation work that makes this possible
 - Leonx254 — Menu Recreation mod
-- spec58 — custom RSDKv4 binary for Sonic Forever compatibility
+- [ProdNW](https://github.com/prodnw/rsdkv4-plus) and Team Forever — RSDKv4-Plus
 - Testers and Devs from the PortMaster Discord

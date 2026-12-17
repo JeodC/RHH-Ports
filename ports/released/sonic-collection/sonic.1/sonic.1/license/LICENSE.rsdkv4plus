@@ -1,0 +1,15 @@
+The `RSDKv4Plus` binary shipped in this port is built from RSDKv4-Plus, a
+fork of the RSDKv4 decompilation and the engine Sonic Forever is made for.
+The build recipe is `buildtools/ports/sonic/rsdkv4/` in the RHH-Ports repo.
+It applies one patch, `rsdkv4plus-audio-lock.patch`, which makes the
+engine's audio locks lock the audio device it opens.
+
+RSDKv4-Plus is released under the same RSDKv3/v4 Decompilation Source Code
+License v2 that governs the upstream decomp — see `LICENSE.rsdkv4` in this
+folder for the full text. As the license requires, the binary is built with
+DLC disabled.
+
+Upstream references:
+  https://github.com/prodnw/rsdkv4-plus                 (fork source)
+  https://github.com/RSDKModding/RSDKv4-Decompilation   (parent decomp)
+  https://github.com/TeamForeverDev/Sonic1Forever     (Sonic Forever)

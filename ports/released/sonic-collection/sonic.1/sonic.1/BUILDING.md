@@ -37,3 +37,28 @@ This adds the Anniversary-mode roster: `SONIC AND TAILS`,
    cmake --build build --config Release -j$(nproc)
    ```
 3. Copy `build/RSDKv4` into `ports/sonic.1/`, replacing the shipped binary. The port's patchscript already expands `Data/Game/GameConfig.bin` to the full seven-slot Plus roster (SONIC, TAILS, KNUCKLES, SONIC AND TAILS, KNUCKLES AND TAILS, AMY, AMY AND TAILS) at extraction time, so Amy shows up correctly in the dev menu as soon as you boot the Plus-enabled binary. No RetroED work needed.
+
+## Sonic Forever (`RSDKv4Plus`)
+
+To enable Plus characters for Sonic Forever, rebuild `RSDKv4Plus` the same way:
+
+1. Clone RSDKv4-Plus:
+   ```
+   git clone --recursive https://github.com/prodnw/rsdkv4-plus.git
+   cd rsdkv4-plus
+   git apply <RHH-Ports>/buildtools/ports/sonic/rsdkv4/rsdkv4/src/rsdkv4plus-audio-lock.patch
+   ```
+2. Configure with Plus enabled:
+   ```
+   cmake -B build \
+     -DCMAKE_BUILD_TYPE=Release \
+     -DRETRO_OUTPUT_NAME=RSDKv4Plus \
+     -DRETRO_USE_HW_RENDER=OFF \
+     -DRETRO_DISABLE_PLUS=OFF \
+     -DRETRO_FORCE_CASE_INSENSITIVE=ON \
+     -DRETRO_ACCEPT_OLD_SYNTAX=ON \
+     -DCMAKE_CXX_FLAGS="-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0" \
+     -DCMAKE_EXE_LINKER_FLAGS="-pthread"
+   cmake --build build --config Release -j$(nproc)
+   ```
+3. Copy `build/RSDKv4Plus` into `ports/sonic.1/`, replacing the shipped binary.
