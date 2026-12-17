@@ -1,5 +1,5 @@
 ## Information
-2Ship2Harkinian binaries were built from GitHub Actions at the [HarbourMasters Autobuild Factory](https://github.com/JeodC/hm64-builder).
+2Ship2Harkinian binaries were built from GitHub Actions at the [RHH-Ports Autobuilder](https://github.com/JeodC/RHH-Ports).
 
 ## Installation
 You must generate your `mm.o2r` file with a rom that has one of the following SHAs:
