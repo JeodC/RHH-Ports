@@ -70,8 +70,7 @@ fi
 
 # Warn if sf64.o2r is older than Starship or starship.o2r
 if [ -f "$GAMEDIR/sf64.o2r" ]; then
-    if [ -f "$GAMEDIR/Starship" ] && [ "$GAMEDIR/Starship" -nt "$GAMEDIR/sf64.o2r" ] \
-       || [ -f "$GAMEDIR/starship.o2r" ] && [ "$GAMEDIR/starship.o2r" -nt "$GAMEDIR/sf64.o2r" ]; then
+    if [ "$GAMEDIR/Starship" -nt "$GAMEDIR/sf64.o2r" ] || [ "$GAMEDIR/starship.o2r" -nt "$GAMEDIR/sf64.o2r" ]; then
         echo "Notice: sf64.o2r is older than Starship and/or starship.o2r. Forcing regeneration."
         rm -f "$GAMEDIR/sf64.o2r"
         REGEN=1
@@ -86,7 +85,7 @@ if [ ! -f "$GAMEDIR/sf64.o2r" ]; then
         if [ -f "$controlfolder/utils/patcher.txt" ]; then
             export PATCHER_FILE="$GAMEDIR/tools/otrgen"
             export PATCHER_GAME="$(basename "${0%.*}")"
-            export PATCHER_TIME="5 to 10 minutes"
+            export PATCHER_TIME="under a minute"
             export controlfolder
             source "$controlfolder/utils/patcher.txt"
             pid=$(pidof gptokeyb) && [ -n "$pid" ] && $ESUDO kill -9 $pid
