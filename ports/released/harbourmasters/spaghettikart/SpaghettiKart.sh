@@ -44,8 +44,7 @@ fi
 
 # Warn if mk64.o2r is older than Spaghettify or spaghetti.o2r
 if [ -f "$GAMEDIR/mk64.o2r" ]; then
-    if [ -f "$GAMEDIR/Spaghettify" ] && [ "$GAMEDIR/Spaghettify" -nt "$GAMEDIR/mk64.o2r" ] \
-       || [ -f "$GAMEDIR/spaghetti.o2r" ] && [ "$GAMEDIR/spaghetti.o2r" -nt "$GAMEDIR/mk64.o2r" ]; then
+    if [ "$GAMEDIR/Spaghettify" -nt "$GAMEDIR/mk64.o2r" ] || [ "$GAMEDIR/spaghetti.o2r" -nt "$GAMEDIR/mk64.o2r" ]; then
         echo "Notice: mk64.o2r is older than Spaghettify and/or spaghetti.o2r. Forcing regeneration."
         rm -f "$GAMEDIR/mk64.o2r"
         REGEN=1
