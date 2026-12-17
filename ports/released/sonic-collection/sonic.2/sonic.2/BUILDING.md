@@ -11,6 +11,7 @@ covers rebuilding from source if you want to enable Plus-mode characters
 | `RETRO_REVISION` | `3` | Universal binary; runtime detects Origins vs mobile data |
 | `RETRO_USE_HW_RENDER` | `OFF` | Menu Recreation mod supplies a 2D menu; no GL required |
 | `RETRO_DISABLE_PLUS` | `ON` | Four-character classic set (Sonic / Tails / Knuckles / Sonic & Tails) |
+| `CMAKE_CXX_FLAGS` | `-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0` | Fortified builds abort on script function names over 31 characters |
 
 The build runs inside an aarch64 Debian chroot (or WSL2 equivalent).
 Build automation lives in `buildtools/ports/sonic/rsdkv4/` in the RHH-Ports repo.
@@ -26,6 +27,7 @@ the engine-side Plus implementation.
    ```
    git clone --recursive https://github.com/RSDKModding/RSDKv4-Decompilation.git
    cd RSDKv4-Decompilation
+   git apply <RHH-Ports>/buildtools/ports/sonic/rsdkv4/rsdkv4/src/rsdkv4-audio-lock.patch
    ```
 2. Configure with Plus enabled:
    ```
@@ -34,6 +36,7 @@ the engine-side Plus implementation.
      -DRETRO_REVISION=3 \
      -DRETRO_USE_HW_RENDER=OFF \
      -DRETRO_DISABLE_PLUS=OFF \
+     -DCMAKE_CXX_FLAGS="-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0" \
      -DCMAKE_EXE_LINKER_FLAGS="-pthread"
    cmake --build build --config Release -j$(nproc)
    ```

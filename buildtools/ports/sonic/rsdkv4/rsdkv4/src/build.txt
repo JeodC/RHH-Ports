@@ -25,6 +25,8 @@ else
   git checkout $(git describe --tags `git rev-list --tags --max-count=1`)
 fi
 
+git apply ../rsdkv4-audio-lock.patch
+
 # REVISION=3 is the universal binary. REV03's >= macros include earlier
 # revisions' code, and it detects Origins or mobile data at runtime.
 # RETRO_USE_HW_RENDER=OFF drops GLEW. The HW path is desktop GL fixed-function
@@ -34,6 +36,7 @@ cmake -B build \
   -DRETRO_REVISION=3 \
   -DRETRO_USE_HW_RENDER=OFF \
   -DRETRO_DISABLE_PLUS=ON \
+  -DCMAKE_CXX_FLAGS="-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0" \
   -DCMAKE_EXE_LINKER_FLAGS="-pthread"
 
 cmake --build build --config Release -j$(nproc)

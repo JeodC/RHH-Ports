@@ -1,0 +1,32 @@
+diff --git a/RSDKv4/Audio.cpp b/RSDKv4/Audio.cpp
+index 8cfa77c..2e3068b 100644
+--- a/RSDKv4/Audio.cpp
++++ b/RSDKv4/Audio.cpp
+@@ -567,6 +567,7 @@ bool PlayMusic(int track, int musStartPos)
+             if (track < 0 || track >= TRACK_COUNT) {
+                 StopMusic(true);
+                 currentMusicTrack = -1;
++                UnlockAudioDevice();
+                 return false;
+             }
+             musicStartPos     = musStartPos;
+diff --git a/RSDKv4/Audio.hpp b/RSDKv4/Audio.hpp
+index b257ad9..74f0703 100644
+--- a/RSDKv4/Audio.hpp
++++ b/RSDKv4/Audio.hpp
+@@ -16,7 +16,14 @@
+ 
+ #define MIX_BUFFER_SAMPLES (256)
+ 
+-#if RETRO_USING_SDL1 || RETRO_USING_SDL2
++#if RETRO_USING_SDL2
++
++// SDL_LockAudio only locks devices opened with SDL_OpenAudio
++extern SDL_AudioDeviceID audioDevice;
++#define LockAudioDevice()   SDL_LockAudioDevice(audioDevice)
++#define UnlockAudioDevice() SDL_UnlockAudioDevice(audioDevice)
++
++#elif RETRO_USING_SDL1
+ 
+ #define LockAudioDevice()   SDL_LockAudio()
+ #define UnlockAudioDevice() SDL_UnlockAudio()
