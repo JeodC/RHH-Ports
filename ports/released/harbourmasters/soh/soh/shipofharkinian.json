@@ -14,9 +14,7 @@
                         "Type": "RGBA"
                     }
                 },
-                "Enabled": 1,
                 "Host": "anchor.hm64.org",
-                "LastClientId": 3493,
                 "Name": "Player",
                 "Port": 43383,
                 "RoomId": "soh-global",
