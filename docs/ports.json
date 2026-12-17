@@ -3466,12 +3466,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/sm64-ghostship/sm64-ghostship/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/sm64-ghostship/sm64-ghostship/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/sm64-ghostship.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2026-12-17T19:00",
       "first_seen": "2026-01-18",
-      "md5": "e6e1d6d3c815b8d35e970a02529cf1fd",
-      "size": 7336134,
-      "lifetime_downloads": 755,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "bd3446b60edcf3bd34187c756c2a05c6",
+      "size": 9810816,
+      "lifetime_downloads": 757,
+      "last_commit": "[GHOSTSHIP] Generate sm64.o2r with Torch in the patcher before launch"
     }
   },
   {
