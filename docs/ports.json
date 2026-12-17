@@ -4253,12 +4253,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/starship/starship/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/starship/starship/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/starship.zip",
-      "date_updated": "2026-12-17T19:03",
+      "date_updated": "2026-12-17T23:57",
       "first_seen": "2025-11-11",
-      "md5": "ecec6552286467ed12cdc0a1ebbab067",
-      "size": 6912054,
-      "lifetime_downloads": 699,
-      "last_commit": "[STARSHIP] Build Torch as Release and fix ROM conversion and failure messages in otrgen"
+      "md5": "693964cc7b5bf480ef06f1391f818a66",
+      "size": 6912037,
+      "lifetime_downloads": 702,
+      "last_commit": "[STARSHIP] Regenerate sf64.o2r whenever Starship or starship.o2r is newer, and shorten the patcher estimate"
     }
   },
   {
