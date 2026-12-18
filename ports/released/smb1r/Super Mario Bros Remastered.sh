@@ -29,6 +29,9 @@ $ESUDO chmod +x "$GAMEDIR/SMB1R.arm64"
 $ESUDO chmod +x "$GAMEDIR/tools/splash"
 $ESUDO chmod +r "$GAMEDIR/tools/crc32.py"
 
+# curl uses PortMaster's CA certificates
+[ -f "$controlfolder/exlibs/certifi/cacert.pem" ] && export CURL_CA_BUNDLE="$controlfolder/exlibs/certifi/cacert.pem"
+
 # Exports
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export GODOT_SILENCE_ROOT_WARNING=1
