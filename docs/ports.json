@@ -5293,12 +5293,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-ladxhd/zelda-ladxhd/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-ladxhd/zelda-ladxhd/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-ladxhd.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-18T12:10",
       "first_seen": "2026-07-09",
-      "md5": "7dfac1175800b30666e32a8795f40220",
-      "size": 1761405,
-      "lifetime_downloads": 853,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "091d83e856e31ab6b881d59a4188038e",
+      "size": 1761466,
+      "lifetime_downloads": 864,
+      "last_commit": "[LADXHD] Download with PortMaster's CA certificates"
     }
   },
   {
