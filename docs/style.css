@@ -1196,14 +1196,14 @@ details[open] summary {
 @media (max-width: 1000px) {
 	.site-header,
 	.above-grid {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.site-header > *,
 	.above-grid > * {
 		grid-column: 1;
 	}
 	.page-layout {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.page-left,
 	.page-right {
