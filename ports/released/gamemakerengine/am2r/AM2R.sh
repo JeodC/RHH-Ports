@@ -26,6 +26,9 @@ RELEASES_URL="https://api.github.com/repos/PatchDev-AM2ARM/AM2ARM/releases"
 cd $GAMEDIR
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
+# curl uses PortMaster's CA certificates
+[ -f "$controlfolder/exlibs/certifi/cacert.pem" ] && export CURL_CA_BUNDLE="$controlfolder/exlibs/certifi/cacert.pem"
+
 # Mount gmloadernext runtime
 GMLOADER="$HOME/gmloadernext"
 GMLOADER_RUNTIME="$controlfolder/libs/gmloadernext.squashfs"
@@ -91,7 +94,7 @@ if [ "$need_patch" = "1" ]; then
         export controlfolder ESUDO DEVICE_ARCH UPSTREAM_ZIP UPSTREAM_TAG
         chmod +x "$PATCHER_FILE"
         source "$controlfolder/utils/patcher.txt"
-        $ESUDO kill -9 $(pidof gptokeyb)
+        pid=$(pidof gptokeyb) && [ -n "$pid" ] && $ESUDO kill -9 $pid
     else
         echo "This port requires the latest version of PortMaster."
     fi

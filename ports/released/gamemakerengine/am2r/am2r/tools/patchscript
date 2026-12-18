@@ -36,8 +36,10 @@ prepare_system() {
     fi
 
     rm -rf "$TMPDIR"
-    local need=400
-    ls "$DATADIR"/mus*.ogg >/dev/null 2>&1 || need=650
+    local need=400 track
+    for track in $(awk '{ print tolower($1) }' "$GAMEDIR/tools/hq-music.txt"); do
+        [ -f "$DATADIR/$track" ] || need=650
+    done
     if [ "$(df -Pk "$GAMEDIR" | awk 'NR==2 {print $4}')" -lt $((need * 1024)) ]; then
         emit_fail_msg "Not enough free space. $need MB is needed."
         return 1
@@ -176,7 +178,7 @@ extract_hq() {
     for zip in "$DATADIR"/*.zip; do
         "$SEVENZIP" l "$zip" 2>/dev/null | grep -q 'HDR_HQ_in-game_music' || continue
         echo "Using the HQ music in ${zip##*/}."
-        "$SEVENZIP" e -y -o"$TMPDIR/hq" "$zip" -r '*HDR_HQ_in-game_music/*.ogg' >/dev/null 2>&1
+        "$SEVENZIP" e -y -o"$TMPDIR/hq" "$zip" -r '*HDR_HQ_in-game_music/*.ogg' >/dev/null
         for track in "$TMPDIR"/hq/*.ogg; do
             [ -f "$track" ] && mv -f "$track" "$TMPDIR/music/$(basename "$track" | tr '[:upper:]' '[:lower:]')"
         done
@@ -198,6 +200,7 @@ get_music() {
         missing_tracks > "$TMPDIR/tracks"
     fi
 
+    [ -s "$TMPDIR/tracks" ] && echo "Missing tracks: $(tr '\n' ' ' < "$TMPDIR/tracks")"
     for tries in 1 2 3; do
         [ -s "$TMPDIR/tracks" ] || return 0
         if [ -n "$UPSTREAM_ZIP" ]; then
