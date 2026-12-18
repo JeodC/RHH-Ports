@@ -41,12 +41,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/am2r/am2r/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/am2r/am2r/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/am2r.zip",
-      "date_updated": "2026-12-14T20:23",
+      "date_updated": "2026-12-18T12:07",
       "first_seen": "2025-05-18",
-      "md5": "88deac23fd17a7cc024cadb13b757002",
-      "size": 34989183,
-      "lifetime_downloads": 608,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "3751911ab5f7f942ffd819ae804198ab",
+      "size": 34989294,
+      "lifetime_downloads": 616,
+      "last_commit": "[AM2R] Download with PortMaster's CA certificates and fix the music space check"
     }
   },
   {
