@@ -28,6 +28,9 @@ RELEASES_LATEST_URL="https://gitlab.com/api/v4/projects/bighead.0%2Fladxhd_updat
 cd "$GAMEDIR/data"
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
+# curl uses PortMaster's CA certificates
+[ -f "$controlfolder/exlibs/certifi/cacert.pem" ] && export CURL_CA_BUNDLE="$controlfolder/exlibs/certifi/cacert.pem"
+
 # Honor the update-check toggle the user set in the patcher screen.
 update_check_enabled=1
 if [ -f "$UPDATE_CHECK_FILE" ] && [ "$(cat "$UPDATE_CHECK_FILE" 2>/dev/null)" = "0" ]; then
