@@ -4346,12 +4346,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/smb1r/smb1r/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/smb1r/smb1r/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/smb1r.zip",
-      "date_updated": "2026-12-14T20:51",
+      "date_updated": "2026-12-18T12:08",
       "first_seen": "2025-09-15",
-      "md5": "e7a6be6329623f9cb662da218244b1ab",
-      "size": 67780136,
-      "lifetime_downloads": 797,
-      "last_commit": "Clean up more comments and documentation, deduplicate build scripts"
+      "md5": "ee24216881940a63df730f6248147dab",
+      "size": 67780199,
+      "lifetime_downloads": 810,
+      "last_commit": "[SMB1R] Download with PortMaster's CA certificates"
     }
   },
   {
