@@ -28,6 +28,9 @@ GAMEDIR="/$directory/ports/valleycore"
 cd $GAMEDIR
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
+# curl uses PortMaster's CA certificates
+[ -f "$controlfolder/exlibs/certifi/cacert.pem" ] && export CURL_CA_BUNDLE="$controlfolder/exlibs/certifi/cacert.pem"
+
 # Setup permissions
 for f in \
     "$GAMEDIR/gamedata/Stardew Valley" \
