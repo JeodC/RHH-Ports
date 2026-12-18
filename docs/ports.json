@@ -5059,12 +5059,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-dusklight/zelda-dusklight/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/zelda-dusklight/zelda-dusklight/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/zelda-dusklight.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-18T11:13",
       "first_seen": "2026-05-12",
-      "md5": "0c32450fa76eff0edde9b0de91efb917",
-      "size": 39937777,
-      "lifetime_downloads": 986,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "01fb84e440c36ee309132c845c78c26d",
+      "size": 39980326,
+      "lifetime_downloads": 991,
+      "last_commit": "[DUSKLIGHT] Update to v2.0.4"
     }
   },
   {
