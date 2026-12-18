@@ -4208,12 +4208,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/valleycore/valleycore/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/valleycore/valleycore/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/valleycore.zip",
-      "date_updated": "2026-12-14T20:25",
+      "date_updated": "2026-12-18T12:09",
       "first_seen": "2025-11-29",
-      "md5": "ebf78e5182176279ee08f232c1fe9d63",
-      "size": 2097408,
-      "lifetime_downloads": 503,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "6a4a3c37e92f9a133729d17431747dfa",
+      "size": 2097470,
+      "lifetime_downloads": 507,
+      "last_commit": "[VALLEYCORE] Download with PortMaster's CA certificates"
     }
   },
   {
