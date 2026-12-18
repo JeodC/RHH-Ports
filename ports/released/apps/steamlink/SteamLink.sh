@@ -34,6 +34,9 @@ export QT_VERSION=$(ls -d $GAMEDIR/Qt-* 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.
 cd $GAMEDIR
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
+# curl uses PortMaster's CA certificates
+[ -f "$controlfolder/exlibs/certifi/cacert.pem" ] && export CURL_CA_BUNDLE="$controlfolder/exlibs/certifi/cacert.pem"
+
 # Permissions
 chmod +x -R "$GAMEDIR/config"
 chmod +x "$GAMEDIR/bin/bsdtar"
