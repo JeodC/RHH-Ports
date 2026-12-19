@@ -31,11 +31,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          matches="$(find buildtools/ports/rusty ports/released/rusty -type f \\
+          matches="$(find buildtools/ports/rusty ports/released/rusty -type f \
             \( -iname '*.hdi' -o -iname '*.rom' -o -iname '*.bin' \) -print)"
           if [[ -n "$matches" ]]; then
             echo "::error::Rusty game-data files must not be committed:"
-            printf '%s\\n' "$matches"
+            printf '%s\n' "$matches"
             exit 1
           fi
           echo "No Rusty ROM/game-data payloads found."
