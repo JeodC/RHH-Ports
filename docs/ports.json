@@ -6041,50 +6041,5 @@
       "lifetime_downloads": 224,
       "last_commit": "[GMS] Remove unneeded license files and add missing ones"
     }
-  },
-  {
-    "version": 4,
-    "name": "rusty.zip",
-    "items": [
-      "Rusty.sh",
-      "rusty"
-    ],
-    "items_opt": [],
-    "attr": {
-      "title": "Rusty",
-      "porter": [
-        "CrispyBuns"
-      ],
-      "desc": "A recompilation of Rusty, a PC-98 action platform game. Play as a vampire hunter and battle monsters across challenging stages.",
-      "desc_md": null,
-      "inst": "Place the required original game files in `gamedata`. See `gamedata/README.txt` for the exact file names and requirements.",
-      "inst_md": null,
-      "genres": [
-        "action",
-        "platformer"
-      ],
-      "image": null,
-      "rtr": false,
-      "exp": false,
-      "runtime": [],
-      "store": [],
-      "availability": "paid",
-      "reqs": [],
-      "arch": [
-        "aarch64"
-      ],
-      "min_glibc": null
-    },
-    "source": {
-      "screenshot_url": "https://raw.githubusercontent.com/CrispyBuns/RHH-Ports/main/ports/released/rusty/rusty/screenshot.jpg",
-      "readme_url": "",
-      "download_url": "https://github.com/CrispyBuns/RHH-Ports/releases/download/ports-latest/rusty.zip",
-      "date_updated": "2026-12-19T15:03",
-      "first_seen": "2026-12-16",
-      "md5": "b939ddc6b3e90b9fd2f87777cb95adf4",
-      "size": 2976401,
-      "lifetime_downloads": 3,
-      "last_commit": "Add Rusty recomp PortMaster build support"
-    }
   }
 ]
