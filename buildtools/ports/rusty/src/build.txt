@@ -1,0 +1,54 @@
+#!/bin/bash
+set -euo pipefail
+source /root/buildtools/lib_common.sh
+: "${REPO_URL:?Build Ports did not provide REPO_URL}"
+: "${REF:?Build Ports did not provide the resolved upstream commit}"
+: "${RUSTY_ROM_TOKEN:?RUSTY_ROM_TOKEN secret is required to fetch private game assets}"
+git_clone_retry "$REPO_URL" rusty-src
+cd rusty-src
+git checkout "$REF"
+# Private game images/ROMs are build inputs only and never enter the public output.
+auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$RUSTY_ROM_TOKEN" | base64 -w0)"
+GIT_TERMINAL_PROMPT=0 git -c "http.https://github.com/.extraheader=$auth_header" \
+  clone --depth 1 https://github.com/CrispyBuns/Rusty-Rom.git ../rom-assets
+unset auth_header RUSTY_ROM_TOKEN
+mkdir -p roms build/files/ja build/files/base build/unpacked/ja build/unpacked/base
+cp ../rom-assets/rusty.hdi roms/rusty.hdi
+cp ../rom-assets/english.hdi roms/english.hdi
+cp ../rom-assets/font.rom roms/FONT.ROM
+cp ../rom-assets/ym2608_adpcm_rom.bin roms/ym2608_adpcm_rom.bin
+test "$(stat -c %s roms/FONT.ROM)" -eq 288768
+test "$(stat -c %s roms/ym2608_adpcm_rom.bin)" -eq 8192
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+uv python install 3.11
+uv sync --python 3.11
+uv run python tools/extract.py roms/rusty.hdi -o build/files/ja
+uv run python tools/lz_unpack.py build/files/ja/RUSTY build/unpacked/ja --copy-plain
+uv run python tools/exepack.py build/unpacked/ja
+uv run python tools/extract.py roms/english.hdi -o build/files/base
+uv run python tools/lz_unpack.py build/files/base build/unpacked/base --copy-plain
+uv run python tools/exepack.py build/unpacked/base
+test -f build/unpacked/ja/BOOT.COM
+test -f build/unpacked/base/BOOT.COM
+sed -i 's/set(C_WARNINGS -Wall -Wextra -Werror)/set(C_WARNINGS -Wall -Wextra)/' CMakeLists.txt
+sed -i 's/set(C_OPTIONS -O2 ${C_WARNINGS})/set(C_OPTIONS -O3 ${C_WARNINGS})/' CMakeLists.txt
+sed -i 's/target_compile_options(rusty_sound PRIVATE -O2 -w)/target_compile_options(rusty_sound PRIVATE -O3 -w)/' CMakeLists.txt
+sed -i 's|"\$ORIGIN/lib"|"\$ORIGIN/libs"|' CMakeLists.txt
+cmake --preset linux-release -DRUSTY_ENGLISH=ON -DCMAKE_PREFIX_PATH=/usr/local \
+  -DCMAKE_C_FLAGS="-DARM -O3 -flto -march=native -mtune=native" \
+  -DCMAKE_CXX_FLAGS="-DARM -O3 -flto -march=native -mtune=native" \
+  -DCMAKE_EXE_LINKER_FLAGS="-flto"
+cmake --build --preset linux-release --parallel "$(nproc)"
+stage="$PWD/../stage"
+rm -rf "$stage"
+mkdir -p "$stage/libs" "$stage/gamedata"
+install -m 0755 build/linux-release/rusty "$stage/rusty"
+install -m 0644 /opt/sdl3-shim/libSDL3.so.0 "$stage/libs/libSDL3.so.0"
+install -m 0644 packaging/README.txt "$stage/README.txt"
+install -m 0644 packaging/portable.txt "$stage/portable.txt"
+install -m 0644 LICENSE "$stage/LICENSE"
+install -m 0644 ../gamedata-README.txt "$stage/gamedata/README.txt"
+install -m 0755 ../rusty.sh "$stage/rusty.sh"
+check_needed "$stage/rusty" "$stage/libs"
+echo "Rusty ARM64 PortMaster build staged successfully."

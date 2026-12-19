@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+SRCDIR=$1
+DESTDIR=$2
+cd "$DESTDIR" || { echo "DESTDIR not found: $DESTDIR"; exit 1; }
+rm -rf ./rusty ./rusty.sh ./libs ./gamedata ./README.txt ./portable.txt ./LICENSE
+cp -a "$SRCDIR/stage/." "$DESTDIR/"
+chmod +x ./rusty ./rusty.sh
+echo "Rusty PortMaster package staged. Add your own game files to gamedata/."
