@@ -1,0 +1,50 @@
+name: Rusty PR checks (no ROM data)
+
+on:
+  pull_request:
+    paths:
+      - "buildtools/ports/rusty/**"
+      - "ports/released/rusty/**"
+      - "docs/ports.json"
+      - ".github/workflows/rusty-pr-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Rusty packaging without game data
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v5
+
+      - name: Validate shell scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n buildtools/ports/rusty/src/build.txt
+          bash -n buildtools/ports/rusty/src/retrieve-products.txt
+
+      - name: Verify no Rusty ROM payloads are tracked
+        shell: bash
+        run: |
+          set -euo pipefail
+          matches="$(find buildtools/ports/rusty ports/released/rusty -type f \\
+            \( -iname '*.hdi' -o -iname '*.rom' -o -iname '*.bin' \) -print)"
+          if [[ -n "$matches" ]]; then
+            echo "::error::Rusty game-data files must not be committed:"
+            printf '%s\\n' "$matches"
+            exit 1
+          fi
+          echo "No Rusty ROM/game-data payloads found."
+
+      - name: Validate Rusty registry entry
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -e '
+            [.[] | select(.name == "rusty.zip")] | length == 1
+          ' docs/ports.json >/dev/null
+          echo "Rusty registry entry is present."
