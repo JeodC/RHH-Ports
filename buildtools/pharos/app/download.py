@@ -179,8 +179,8 @@ class Downloader:
             port, kind = item
             try:
                 self._download_runtimes(port)
-                self._ensure_gmtoolkit_binary(port)
                 self._download_port(port, kind)
+                self._ensure_gmtoolkit_binary(port)
                 self._run_autoinstall()
             except Exception as e:
                 print(f"[DOWNLOAD ERROR] {port.name}: {type(e).__name__}: {e}")
@@ -282,8 +282,17 @@ class Downloader:
     # ------------------------------------------------------------------
     # gmtoolkit binary check
     # ------------------------------------------------------------------
+    def _uses_gmtoolkit(self, port: Port) -> bool:
+        if port.runtime and "gmloadernext.squashfs" in port.runtime:
+            return True
+        zip_path = self.autoinstall_dir / f"{port.name}.zip"
+        if not zip_path.exists():
+            return False
+        with zipfile.ZipFile(zip_path) as zf:
+            return any(b"/gmtoolkit." in zf.read(n) for n in zf.namelist() if n.endswith("/patchscript"))
+
     def _ensure_gmtoolkit_binary(self, port: Port) -> None:
-        if not port.runtime or "gmloadernext.squashfs" not in port.runtime:
+        if not self._uses_gmtoolkit(port):
             return
         with self._gmtoolkit_lock:
             self._sync_gmtoolkit_binary()
