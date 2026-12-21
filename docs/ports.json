@@ -3030,12 +3030,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/pharos/pharos/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/pharos/pharos/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/pharos.zip",
-      "date_updated": "2026-12-14T20:23",
+      "date_updated": "2026-12-21T22:06",
       "first_seen": "2026-01-29",
-      "md5": "82a84e08ce473a83fd212daec339de48",
-      "size": 23846267,
-      "lifetime_downloads": 5724,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "c71e09a7da177e1cbf6730a2ea45d456",
+      "size": 23844329,
+      "lifetime_downloads": 5865,
+      "last_commit": "[Pharos] Update to v1.3.2"
     }
   },
   {
