@@ -1385,7 +1385,7 @@
       ],
       "desc": "A farming RPG inspired by 16-bit classics. Cultivate your farm, befriend the townsfolk, explore ancient ruins, and uncover the mysteries of a world where magic has faded.",
       "desc_md": null,
-      "inst": "Download the Linux version and add the game files to `fieldsofmistria/data`.",
+      "inst": "Needs the Mac version from Steam. Download it with the Steam console command download_depot 2142790 2142793 and copy \"Fields of Mistria.app\" into fieldsofmistria/gamedata.",
       "inst_md": null,
       "genres": [
         "simulation",
@@ -1394,9 +1394,7 @@
       "image": null,
       "rtr": false,
       "exp": false,
-      "runtime": [
-        "box.squashfs"
-      ],
+      "runtime": [],
       "store": [
         {
           "name": "Steam",
@@ -1406,25 +1404,24 @@
       ],
       "availability": "paid",
       "reqs": [
-        "ultra",
-        "opengl",
+        "2gb",
         "power"
       ],
       "arch": [
         "aarch64"
       ],
-      "min_glibc": ""
+      "min_glibc": "2.29"
     },
     "source": {
-      "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/fieldsofmistria/fieldsofmistria/screenshot.png",
-      "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/boxports/fieldsofmistria/fieldsofmistria/README.md",
+      "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/machismo/fieldsofmistria/fieldsofmistria/screenshot.png",
+      "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/machismo/fieldsofmistria/fieldsofmistria/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/fieldsofmistria.zip",
-      "date_updated": "2026-12-14T20:23",
+      "date_updated": "2026-12-22T19:31",
       "first_seen": "2026-07-19",
-      "md5": "52d81c97b1c4e9931ffbf93401711e6e",
-      "size": 691528,
-      "lifetime_downloads": 173,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "c7f75d2fe74af32fd018b7523aedd700",
+      "size": 3260370,
+      "lifetime_downloads": 178,
+      "last_commit": "[MISTRIA] Run the Mac build natively under machismo"
     }
   },
   {
