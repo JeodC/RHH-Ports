@@ -13,7 +13,7 @@
     ],
     "desc": "A farming RPG inspired by 16-bit classics. Cultivate your farm, befriend the townsfolk, explore ancient ruins, and uncover the mysteries of a world where magic has faded.",
     "desc_md": null,
-    "inst": "Download the Linux version and add the game files to `fieldsofmistria/data`.",
+    "inst": "Needs the Mac version from Steam. Download it with the Steam console command download_depot 2142790 2142793 and copy \"Fields of Mistria.app\" into fieldsofmistria/gamedata.",
     "inst_md": null,
     "genres": [
       "simulation",
@@ -22,9 +22,7 @@
     "image": null,
     "rtr": false,
     "exp": false,
-    "runtime": [
-      "box.squashfs"
-    ],
+    "runtime": [],
     "store": [
       {
         "name": "Steam",
@@ -34,13 +32,12 @@
     ],
     "availability": "paid",
     "reqs": [
-      "ultra",
-      "opengl",
+      "2gb",
       "power"
     ],
     "arch": [
       "aarch64"
     ],
-    "min_glibc": ""
+    "min_glibc": "2.29"
   }
 }
