@@ -6,6 +6,12 @@ Buy MARVEL Cosmic Invasion on [Steam](https://store.steampowered.com/app/2753970
 
 Setup asks whether to re-encode the intro movie and whether to spend extra time so the game loads faster and stutters less. To answer again, delete `gamedata/.mci_patched` and the matching `gamedata/.intro_done` or `gamedata/.aot_choice`, then launch the port.
 
+## Aspect ratio
+
+The game fills screens narrower than 16:9 instead of letterboxing. To pick a shape yourself, set **Aspect Ratio** in the main menu's **Options**: AUTO (the default), 16:9, 4:3 or SQUARE.
+
+SQUARE is slightly wider than 1:1, so square screens keep thin bars. With four players, the XP numbers on its results screen are too small to read.
+
 ## LAN co-op
 
 This port replaces the game's Epic Online Services matchmaking with local-network play. Devices with this port installed can play co-op together (up to four players):
@@ -31,6 +37,7 @@ This port has been tested from first run patching to playable runtime on an H700
 Port by Jeod. The engine patches, launcher, patch scripts, and the bundled FNA3D/FAudio/ffmpeg builds are RHH work. Everything below is not:
 
 - **JohnnyonFlame**: this port is possible because of Johnny's [FNAPatches](https://github.com/JohnnyonFlame/FNAPatches) and TMNT: Shredder's Revenge groundwork.
+- **orlax**: the aspect ratio support is adapted from orlax's [4:3 mod](https://github.com/orlax/marvel_invassion_4x3mod).
 - **MonoMod** (0x0ade & contributors) and **Mono.Cecil** (Jb Evain).
 - **Ethan "flibitijibibo" Lee**: FNA, FNA3D, FAudio, and Theorafile, the stack that makes the game run at all. The bundled `libFNA3D.so.0` is an RHH-modified build and is not an official FNA3D binary. The bundled `libFAudio.so.0` is likewise RHH-modified: one instruction is changed to work around a NULL-deref in SDL 2.32.10's ALSA backend that would otherwise crash the port at startup. Neither binary is upstream's fault.
 - **FFmpeg** and the **Xiph.Org** codecs (libtheora, libogg, libvorbis): the bundled `tools/ffmpeg` is an RHH slim LGPL build that links them to re-encode the intro video.

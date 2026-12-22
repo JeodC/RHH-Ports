@@ -69,6 +69,7 @@ export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export MONO_LOG_LEVEL=warning
 export FNA3D_FORCE_DRIVER="OpenGL"
 export FNA3D_OPENGL_FORCE_ES3=1
+export MCI_DISPLAY="${DISPLAY_WIDTH}x${DISPLAY_HEIGHT}"
 
 # Re-patch when the game files or the port's engine patches changed since the last patch
 STAMPFILE="$GAMEDIR/gamedata/.mci_patched"

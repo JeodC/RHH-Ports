@@ -6,8 +6,8 @@ The approach follows [JohnnyonFlame/FNAPatches](https://github.com/JohnnyonFlame
 | Artifact | Built from | Deploys to |
 |---|---|---|
 | `libFNA3D.so.0` | `FNA3D/build_fna3d_astc.sh` + `FNA3D/fna3d-astc-r8.patch` | `<port>/libs/` |
-| `ParisEngine.MCIPatches.mm.dll` | `MarvelCosmicInvasion/ParisEngine.MCIPatches.mm.cs` + `lan/` sources (section 4) | `<port>/patches/` |
-| `Game.MCIPatches.mm.dll` | `MarvelCosmicInvasion/Game.MCIPatches.mm.cs` | `<port>/patches/` |
+| `ParisEngine.MCIPatches.mm.dll` | `MarvelCosmicInvasion/ParisEngine.MCIPatches.mm.cs` + `aspect/ParisEngine.*.cs` + `lan/` sources (section 4) | `<port>/patches/` |
+| `Game.MCIPatches.mm.dll` | `MarvelCosmicInvasion/Game.MCIPatches.mm.cs` + `aspect/Game.*.cs` | `<port>/patches/` |
 | `MCIRepacker.exe` | `MarvelCosmicInvasion/MCIRepacker.cs` | `<port>/tools/` |
 
 ## Prerequisites
@@ -30,7 +30,7 @@ Clones FNA3D 24.04, applies `fna3d-astc-r8.patch` (adds ASTC 4x4/5x5/6x6/8x8 + R
 
 ## 2. Mixins + MCIRepacker (managed, architecture-independent)
 
-Stage a work dir containing the game references, the port's MonoMod, and the four sources from this repo (`Publicize.cs`, the two `*.mm.cs`, `MCIRepacker.cs`), then run in a mono container (`docker run --rm -v "$PWD:/work" mono:latest bash ...`):
+Stage a work dir containing the game references, the port's MonoMod, and the sources from this repo (`Publicize.cs`, the two `*.mm.cs`, the `aspect/` folder, `MCIRepacker.cs`), then run in a mono container (`docker run --rm -v "$PWD:/work" mono:latest bash ...`):
 
 ```bash
 cd /work
@@ -42,11 +42,15 @@ MONO_PATH=. mono Publicize.exe ParisEngine.dll ParisEngine.pub.dll
 
 # Engine mixin
 mcs -target:library -out:ParisEngine.MCIPatches.mm.dll -lib:. \
-    -r:ParisEngine.pub.dll -r:FNA.dll -r:MonoMod.exe ParisEngine.MCIPatches.mm.cs
+    -r:ParisEngine.pub.dll -r:FNA.dll -r:MonoMod.exe ParisEngine.MCIPatches.mm.cs aspect/ParisEngine.*.cs
 
-# Game mixin (references the pristine Game.exe + the publicized ParisEngine)
+# Weave the engine mixin in and publicize the result (the Game mixin calls members it adds)
+MONOMOD_DEPDIRS=.:/usr/lib/mono/4.5 mono MonoMod.exe ParisEngine.dll
+MONO_PATH=. mono Publicize.exe MONOMODDED_ParisEngine.dll ParisEngine.pub.dll
+
+# Game mixin (references the pristine Game.exe + the woven, publicized ParisEngine)
 mcs -target:library -out:Game.MCIPatches.mm.dll -lib:. \
-    -r:Game.exe -r:ParisEngine.pub.dll -r:FNA.dll -r:NBug.dll -r:MonoMod.exe Game.MCIPatches.mm.cs
+    -r:Game.exe -r:ParisEngine.pub.dll -r:FNA.dll -r:NBug.dll -r:MonoMod.exe Game.MCIPatches.mm.cs aspect/Game.*.cs
 
 # Texture repacker (standalone)
 mcs -unsafe -optimize -out:MCIRepacker.exe MCIRepacker.cs
@@ -74,11 +78,13 @@ The device patchscript re-runs this on the user's own assemblies at first launch
 # Engine mixin, LAN build (base + EOS shim + LAN core in one dll)
 mcs -target:library -d:MCI_LAN -out:ParisEngine.MCIPatches.mm.dll -lib:. \
     -r:ParisEngine.pub.dll -r:FNA.dll -r:MonoMod.exe \
-    ParisEngine.MCIPatches.mm.cs lan/ParisEngine.EOSLan.mm.cs lan/libEOSSDK-LAN.cs
+    ParisEngine.MCIPatches.mm.cs aspect/ParisEngine.*.cs lan/ParisEngine.EOSLan.mm.cs lan/libEOSSDK-LAN.cs
+
+# Weave and publicize the engine as in section 2
 
 # Game mixin, LAN build (adds the multiplayer menu trim)
 mcs -target:library -d:MCI_LAN -out:Game.MCIPatches.mm.dll -lib:. \
-    -r:Game.exe -r:ParisEngine.pub.dll -r:FNA.dll -r:NBug.dll -r:MonoMod.exe Game.MCIPatches.mm.cs
+    -r:Game.exe -r:ParisEngine.pub.dll -r:FNA.dll -r:NBug.dll -r:MonoMod.exe Game.MCIPatches.mm.cs aspect/Game.*.cs
 ```
 
 Weave and AOT exactly as in section 3; the AOT-pair rule below applies unchanged. Every
