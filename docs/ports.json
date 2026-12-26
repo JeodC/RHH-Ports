@@ -1201,12 +1201,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/droidtoolbox/droidtoolbox/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/apps/droidtoolbox/droidtoolbox/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/droidtoolbox.zip",
-      "date_updated": "2026-12-26T22:01",
+      "date_updated": "2026-12-26T22:08",
       "first_seen": "2026-01-17",
-      "md5": "a0c9d2007c4937cd5ba40d591817d5fc",
-      "size": 10579435,
+      "md5": "b21abdc5769f6402cdc00cdf354d4ff2",
+      "size": 10583674,
       "lifetime_downloads": 46,
-      "last_commit": "[DROIDTOOLBOX] Update to 9cce08e"
+      "last_commit": "[DROIDTOOLBOX] Update app with bug fixes etc"
     }
   },
   {
