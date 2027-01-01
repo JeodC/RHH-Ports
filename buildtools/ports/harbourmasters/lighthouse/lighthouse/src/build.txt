@@ -14,6 +14,7 @@ build_curl
 
 project_configure_and_build GeneratePortO2R \
     -DUSE_OPENGLES=1 \
+    -DUSE_DISCORD_RPC=OFF \
     -DCPU_OPTION=-mcpu=cortex-a53 \
     -DCMAKE_BUILD_TYPE=${BUILD_TYPE:-Release} \
     -DCMAKE_CXX_FLAGS=-ldl \
