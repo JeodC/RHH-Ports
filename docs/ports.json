@@ -2158,7 +2158,7 @@
       ],
       "desc": "Banjo-Kazooie brought to you by HarbourMasters, complete with randomizer, anchor multiplayer, and enhancements! The Bear and Bird live on!",
       "desc_md": null,
-      "inst": "You need to provide your own roms. See the [Lighthouse](https://github.com/HarbourMasters/Lighthouse) repository for a list of supported rom hashes. At first boot you will be prompted to select your Banjo-Kazooie rom file via file picker. Once chosen, Torch will generate a `bk.o2r`.",
+      "inst": "You need to provide your own roms. See the [Lighthouse](https://github.com/JiggyIndustries/Lighthouse) repository for a list of supported rom hashes. At first boot you will be prompted to select your Banjo-Kazooie rom file via file picker. Once chosen, Torch will generate a `bk.o2r`.",
       "inst_md": null,
       "genres": [
         "adventure"
@@ -2179,12 +2179,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/lighthouse/lighthouse/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/harbourmasters/lighthouse/lighthouse/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/lighthouse.zip",
-      "date_updated": "2026-12-14T20:24",
+      "date_updated": "2027-01-01T19:15",
       "first_seen": "2026-07-31",
-      "md5": "05b343f0f944ca4af5b5e92a6f7a6750",
-      "size": 8348511,
-      "lifetime_downloads": 914,
-      "last_commit": "De-slopify comments and be consistent across the entire repository"
+      "md5": "8d4b311f5bb8cad4c7d9d467cec68df7",
+      "size": 8348520,
+      "lifetime_downloads": 951,
+      "last_commit": "[LIGHTHOUSE] Update github repo URLs"
     }
   },
   {
