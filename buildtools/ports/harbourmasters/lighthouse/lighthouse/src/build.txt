@@ -1,7 +1,7 @@
 set -euo pipefail
 source /root/buildtools/ports/harbourmasters/lib_build.sh
 
-project_clone https://github.com/HarbourMasters/lighthouse.git --recursive
+project_clone https://github.com/JiggyIndustries/Lighthouse.git --recursive
 
 build_sdl2
 build_sdl2_net

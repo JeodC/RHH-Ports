@@ -87,7 +87,7 @@
     "lighthouse": {
       "port_dir": "buildtools/ports/harbourmasters/lighthouse/lighthouse",
       "target_dirs": ["ports/released/harbourmasters/lighthouse/lighthouse"],
-      "upstream_repo": "HarbourMasters/Lighthouse",
+      "upstream_repo": "JiggyIndustries/Lighthouse",
       "track": "release",
       "commit_prefix": "LIGHTHOUSE",
       "artifacts": ["Lighthouse", "lighthouse.o2r", "gamecontrollerdb.txt", "config.yml", "assets.zip", "libs"]
