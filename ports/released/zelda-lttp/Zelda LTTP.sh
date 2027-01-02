@@ -93,7 +93,8 @@ fi
 # Dual screen config
 has_dual_screen() {
     [ "${DEVICE_HAS_DUAL_SCREEN}" = "true" ] && return 0
-    [ "$(cat /sys/class/drm/card*/card*-*/status 2>/dev/null | grep -cx connected)" -ge 2 ]
+    # Writeback connectors (Raspberry Pi) are virtual and always read connected
+    [ "$(grep -lx connected /sys/class/drm/card*/card*-*/status 2>/dev/null | grep -vc -- -Writeback-)" -ge 2 ]
 }
 DUALSCREEN=0
 if has_dual_screen && [ ! -f "$GAMEDIR/no_dualscreen.txt" ]; then
