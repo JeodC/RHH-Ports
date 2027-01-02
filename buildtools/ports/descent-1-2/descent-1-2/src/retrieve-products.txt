@@ -1,0 +1,18 @@
+#!/bin/bash
+set -e
+
+SRCDIR=$1
+DESTDIR=$2
+
+cd "$DESTDIR" || { echo "DESTDIR not found: $DESTDIR"; exit 1; }
+
+for port in descent:d1x descent2:d2x; do
+    dir=${port%%:*}/${port%%:*}
+    game=${port##*:}
+    mkdir -p "$dir"
+    cp "$SRCDIR/stage/$game-rebirth.aarch64" "$dir/$game-rebirth.aarch64"
+    rm -rf "$dir/libs"
+    cp -r "$SRCDIR/stage/libs" "$dir/libs"
+done
+
+echo "Packaging complete."

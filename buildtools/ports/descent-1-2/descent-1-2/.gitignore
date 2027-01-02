@@ -1,0 +1,4 @@
+# Build scratch. Only src/ is tracked.
+/*
+!/.gitignore
+!/src/

@@ -52,6 +52,19 @@
       "commit_prefix": "DESCENT3",
       "artifacts": ["game", "libs", "gamedata/d3-linux.hog", "gamedata/online", "gamedata/netgames"]
     },
+    "descent-1-2": {
+      "port_dir": "buildtools/ports/descent-1-2/descent-1-2",
+      "target_dirs": ["ports/released/descent-1-2"],
+      "upstream_repo": "dxx-rebirth/dxx-rebirth",
+      "upstream_branch": "master",
+      "commit_prefix": "DESCENT",
+      "artifacts": [
+        "descent/descent/d1x-rebirth.aarch64",
+        "descent/descent/libs",
+        "descent2/descent2/d2x-rebirth.aarch64",
+        "descent2/descent2/libs"
+      ]
+    },
     "soh": {
       "port_dir": "buildtools/ports/harbourmasters/soh/soh",
       "target_dirs": ["ports/released/harbourmasters/soh/soh"],
