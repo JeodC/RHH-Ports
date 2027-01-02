@@ -42,7 +42,7 @@ export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 export GMLOADER_LIB_PATH="$GMLOADER/lib"
 
 # Check if we need to patch the game
-if [ ! -f patchlog.txt ] || [ -f "$GAMEDIR/assets/data.win" ]; then
+if [ ! -f patchlog.txt ] || [ -f "$GAMEDIR/assets/data.win" ] || ls "$GAMEDIR/assets/"*.apk >/dev/null 2>&1; then
     if [ -f "$controlfolder/utils/patcher.txt" ]; then
         export PATCHER_FILE="$GAMEDIR/tools/patchscript"
         export PATCHER_GAME="$(basename "${0%.*}")"
