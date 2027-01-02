@@ -2457,12 +2457,12 @@
       "screenshot_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/metroidprimeorigins/metroidprimeorigins/screenshot.png",
       "readme_url": "https://raw.githubusercontent.com/JeodC/RHH-Ports/main/ports/released/gamemakerengine/metroidprimeorigins/metroidprimeorigins/README.md",
       "download_url": "https://github.com/JeodC/RHH-Ports/releases/download/ports-latest/metroidprimeorigins.zip",
-      "date_updated": "2026-12-07T13:12",
+      "date_updated": "2027-01-02T16:29",
       "first_seen": "2026-09-09",
-      "md5": "387c28d6a4f3b76e2fa7e449296a8b4c",
-      "size": 5224115,
-      "lifetime_downloads": 262,
-      "last_commit": "[GMS] Remove unneeded license files and add missing ones"
+      "md5": "cca6fd1260457a8f1224c434f84f8b5a",
+      "size": 5224133,
+      "lifetime_downloads": 279,
+      "last_commit": "[MPO] Also check for apk in assets folder"
     }
   },
   {
